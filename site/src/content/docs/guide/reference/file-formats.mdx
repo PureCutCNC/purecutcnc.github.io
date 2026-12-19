@@ -3,11 +3,7 @@ title: File formats
 description: Find the formats PureCutCNC can import, save, export, and use as project resources.
 pageType: reference
 availability: stable
-status: reviewed
-reviewed:
-  appCommit: 7ad27b1e384074a35797a4747a85218067a565df
-  date: 2026-09-27
-  by: frankp
+status: draft
 ---
 
 ## Project and design formats
@@ -23,7 +19,21 @@ reviewed:
 
 ## Project format compatibility
 
-PureCutCNC saves project files in format 3.3. Opening an older supported project can migrate it
+PureCutCNC saves each project in the oldest format that can hold what it uses:
+
+| The project uses | Format |
+| --- | --- |
+| None of the items below | 3.3 |
+| A bowl / tray cutter | 3.4 |
+| A point-cutting roundover cutter | 3.5 |
+| [Stock layers](/guide/fundamentals/layered-and-shaped-stock/) | 3.6 |
+| [Shaped stock](/guide/fundamentals/layered-and-shaped-stock/) | 3.7 |
+
+In PureCutCNC 0.6.0, operations that use one of these cutters open switched off and with no tool, so
+they cannot be exported by mistake. Every operation opens that way if the project has a tool with a
+**T-number** set. Open and save such a project in 0.7.0 or later to keep those settings.
+
+Opening an older supported project can migrate it
 in memory and show a load warning; the file on disk is unchanged until you save it. For projects
 saved before format 3.2, a warning counts any inside or outside edge routes whose stored entry
 was reset to **Plunge** to match how v0.4 cut them. Check those routes before machining; see
@@ -43,6 +53,7 @@ older build.
 | **STL** | Binary or ASCII 3D mesh export. |
 | **SVG** | 2D vector export. |
 | **PDF** | One-operation setup booklet. |
+| Tool library JSON | The project's tools, saved with **Export project tools…** and loaded with **Load library file…**. See [Tool library](/guide/cam-setup/tool-library/#share-tools-as-a-library-file). |
 | Machine, theme, and language JSON | Portable configuration or customization data from their respective managers. |
 
 ## Related pages

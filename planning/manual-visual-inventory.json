@@ -2737,6 +2737,30 @@
 			"alt": "Expanded Stock properties for a shaped blank, with Source sketches and Side alignment on the left and the Side view of the angled blank on the right",
 			"status": "proposed",
 			"blockedBy": []
+		},
+		{
+			"id": "s2-cutter-section",
+			"page": "/guide/cam-setup/tool-library/",
+			"afterHeading": "Profile cutters",
+			"kind": "screenshot",
+			"purpose": "Show how the dimension fields shape the cutter.",
+			"brief": "Tool properties for the bundled 3/4 in bowl / tray bit, from Type down to the Cutter section drawing, with Corner radius and Cutting length in view.",
+			"asset": "cam-setup/tool-library/cutter-section.png",
+			"alt": "Tool properties for a 3/4 inch bowl / tray bit, with Corner radius, Cutting length and the Cutter section drawing of its flat bottom and rounded corners",
+			"status": "proposed",
+			"blockedBy": []
+		},
+		{
+			"id": "s2-roundover-edge",
+			"page": "/guide/operations/engrave/",
+			"afterHeading": "Round over an edge",
+			"kind": "screenshot",
+			"purpose": "Show the edge a roundover bit leaves.",
+			"brief": "Simulation view, close to a straight board edge after an outside route and an Engrave pass with the 1/2 in point-cutting roundover bit at 0.25 in depth.",
+			"asset": "operations/engrave/roundover-edge.png",
+			"alt": "Simulated board edge with a full quarter-inch radius left by the point-cutting roundover bit",
+			"status": "proposed",
+			"blockedBy": []
 		}
 	]
 }

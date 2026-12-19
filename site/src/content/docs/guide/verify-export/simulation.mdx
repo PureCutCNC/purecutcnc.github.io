@@ -3,11 +3,7 @@ title: Simulation
 description: Replay selected machining operations to inspect material removal and cutting motion before export.
 pageType: task
 availability: stable
-status: reviewed
-reviewed:
-  appCommit: 74b8276fcbf75291ac83fd9cd46f8d6ef74207f3
-  date: 2026-11-17
-  by: Claude (0.6.0 release pass)
+status: draft
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
@@ -48,7 +44,7 @@ The playback bar provides **Play**, **Step**, speed, progress, **Stop**, and **R
 
 **Detail** sets the simulation grid and the resolution you see zoomed out. Higher detail can make smaller changes to the simulated surface easier to see, but takes more memory and rendering time. Start with a practical setting, then increase detail only where you need a closer check.
 
-Curved and slanted walls follow the tool's real edge, so they shade smoothly instead of stepping from cell to cell. On a flat block, zooming in shows the cut's real shape inside each cell: ball scallops, the exact edge of a through cut, and thin skins. You do not need to raise detail only to see fine surface texture. Around views on a rotary bar are drawn as before.
+Curved and slanted walls follow the tool's real edge, so they shade smoothly instead of stepping from cell to cell. On a flat block, zooming in shows the cut's real shape inside each cell: ball scallops, the exact edge of a through cut, and thin skins. You do not need to raise detail only to see fine surface texture. Bowl / tray and roundover bits cut with their real curved edge. Around views on a rotary bar are drawn as before.
 
 ## Checklist
 

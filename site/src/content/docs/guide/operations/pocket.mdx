@@ -3,13 +3,10 @@ title: Pocket
 description: Clear the inside of a closed subtract feature with a Pocket rough or finish operation, and choose its clearing pattern.
 pageType: operation
 availability: stable
-status: reviewed
-reviewed:
-  appCommit: 7ad27b1e384074a35797a4747a85218067a565df
-  date: 2026-09-27
-  by: frankp
+status: draft
 ---
 
+import Availability from '../../../../components/Availability.astro';
 import offsetToolpath from '../../../../assets/manual/operations/pocket/offset-toolpath.png';
 import targetHighlight from '../../../../assets/manual/operations/pocket/target-highlight.png';
 import pocketResult from '../../../../assets/manual/operations/pocket/result.png';
@@ -30,7 +27,7 @@ finish passes and four clearing patterns.
 | --- | --- |
 | Target features | Subtract features, or Add outline text with subtract counters |
 | Profile | Closed |
-| Tool | Flat or ball endmill |
+| Tool | Flat or ball endmill, or a bowl / tray cutter in a milling project |
 
 <Aside>
 	Add features are material (the part); subtract features remove material (pockets, holes). A
@@ -93,6 +90,23 @@ It also supports [entry and exit moves](/guide/strategies/entry-and-exit/),
 [corner rounding and relief](/guide/strategies/corners/), [linking clearing passes](/guide/strategies/link-junctions/),
 [feed reduction](/guide/strategies/feed-reduction/), and
 [rest machining](/guide/strategies/rest-machining/).
+
+## Bowl / tray cutters
+
+<Availability kind="preview" />
+
+A [bowl / tray cutter](/guide/cam-setup/tool-library/#bowl--tray) leaves a flat floor that curves up
+into the walls. Choose it as the operation's **Tool**; it is never picked for you.
+
+Only the middle of the cutter is flat, so a wide stepover leaves ridges. The operation shows the
+**Maximum stepover ratio for a flat floor** for the selected cutter. Keep **Stepover ratio** at or
+below it. A larger value still generates and exports, with a warning.
+
+**Check that this bowl / tray cutter supports the selected entry.** appears when **Entry strategy**
+is **Helix** or **Ramp**. Check that your bit can cut on its way down before you keep that entry.
+
+The rounded corner stays at the foot of every wall. To get a square corner, follow with a flat
+endmill.
 
 ## Verifying the result
 
