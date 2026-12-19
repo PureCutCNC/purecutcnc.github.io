@@ -3,13 +3,10 @@ title: CAM Plan
 description: Review suggested operations, tools, rest passes, and shared tabs before adding them to a project.
 pageType: task
 availability: stable
-status: reviewed
-reviewed:
-  appCommit: 74b8276fcbf75291ac83fd9cd46f8d6ef74207f3
-  date: 2026-11-17
-  by: Claude (0.6.0 release pass)
+status: draft
 ---
 
+import Availability from '../../../../components/Availability.astro';
 import Screenshot from '../../../../components/Screenshot.astro';
 import planRecommendations from '../../../../assets/manual/cam-setup/cam-plan/recommendations.png';
 import { Aside, Steps } from '@astrojs/starlight/components';
@@ -52,6 +49,15 @@ Use CAM Plan to make a starting set of operations from the features already in y
 <Aside type="danger" title="Safety: verify every proposed cut before machining">
 CAM Plan recommendations can be incomplete or unsuitable for your stock, cutter, workholding, or machine. Before running the machine, verify each enabled operation’s target, tool, depth, feeds, entry, tabs, and order; then inspect the toolpaths and perform the normal dry-run and workholding checks in [Working safely](/guide/start-here/safety/).
 </Aside>
+
+## Tool numbers and presets
+
+<Availability kind="preview" />
+
+Tools already in the project show their T-number in the tool picker. If the chosen tool has
+[material presets](/guide/cam-setup/tool-library/#material-presets), a **Preset** field copies the
+preset's values into the proposed operation. Choose it before you create the operations, or change
+it later in the operation's properties.
 
 ## Planning the Bottom setup
 

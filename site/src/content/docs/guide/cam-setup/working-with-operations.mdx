@@ -3,11 +3,7 @@ title: Working with operations
 description: Add, edit, order, target, and generate the operations that make your project’s toolpaths.
 pageType: task
 availability: stable
-status: reviewed
-reviewed:
-  appCommit: 74b8276fcbf75291ac83fd9cd46f8d6ef74207f3
-  date: 2026-11-17
-  by: Claude (0.6.0 release pass)
+status: draft
 ---
 
 import Availability from '../../../../components/Availability.astro';
@@ -52,6 +48,18 @@ When the Add button or a feature’s **Create operation** menu picks a tool for 
 
 **Kind** is plain text identifying the operation. An empty **Description** shows **+ Add note**;
 click it to write a note.
+
+## Tool and cutting settings
+
+<Availability kind="preview" />
+
+The **Tool** picker shows each cutter's number, such as **T2** or **T3 (automatic)**. Choosing a tool
+replaces the operation's feed, plunge feed, RPM, stepdown, and stepover with that tool's defaults.
+
+If the tool has [material presets](/guide/cam-setup/tool-library/#material-presets), a **Preset**
+field appears below it. Choose one to copy its values into the operation, or **No preset** for the
+tool's defaults. **Custom settings** means the values match neither. Changing a preset in the tool
+library leaves existing operations as they are.
 
 ## Context menu
 

@@ -3,11 +3,7 @@ title: Exporting G-code
 description: Select a machine and operation checklist, inspect the prepared program, and save G-code for your controller.
 pageType: task
 availability: stable
-status: reviewed
-reviewed:
-  appCommit: 74b8276fcbf75291ac83fd9cd46f8d6ef74207f3
-  date: 2026-11-17
-  by: Claude (0.6.0 release pass)
+status: draft
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
@@ -57,6 +53,14 @@ Cancelling the destination picker leaves **Export G-code** open.
 The checklist is the source of truth for this export. By default, it selects operations that are enabled, have a tool assigned, and have a visible toolpath. A hidden but otherwise eligible operation can still be checked manually; an operation that is off or has no tool is not eligible and displays its reason.
 
 When **Emit tool changes (M6)** is not selected, PureCutCNC refuses an export that includes selected operations using different tools. Export those operations one at a time, or enable tool changes only when the machine and controller are set up to handle them safely.
+
+### Tool numbers in the program
+
+The program calls each cutter by its [T-number](/guide/cam-setup/tool-library/#machine-tool-numbers),
+or by its position in the tool list when the field is blank. If two cutters in one program share a
+number and at least one was set by hand, export stops with an error such as **T3 is used by both
+"1/4" Endmill" and "60° V-bit". Assign different numbers before exporting them together.** Change one
+number in the Tools tab, or export the operations separately.
 
 ## Messages
 
