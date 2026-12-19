@@ -3,11 +3,7 @@ title: Common operation parameters
 description: Reference the shared operation settings that control targets, tools, depth, speeds, and output.
 pageType: reference
 availability: stable
-status: reviewed
-reviewed:
-  appCommit: 74b8276fcbf75291ac83fd9cd46f8d6ef74207f3
-  date: 2026-11-17
-  by: Claude (0.6.0 release pass)
+status: draft
 ---
 
 import Screenshot from '../../../../components/Screenshot.astro';
@@ -17,6 +13,13 @@ import { Aside } from '@astrojs/starlight/components';
 Operation properties are grouped by what they control. A group appears only when it applies to the selected operation, so use the operation’s own page for kind-specific settings and strategies.
 
 <Screenshot src={propertyGroups} alt="The expanded operation properties dialog for a pocket, with Identity, What it cuts, Tool, Depth, Speeds and feeds, Strategy, Entry and retract, Corners and Output shown as separate groups" caption="Expanding the properties shows every parameter group at once. Which groups appear depends on the operation." />
+
+The expanded pocket properties use two columns: what is cut and with which tool on the left, how it is
+cut on the right. Collapsed groups show their current setting beside the title, for example
+**Strategy · Offset** or **Entry & retract · Plunge**.
+
+While the selected operation's toolpath is being calculated, a spinner shows beside the
+**Properties** header, and the title of the expanded dialog reads **Generating toolpath**.
 
 ## Identity
 
