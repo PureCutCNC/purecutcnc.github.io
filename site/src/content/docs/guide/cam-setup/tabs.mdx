@@ -3,13 +3,10 @@ title: Tabs
 description: Hold an edge-routed part in its stock with rectangular or smooth tabs, then inspect the resulting cut.
 pageType: task
 availability: stable
-status: reviewed
-reviewed:
-  appCommit: 74b8276fcbf75291ac83fd9cd46f8d6ef74207f3
-  date: 2026-11-17
-  by: Claude (0.6.0 release pass)
+status: draft
 ---
 
+import Availability from '../../../../components/Availability.astro';
 import Screenshot from '../../../../components/Screenshot.astro';
 import tabCrossings from '../../../../assets/manual/cam-setup/tabs/tab-crossings.png';
 import textOutsideTabs from '../../../../assets/manual/cam-setup/tabs/text-outside-tabs.png';
@@ -65,6 +62,29 @@ receive up to four tabs per letter.
 
 Bulk edit changes matching tabs together. Use manual placement when automatic placement would put a
 tab near a clamp, a corner, or a feature that needs a clean edge.
+
+### Tabs on layers and shaped stock
+
+<Availability kind="preview" />
+
+In a project split into [layers](/guide/fundamentals/layered-and-shaped-stock/), every blank has its
+own tabs, and its Top and Bottom setups share them. The tree lists only the selected layer's tabs,
+under **Tabs ·** and the layer name. Tabs start at the bottom of the blank and reach up to the piece.
+
+For an imported model, **Auto place tabs** looks for four positions around each separate piece, and
+then for two where four do not fit. It skips positions that overlap existing tabs. A layer that
+contains no part of the model gets none. On shaped stock it also leaves out positions where the tab
+would not connect to material.
+
+**No tabs were added. Check the target outline and existing tabs.** means no position was suitable;
+place tabs yourself. If the message asks you to select a setup, activate that layer first.
+
+<Aside type="danger" title="Safety: a piece may come loose">
+	Warnings about a piece that **may come loose**, or a tab with **no remaining connection**, mean
+	the workholding may fail during that cut. Check the tabs on both faces and the clamping before
+	you export. If the warning says an earlier toolpath is unavailable, the app could not check that
+	layer, so check it yourself.
+</Aside>
 
 ### After nesting
 

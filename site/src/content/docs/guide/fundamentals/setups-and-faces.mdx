@@ -3,13 +3,10 @@ title: Setups and faces
 description: Draw and machine the Top and Bottom of one part, keep operations in their setups, and plan how to locate the stock after a flip.
 pageType: concept
 availability: stable
-status: reviewed
-reviewed:
-  appCommit: 74b8276fcbf75291ac83fd9cd46f8d6ef74207f3
-  date: 2026-11-17
-  by: Claude (0.6.0 release pass)
+status: draft
 ---
 
+import Availability from '../../../../components/Availability.astro';
 import Screenshot from '../../../../components/Screenshot.astro';
 import setupProperties from '../../../../assets/manual/fundamentals/setups-and-faces/setup-properties.png';
 import bottomGhosts from '../../../../assets/manual/fundamentals/setups-and-faces/bottom-ghosts.png';
@@ -131,6 +128,15 @@ On Bottom, **Plan** proposes operations in the Bottom frame. A through-feature t
 operations already cover fully is listed as **Covered by the Top setup.** See
 [CAM Plan](/guide/cam-setup/cam-plan/#planning-the-bottom-setup).
 
+### Setups in a layered project
+
+<Availability kind="preview" />
+
+When the stock is [split into layers](/guide/fundamentals/layered-and-shaped-stock/#split-the-stock-into-layers),
+every layer has one Top and one Bottom setup, named after the layer. They cannot be renamed or
+deleted on their own. Their setup properties add **Move earlier** and **Move later**, which change
+the order of the programs.
+
 ## Setup properties and registration
 
 Open a setup card's gear to edit its **Name** and **Operator notes**. With a single Top setup,
@@ -164,9 +170,9 @@ The Sketch and 3D views show both setups' visible toolpaths in the same stock. T
 is faint beneath the active setup. A selected operation is drawn at full strength. On Bottom,
 **Isometric view** looks from below, where the Bottom paths approach the stock.
 
-Simulation follows the workspace face control and runs one setup at a time. With several
-setups, the playback toolbar's information button explains that the run starts on fresh stock:
-material removed by another setup is not shown. See
+Simulation follows the workspace face control. On flat stock, **Through selected** and **Visible**
+start from the material that earlier setups left, so a Bottom run shows the Top cuts already made.
+**Selected** shows only the chosen operation on fresh stock. See
 [Simulation](/guide/verify-export/simulation/#simulating-a-setup).
 
 A Top/Bottom export writes one numbered program for each setup with selected operations. Each
@@ -182,12 +188,13 @@ program. See [Exporting G-code](/guide/verify-export/gcode-export/#one-program-p
 2. On Top, draw the features and add the operations for that side.
 3. Choose Bottom, draw the Bottom features, and add its operations.
 4. Open Bottom setup properties. Choose the flip axis and record your locating references and notes.
-5. Inspect both setups' paths. Check any through-feature cut from both sides, then simulate each setup separately.
+5. Inspect both setups' paths. Check any through-feature cut from both sides, then simulate each setup in program order.
 6. Export and review the numbered programs and booklets. At the machine, verify each setup, locate the stock, and touch off before its program.
 
 ## Related pages
 
 - [Projects and files](/guide/fundamentals/projects-and-files/#project-type): choose a project type before drawing.
 - [Stock, origin, and units](/guide/fundamentals/stock-origin-units/): define the material and work zero.
+- [Layered and shaped stock](/guide/fundamentals/layered-and-shaped-stock/): cut one part from several blanks.
 - [Working with operations](/guide/cam-setup/working-with-operations/#operations-by-setup): manage the cuts in each setup.
 - [Working safely](/guide/start-here/safety/): check the physical job before running a program.

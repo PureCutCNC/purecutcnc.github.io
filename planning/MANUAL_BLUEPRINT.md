@@ -30,7 +30,7 @@ same commit as the inventory.
 | --- | --- |
 | Name | **PureCutCNC User Guide** ("User Guide" for short), not "user manual". |
 | Sections | Start Here, Fundamentals, Design, CAM Setup, Rotary, Machining Operations, Advanced Strategies, Verify and Export, Reference and Troubleshooting. |
-| Size | 74 pages, all listed below, each owned by exactly one Wave 2 workstream. |
+| Size | 75 pages, all listed below, each owned by exactly one Wave 2 workstream. |
 | Quick Start | Stays at `/quickstart/` as the only guided first project. It links to Fundamentals instead of explaining concepts twice. |
 | CAM material | One page per operation, one page per strategy that more than one operation offers. Operation pages list their strategies and link to them. |
 | Page types | overview, tutorial, concept, task, reference, operation, strategy, troubleshooting (plus utility for the 404 page), each with a template and required sections. |
@@ -79,6 +79,7 @@ order, as soon as their files exist. Owners are the Wave 2 workstreams from
 | Feature tree and properties | `/guide/fundamentals/feature-tree/` | reference | W1 |
 | Linked features | `/guide/fundamentals/linked-features/` | concept | W1 |
 | Stock, origin, and units | `/guide/fundamentals/stock-origin-units/` | task | W1 |
+| Layered and shaped stock | `/guide/fundamentals/layered-and-shaped-stock/` | task | W1 |
 | Setups and faces | `/guide/fundamentals/setups-and-faces/` | concept | W1 |
 | Regions | `/guide/fundamentals/regions/` | concept | W1 |
 | Construction geometry | `/guide/fundamentals/construction-geometry/` | concept | W1 |
