@@ -191,6 +191,10 @@
 			"decision": "visuals"
 		},
 		{
+			"page": "/guide/operations/flat-bottom-v-carve/",
+			"decision": "visuals"
+		},
+		{
 			"page": "/guide/operations/engrave/",
 			"decision": "visuals"
 		},
@@ -2759,6 +2763,30 @@
 			"brief": "Simulation view, close to a straight board edge after an outside route and an Engrave pass with the 1/2 in point-cutting roundover bit at 0.25 in depth.",
 			"asset": "operations/engrave/roundover-edge.png",
 			"alt": "Simulated board edge with a full quarter-inch radius left by the point-cutting roundover bit",
+			"status": "proposed",
+			"blockedBy": []
+		},
+		{
+			"id": "s3-flat-bottom-result",
+			"page": "/guide/operations/flat-bottom-v-carve/",
+			"afterHeading": "Verifying the result",
+			"kind": "screenshot",
+			"purpose": "Show the flat floor and beveled walls the operation makes.",
+			"brief": "Simulation view of a small sign with raised outline letters in a pocket: flat floor, beveled letter walls and rim, both passes run.",
+			"asset": "operations/flat-bottom-v-carve/result.png",
+			"alt": "Simulated sign with raised letters on a flat floor, the letters and the pocket rim having beveled walls",
+			"status": "proposed",
+			"blockedBy": []
+		},
+		{
+			"id": "s3-rest-chain",
+			"page": "/guide/strategies/rest-machining/",
+			"afterHeading": "Add linked rest passes",
+			"kind": "screenshot",
+			"purpose": "Show linked passes and the area they cut.",
+			"brief": "Sketch view of a pocket with a sharp-cornered outline, with a source Pocket and one rest pass under it in the operations list, the rest pass selected and Generated Regions open in its properties.",
+			"asset": "strategies/rest-machining/linked-passes.png",
+			"alt": "Operations list with a rest pass under its source pocket, the rest toolpath in the pocket corners, and Generated Regions open in the properties",
 			"status": "proposed",
 			"blockedBy": []
 		}

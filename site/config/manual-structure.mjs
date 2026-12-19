@@ -80,6 +80,7 @@ export const PAGES = [
 	page('/guide/operations/edge-route-outside/', 'operations', 'Edge route outside', 'operation', 'W3'),
 	page('/guide/operations/v-carve-offset/', 'operations', 'V-carve offset', 'operation', 'W3'),
 	page('/guide/operations/v-carve-medial/', 'operations', 'V-carve medial', 'operation', 'W3'),
+	page('/guide/operations/flat-bottom-v-carve/', 'operations', 'Flat-bottom V-carve', 'operation', 'W3'),
 	page('/guide/operations/engrave/', 'operations', 'Engrave', 'operation', 'W3'),
 	page('/guide/operations/drill/', 'operations', 'Drill', 'operation', 'W3'),
 	page('/guide/operations/3d-surface-rough/', 'operations', '3D surface rough', 'operation', 'W4'),
