@@ -48,7 +48,7 @@ export const TERMINOLOGY = [
 	[/\bstep[ -]over\b/i, 'write "stepover"'],
 	[/\bstep[ -]down\b/i, 'write "stepdown"'],
 	[/\bend[ -]mills?\b/i, 'write "endmill"'],
-	[/\bV-C(?:arve|ARVE)\b|\bv-carve\b|\b[Vv] ?[Cc]arve\b/, 'write "V-carve"'],
+	[/\bV-C(?:arve|ARVE)\b|\bv-carve\b|(?<!Vectric )\b[Vv] ?[Cc]arve\b/, 'write "V-carve"'], // "Vectric VCarve" is a product name,
 	// Bundled tool names such as `60° V-Bit` are names, not labels, and keep their spelling.
 	[/(?<!°\s)\bV-Bit\b|\bVbit\b|\bV bit\b/, 'write "V-bit", including the tool type label (PureCutCNC/purecutcnc#797)', { labels: true }],
 	[/\b(?:Top|Bottom) Z\b|\bZ[ -]?(?:Top|Bottom)\b|\bZ(?:top|bottom)\b/, 'write "Z top" / "Z bottom", including labels (PureCutCNC/purecutcnc#797)', { labels: true }],

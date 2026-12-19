@@ -3,13 +3,11 @@ title: Importing 3D models
 description: Import STL, OBJ, and STEP models, set their units and orientation, and fix how they sit on the stock.
 pageType: task
 availability: stable
-status: reviewed
-reviewed:
-  appCommit: 74b8276fcbf75291ac83fd9cd46f8d6ef74207f3
-  date: 2026-11-17
-  by: Claude (0.6.0 release pass)
+status: draft
 ---
 
+import Availability from '../../../../components/Availability.astro';
+import VisualPending from '../../../../components/VisualPending.astro';
 import Screenshot from '../../../../components/Screenshot.astro';
 import multiBody from '../../../../assets/manual/design/importing-3d-models/multi-body-import.png';
 import stepSettings from '../../../../assets/manual/design/importing-3d-models/step-settings.png';
@@ -33,7 +31,7 @@ on [Importing SVG, DXF, and projects](/guide/design/importing-2d/).
 <Screenshot src={multiBody} alt="A three-body OBJ after importing: the feature tree holds a group of three model features, and the 3D view shows a block, a cylinder and a wedge sitting inside the stock" caption="A file with several bodies arrives as one group holding a model feature per body." />
 <Steps>
 
-1. Click **Import geometry**, then choose the `.stl`, `.obj`, `.step`, or `.stp` file.
+1. Click **Import geometry**, then choose the `.stl`, `.obj`, `.step`, `.stp`, or `.3dClip` file.
 
 2. Set **Source units** (a STEP file states its own; the dialog shows **Units declared in the file**).
 
@@ -92,27 +90,85 @@ Limits and messages:
 The importer is loaded the first time you import a STEP file, so the first import needs a working
 connection in the web app.
 
-## Orientation
+## Vectric 3D clipart
 
+<Availability kind="preview" />
 
-<Screenshot src={modelOrientation} alt="The 3D orientation properties of an imported model: Rotate X, Y and Z with minus and plus ninety degree buttons, a Lift of 0.9707, the note Model height 1.2103 in, and Reset to import orientation, beside a 3D view of the lifted model and the stock" caption="This model arrived nearly an inch above the stock; Lift sets it back down." />
-Select an imported model and open **3D orientation** in its properties:
+A `.3dClip` file holds a relief, a raised surface with no underside. Import it with **Import geometry**
+like any other model. The dialog shows the preview picture stored in the file, the number of
+components, and the size. Several components are combined into one surface.
 
-| Control | What it does |
+**Surface tolerance** works as for STEP files. If the import stops because the tolerance is too fine,
+enter a larger value.
+
+To open a whole Aspire, Vectric VCarve, or Cut2D project, see
+[Import a Vectric project](/guide/fundamentals/projects-and-files/#import-a-vectric-project).
+
+## Place the model
+
+<Availability kind="preview" />
+
+Select one or more imported models and click **Edit model placement…** in their properties. The
+**Model placement** panel opens, and you can drag it out of the way. The same tools are in the model's
+context menu, under **Edit model placement…**.
+
+<VisualPending id="s4-model-placement-panel" />
+
+Each tool shows a preview. **Apply** keeps the change as one undo step. **Back**, **Close**, or
+<kbd>Esc</kbd> leaves the model as it was.
+
+| Position | What it does |
 | --- | --- |
-| **Rotate X**, **Rotate Y**, **Rotate Z** | Type an angle, or use the buttons beside the field to turn a quarter turn each way. |
-| **Lift** | Moves the model up or down without resizing it. Use it to sit the model on the stock surface or sink it into the material. |
-| **Reset to import orientation** | Puts the model back as it came in. |
+| **Center X/Y** | Centers the model's outline on the stock. |
+| **Center Z** | Centers the model in the stock thickness. |
+| **Position model** | Click the new center in the sketch, or type **X** and **Y** from the stock's lower-left corner. |
+| **Lift** | Raises or lowers one model. See [Lift](#lift). |
+
+| Orient | What it does |
+| --- | --- |
+| **Rotate model** | Turns the model about the stock's axes. See [Rotate model](#rotate-model). |
+| **Align to stock axis** | Click two points along an edge in the sketch, then choose the stock axis it should follow. **Reverse direction** turns it half a turn. |
+| **Align model Z** | Points the top of the model along a stock axis. Choose the direction; with several models, choose the **Reference body** that sets it. |
+| **Lay flat** | Seats a broad, flat underside on the stock bottom. If the model has none, it keeps its angle and drops until it touches. |
+
+With several models selected, the tools move and turn them as a group. A locked model cannot be
+placed, and a hidden one must be shown before you turn it.
+
+### Rotate model
+
+<Screenshot src={modelOrientation} alt="The 3D orientation properties of an imported model: Rotate X, Y and Z with minus and plus ninety degree buttons, a Lift of 0.9707, the note Model height 1.2103 in, and Reset to import orientation, beside a 3D view of the lifted model and the stock" caption="An imported model lifted above the stock. This screenshot comes from an earlier version of the app; the same settings are in Model placement." />
+
+Drag a ring in the 3D view to turn the model about the stock's X, Y, or Z axis. For an exact turn,
+choose the axis, type the **Angle**, and click **Turn**, or use the quarter-turn buttons. Turns add up,
+and one **Apply** keeps them all.
+
+- **Undo turn** removes the last turn.
+- **Reset preview** goes back to how the model was when you opened the tool.
+- **Reset orientation** turns a single model back to how it was imported.
 
 Rotating is rigid: the model is turned, not stretched, and its **Z top** and **Z bottom** are
-recalculated from the turned model. The panel shows the current **Model height**.
+recalculated.
 
-Orientation is part of the shared shape, so rotating one copy rotates every linked copy
-(**Orientation is part of the shared shape, so all N copies rotate together. Use make unique to
-orient one on its own.**). See [Linked features](/guide/fundamentals/linked-features/).
+### Lift
+
+Drag the Z guide in the 3D view, move the slider, or type the height of the model's base above the
+stock bottom. When you look straight along Z, use the slider or the field. A negative value sinks the
+base below the stock bottom. The surface operations then cut only the part above it.
+
+### Linked copies
+
+If a model you turn has linked copies that are not selected, the button reads **Make independent and
+apply**. The selected model gets its own shape, and the other copies stay as they are. See
+[Linked features](/guide/fundamentals/linked-features/).
+
+### Models on a rotary setup
+
+For a model on **Around**, the panel offers a **Lift** field and **Rotate X/Y/Z**, with an angle and
+quarter-turn buttons for each axis. Turning one copy here turns every linked copy.
 
 <Aside type="caution" title="Check the model against the stock">
-	An imported model can be taller than the stock or reach outside it. Compare its **Z top** and
+	An imported model can be taller than the stock or reach outside it. **Model extends beyond the
+	stock in XY or Z.** warns you while you place it. Compare its **Z top** and
 	**Z bottom** with the stock thickness, and look at the 3D view, before machining it.
 </Aside>
 
@@ -131,7 +187,8 @@ STL and imported again as a model. Orient and position the model first.
 2. Review the results and the top-view preview. The search looks from both the top and underside,
    even when the project has no Bottom setup. When there are underside results, rows show **TOP**
    or **BOTTOM**; underside shapes are dotted in the preview.
-3. Choose the shapes to add. **Pockets and holes** are checked by default; **Solids** are not.
+3. Choose the shapes to add. Click a shape's name to check or clear it and see its outline in the
+   preview; with a keyboard, use <kbd>Tab</kbd> and <kbd>Space</kbd>. **Pockets and holes** are checked by default; **Solids** are not.
    **Not drawn** summarizes shapes the search saw but could not turn into features.
 4. Choose **Add N shapes**. The checked shapes are placed in a new folder after the model, as one
    undo step. Run the search again to see which shapes are already drawn without adding duplicates.
