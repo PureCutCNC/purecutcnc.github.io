@@ -54,6 +54,10 @@
 			"rationale": "M2 adds preview setup/face guidance. Existing captures remain for M6 re-shoot; new proposed visuals show changed controls where needed, with shared concepts illustrated on Setups and faces."
 		},
 		{
+			"page": "/guide/fundamentals/layered-and-shaped-stock/",
+			"decision": "visuals"
+		},
+		{
 			"page": "/guide/fundamentals/setups-and-faces/",
 			"decision": "visuals"
 		},
@@ -2708,6 +2712,30 @@
 			"asset": "rotary/overview/chuck-tailstock-3d.png",
 			"alt": "3D view of a 30 mm round bar with a Turn, the chuck at the left end and the tailstock at the right end",
 			"status": "captured",
+			"blockedBy": []
+		},
+		{
+			"id": "s1-stock-layers-edit",
+			"page": "/guide/fundamentals/layered-and-shaped-stock/",
+			"afterHeading": "Split the stock into layers",
+			"kind": "screenshot",
+			"purpose": "Connect the layer list to the boundaries in the model.",
+			"brief": "A tall imported model in milling stock with two named layers in Edit layers: the Layers list with names, Z ranges, Split Z and Z0 for all layers in the properties panel, beside the 3D view with the boundary plane and its drag handle.",
+			"asset": "fundamentals/layered-and-shaped-stock/edit-layers.png",
+			"alt": "Two named stock layers being edited, with their Z ranges, Split Z and Z0 for all layers in the properties panel, next to the 3D view with the boundary plane crossing the model",
+			"status": "proposed",
+			"blockedBy": []
+		},
+		{
+			"id": "s1-shaped-stock-properties",
+			"page": "/guide/fundamentals/layered-and-shaped-stock/",
+			"afterHeading": "Make shaped stock from two sketches",
+			"kind": "screenshot",
+			"purpose": "Show how the two sketches and the side preview relate.",
+			"brief": "Expanded Stock properties for shaped stock with an angled underside: Source sketches, Side alignment and, in the second column, the Side view with the work zero as a dashed line.",
+			"asset": "fundamentals/layered-and-shaped-stock/shaped-stock-properties.png",
+			"alt": "Expanded Stock properties for a shaped blank, with Source sketches and Side alignment on the left and the Side view of the angled blank on the right",
+			"status": "proposed",
 			"blockedBy": []
 		}
 	]
