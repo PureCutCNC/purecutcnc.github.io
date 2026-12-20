@@ -51,8 +51,6 @@ click it to write a note.
 
 ## Tool and cutting settings
 
-<Availability kind="preview" />
-
 The **Tool** picker shows each cutter's number, such as **T2** or **T3 (automatic)**. Choosing a tool
 replaces the operation's feed, plunge feed, RPM, stepdown, and stepover with that tool's defaults.
 
@@ -91,8 +89,6 @@ An operation list is not just an organization tool: it controls the order in whi
 
 ### Linked passes
 
-<Availability kind="preview" />
-
 [Rest passes](/guide/strategies/rest-machining/) and the passes of a
 [Flat-bottom V-carve](/guide/operations/flat-bottom-v-carve/) are shown under their source operation,
 in cutting order. The round chevron on the source row shows or hides them. They move, duplicate, and
@@ -100,7 +96,7 @@ turn on or off with the source, but each has its own tool, feeds, and toolpath e
 
 ## Generation
 
-<Screenshot src={generationMenu} maxWidth={341} alt="The toolpath generation menu reading Toolpaths up to date above a Stop button, and a Display section setting the 2D renderer to GPU or Canvas" caption="The generation menu reports calculation status. In the Preview Build, its Display section also controls the Sketch toolpath renderer." />
+<Screenshot src={generationMenu} maxWidth={341} alt="The toolpath generation menu reading Toolpaths up to date above a Stop button, and a Display section setting the 2D renderer to GPU or Canvas" caption="The generation menu reports calculation status. Its Display section also controls the Sketch toolpath renderer." />
 
 Toolpaths generate when an enabled operation is visible. The generation gear menu shows
 **Toolpaths up to date**, **Generating (…)**, **Generation paused**, or **Generation failed**.

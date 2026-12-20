@@ -6,7 +6,6 @@ availability: stable
 status: draft
 ---
 
-import Availability from '../../../../components/Availability.astro';
 import Screenshot from '../../../../components/Screenshot.astro';
 import planRecommendations from '../../../../assets/manual/cam-setup/cam-plan/recommendations.png';
 import { Aside, Steps } from '@astrojs/starlight/components';
@@ -52,16 +51,12 @@ CAM Plan recommendations can be incomplete or unsuitable for your stock, cutter,
 
 ## Tool numbers and presets
 
-<Availability kind="preview" />
-
 Tools already in the project show their T-number in the tool picker. If the chosen tool has
 [material presets](/guide/cam-setup/tool-library/#material-presets), a **Preset** field copies the
 preset's values into the proposed operation. Choose it before you create the operations, or change
 it later in the operation's properties.
 
 ## Rest passes and pocket finishes
-
-<Availability kind="preview" />
 
 After a **Pocket** rough operation, CAM Plan can propose one or more linked rest passes, named
 **Pocket rest 1**, **Pocket rest 2**, and so on. Each uses a smaller tool for material the earlier

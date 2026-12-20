@@ -6,7 +6,6 @@ availability: stable
 status: draft
 ---
 
-import Availability from '../../../../components/Availability.astro';
 import Screenshot from '../../../../components/Screenshot.astro';
 import { Aside } from '@astrojs/starlight/components';
 import patternParallel from '../../../../assets/manual/operations/3d-surface-finish/pattern-parallel.png';
@@ -145,8 +144,6 @@ Waterline's adaptive rings are subject to a coverage budget and are not generate
 region-limited target. A smaller cusp target or spacing can produce a dense path without making unreachable geometry machinable.
 
 ### Models taller than the stock
-
-<Availability kind="preview" />
 
 When the model reaches above the stock, Waterline starts at the stock top. Parallel and Constant
 scallop skip the higher stretches instead of cutting a flat step there. Rapid moves above the stock follow the project's

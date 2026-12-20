@@ -6,7 +6,6 @@ availability: stable
 status: draft
 ---
 
-import Availability from '../../../../components/Availability.astro';
 import Screenshot from '../../../../components/Screenshot.astro';
 import { Aside } from '@astrojs/starlight/components';
 import cleanupPasses from '../../../../assets/manual/operations/3d-surface-cleanup/cleanup-passes.png';
@@ -58,8 +57,6 @@ inspect the remaining walls and floors before changing the target or machining o
 </Aside>
 
 ### Models taller than the stock
-
-<Availability kind="preview" />
 
 Cleanup works only at or below the top of the stock, even when the model reaches higher. Rapid moves above the stock follow the project's
 [**Model above stock**](/guide/cam-setup/clamps-and-clearances/#models-taller-than-the-stock) setting.

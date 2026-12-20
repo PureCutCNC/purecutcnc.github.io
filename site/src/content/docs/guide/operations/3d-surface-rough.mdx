@@ -6,7 +6,6 @@ availability: stable
 status: draft
 ---
 
-import Availability from '../../../../components/Availability.astro';
 import Screenshot from '../../../../components/Screenshot.astro';
 import roughLevels from '../../../../assets/manual/operations/3d-surface-rough/rough-levels.png';
 import roughResult from '../../../../assets/manual/operations/3d-surface-rough/result.png';
@@ -55,8 +54,6 @@ does not clear underneath a neighbouring part whose bottom sits above the cut. N
 omit a pass. Review the warnings and the preview rather than assuming each level is continuous.
 
 ### Models taller than the stock
-
-<Availability kind="preview" />
 
 Roughing starts at the top of the stock, even when the model reaches higher. Rapid moves above the stock follow the project's
 [**Model above stock**](/guide/cam-setup/clamps-and-clearances/#models-taller-than-the-stock) setting.

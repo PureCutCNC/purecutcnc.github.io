@@ -6,7 +6,6 @@ availability: stable
 status: draft
 ---
 
-import Availability from '../../../../components/Availability.astro';
 import Screenshot from '../../../../components/Screenshot.astro';
 import roundoverEdge from '../../../../assets/manual/operations/engrave/roundover-edge.png';
 import engraveDirect from '../../../../assets/manual/operations/engrave/direct.png';
@@ -53,8 +52,6 @@ See [Trochoidal cutting](/guide/strategies/trochoidal-cutting/#slots) for the wi
 
 ## Shaped cutters
 
-<Availability kind="preview" />
-
 In milling projects, Engrave also accepts the two
 [profile cutters](/guide/cam-setup/tool-library/#profile-cutters).
 
@@ -68,8 +65,6 @@ as wide as the cutter. With **Trochoidal**, the flat floor can also be narrower 
 set. Both messages allow export.
 
 ### Round over an edge
-
-<Availability kind="preview" />
 
 <Screenshot src={roundoverEdge} alt="Simulated board with its top edge rounded over all the way around by the roundover bit, inside the channel left by the outside route" caption="The full roundover: a 1/2 in bit at a depth of 0.25 in." />
 
