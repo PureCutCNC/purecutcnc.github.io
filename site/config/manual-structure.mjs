@@ -101,7 +101,7 @@ export const PAGES = [
 	page('/guide/verify-export/3d-view/', 'verify-export', '3D view', 'reference', 'W5'),
 	page('/guide/verify-export/simulation/', 'verify-export', 'Simulation', 'task', 'W5'),
 	page('/guide/verify-export/gcode-export/', 'verify-export', 'Exporting G-code', 'task', 'W5'),
-	page('/guide/verify-export/exported-motion/', 'verify-export', 'Exported motion inspector', 'reference', 'W5'),
+	page('/guide/verify-export/verify/', 'verify-export', 'Verify a toolpath', 'task', 'W5'),
 	page('/guide/verify-export/setup-booklets/', 'verify-export', 'Setup booklets', 'task', 'W5'),
 	page('/guide/verify-export/model-export-and-print/', 'verify-export', 'Exporting models and printing', 'task', 'W5'),
 

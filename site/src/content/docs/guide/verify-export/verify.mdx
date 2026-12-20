@@ -1,0 +1,114 @@
+---
+title: Verify a toolpath
+description: Compare the model, the generated toolpath, and the exported program, then find gouges, leftover material, and missing cuts.
+pageType: task
+availability: preview
+status: draft
+---
+
+import AppIcon from '../../../../components/AppIcon.astro';
+import VisualPending from '../../../../components/VisualPending.astro';
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+**Verify** checks your work in two ways: whether the cuts leave the shape you designed, and whether
+the program you export makes the same cuts. It marks each difference on the stock, so you can go
+straight to it.
+
+## Before you start
+
+- Generate the operations you want to check, and leave their toolpaths visible. Hidden operations are
+  not part of the comparison.
+- To check the exported program, choose a machine first. See [Machines](/guide/cam-setup/machines/).
+
+## Run a verification
+
+<Steps>
+
+1. Open the **Simulation** tab and choose the setup in the workspace face control.
+
+2. Select the operation to check up to. The result covers it and the visible operations before it.
+   With no operation selected, it covers every visible operation in the setup.
+
+3. Click <AppIcon name="verify" /> **Verify**. The **Verify exported path** panel opens; drag it out of
+   the way if you need to.
+
+4. Under **Compare**, choose a comparison from the table below.
+
+5. Check **Tolerance**, then click **Run verification**. **Cancel** stops a long run.
+
+6. Click a finding to see where it is.
+
+</Steps>
+
+<VisualPending id="s5-verify-findings" />
+
+## Comparisons
+
+| Compare | Answers |
+| --- | --- |
+| **Model ↔ internal** | Do the generated toolpaths leave the shape of the model? |
+| **Model ↔ exported** | Does the exported program leave the shape of the model? |
+| **Internal ↔ exported** | Does the exported program make the same cuts as the generated toolpaths? |
+
+Start with **Model ↔ exported**: it checks the program you will run. If it finds a problem, the other
+two show where it comes from. The same finding in **Model ↔ internal** means the operation or the
+design needs a change. A finding in **Internal ↔ exported** comes from the export, so check the machine
+definition.
+
+## Tolerance
+
+For a model comparison, **Tolerance** is how far above or below the model the cut may be. The default is
+0.0005 in or 0.01 mm. Sideways, the limit is never finer than one cell of the simulation grid, so raise
+**Detail** in the toolbar to check small features more closely.
+
+## Read the results
+
+The stock is drawn in grey, and each kind of finding has its own color. The panel shows the color key,
+a summary, and the findings under each operation. In a model comparison, the findings are listed under
+the last operation checked, with the name of the operation that **last cut** each place. The operations
+before it read **Included**.
+
+| Finding | Meaning |
+| --- | --- |
+| **Gouge** | The cut goes into the part. |
+| **Unintended leftover** | Material remains where the operations should have removed it. |
+| **Intended leftover** | Material remains on purpose, such as stock to leave. It is not counted as a deviation. |
+| **Missing cut** | The exported program leaves out a cut. |
+| **Extra cut** | The exported program has a cut that the toolpath does not. |
+| **Feed** | A move has a different feed, or none. |
+| **Unverified** | The operation could not be checked. The reason is listed under its name. |
+
+**Unverified** is not a pass. Check that operation another way, for example with
+[Simulation](/guide/verify-export/simulation/) or the controller's own preview.
+
+After you edit the project, the results are cleared. If you choose another operation, setup,
+comparison, detail, or tolerance, the panel says that the result is out of date. Click
+**Run verification** again.
+
+## Shaped cutters and shaped stock
+
+When the setup uses a bowl / tray or point-cutting roundover cutter, or the stock is made from two
+sketches, **Internal ↔ exported** also compares the stock that the two paths leave. Here **Tolerance** is
+how much the two surfaces may differ in height. Two more findings can appear: **Extra material removed**
+and **Material left by export**. Each shows its area and largest height difference.
+
+**Stock comparison unavailable for this run.** means that a cut was missing or could not be read.
+
+## What Verify does not check
+
+- **Setups on Around, and rotary cuts,** are not compared with the model. Use Simulation.
+- **Your machine.** Verify reads the exported program back and works out its path. It cannot check the
+  controller's settings, the work zero, the tool you fitted, or the workholding.
+- **Engraving on a solid part.** An engraved line cuts into the model, so it can be reported as a gouge
+  even when it is what you want.
+
+<Aside type="danger" title="Safety: a clean result is not permission to cut">
+	Check the setup at the machine and follow [Working safely](/guide/start-here/safety/) before you run
+	the program.
+</Aside>
+
+## Related pages
+
+- [Simulation](/guide/verify-export/simulation/): watch the cut in order.
+- [Exporting G-code](/guide/verify-export/gcode-export/): save the program.
+- [Troubleshooting](/guide/reference/troubleshooting/): what to do about warnings.

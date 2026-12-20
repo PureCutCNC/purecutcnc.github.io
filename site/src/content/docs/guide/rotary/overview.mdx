@@ -3,11 +3,7 @@ title: Rotary machining
 description: Set up a bar in a rotary axis and understand Around, the unrolled sheet, and Top and Bottom machining.
 pageType: concept
 availability: stable
-status: reviewed
-reviewed:
-  appCommit: 74b8276fcbf75291ac83fd9cd46f8d6ef74207f3
-  date: 2026-11-17
-  by: Claude (0.6.0 release pass)
+status: draft
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -82,7 +78,8 @@ The built-in rotary machines, such as **grblHAL + rotary A** or **GRBL 1.1 + rot
 motor)**, take their rotary orientation from the stock: the rotary turns about **Stock** >
 **Axis**, so one machine serves a bar along X or along Y and there is nothing to set. The machine
 list shows **Follows the bar (now along X)**, and export says the A orientation follows the stock.
-Two of them need a project in mm. See
+**GRBL + gSender (borrowed Y)** is the exception: it needs the bar along X. Three of them need a project
+in mm. See
 [Built-in rotary machines](/guide/cam-setup/machines/#built-in-rotary-machines).
 
 A machine of your own has a fixed orientation. In the machine editor, set **Rotary axis** to

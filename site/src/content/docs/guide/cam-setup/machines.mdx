@@ -104,11 +104,12 @@ See [Rotary machining](/guide/rotary/overview/#machine-rotary-axis) and
 
 ### Built-in rotary machines
 
-Six built-in machines carry a rotary axis:
+Seven built-in machines carry a rotary axis:
 
 | Machine | Rotary | Setup notes from its description |
 | --- | --- | --- |
 | **GRBL 1.1 + rotary (borrowed motor)** | The Y motor for a bar along X, the X motor for a bar along Y | Set that axis's steps/mm as steps per degree; soft limits off (`$20=0`). mm only. |
+| **GRBL + gSender (borrowed Y)** | The Y motor, bar along X only | For a stock GRBL board run from gSender. Turn on **Rotary Mode** in gSender and leave **Use A-axis for grbl** off. The program uses A, which gSender sends to the board as Y. mm only. |
 | **GRBL 4-axis fork + rotary A** | Own axis A | Grbl 1.1 fork boards with a fourth axis. Soft limits off (`$20=0`) or `$133` past any job; in gSender enable **Use A-axis for grbl**. mm only. |
 | **grblHAL + rotary A** | Own axis A | Put A in the rotary axes setting (`$376`); soft limits off (`$20=0`) or `$133` past any job. |
 | **Mach3 + rotary A** | Own axis A | Tick A as angular, turn Rot 360 rollover off, and turn A soft limits off. |
@@ -116,13 +117,13 @@ Six built-in machines carry a rotary axis:
 | **LinuxCNC + rotary A** | Own axis A | Set `[AXIS_A]` limits wide and leave `WRAPPED_ROTARY` off. |
 
 A counts past 360° in every rotary program, so rollover and A soft limits must not stop it.
-These machines follow the project's bar: one machine serves a bar along X or along Y. The
+Apart from the gSender one, these machines follow the project's bar: one machine serves a bar along X or along Y. The
 manager summary reads, for example, **Follows the bar (now along X), on its own axis (A)**, and
 the export dialog names the axis it turns about (and, for the borrowed motor, the motor). A copy
 saved or duplicated from one gets the open project's axis as a fixed **Bar along X** or **Bar
 along Y**.
 
-The borrowed-motor GRBL machine and **GRBL 4-axis fork + rotary A** turn the rotary in mm only.
+The two borrowed-motor GRBL machines and **GRBL 4-axis fork + rotary A** turn the rotary in mm only.
 In an inch rotary project the machine picker and the export dialog show the machine's name followed by
 **turns the rotary in millimetres only. Change the project units to mm to export rotary
 operations.**, and its turning operations are not exported.

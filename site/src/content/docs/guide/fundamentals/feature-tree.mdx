@@ -6,6 +6,7 @@ availability: stable
 status: draft
 ---
 
+import Availability from '../../../../components/Availability.astro';
 import Screenshot from '../../../../components/Screenshot.astro';
 import faceSections from '../../../../assets/manual/fundamentals/feature-tree/face-sections.png';
 import AppIcon from '../../../../components/AppIcon.astro';
@@ -68,6 +69,18 @@ What the panel shows depends on the selection.
 | Several features | The same fields, showing **Mixed values** where the features differ, plus **Group** or **Ungroup** and **Delete selected**. |
 | Tabs or clamps | Their size, position, and height, for one or several at a time. See [Tabs](/guide/cam-setup/tabs/) and [Clamps and clearances](/guide/cam-setup/clamps-and-clearances/). |
 
+### Filter the tree and Properties
+
+<Availability kind="preview" />
+
+- **Filter features** and **Filter regions**, beside those headings in the tree, show only the rows whose
+  names match what you type. You cannot reorder rows while a filter is on. The show and hide buttons
+  still act on every item, not only the matches.
+- **Filter properties**, beside **Expand properties panel**, finds a setting by its name, including in
+  closed groups.
+
+**Clear filter** empties the box. <kbd>Esc</kbd> clears it, then closes it.
+
 When the panel is longer than its space, round arrow buttons appear: **Scroll to top** and **Scroll
 to bottom**. Expanding or closing the panel keeps a value you are still typing.
 
@@ -75,7 +88,7 @@ The **Shape** section holds what linked copies share; when a feature has linked 
 reads **Shape (shared with N instances)**, and **Make unique** appears there. The **Instance**
 section holds what belongs to this copy alone. See [Linked features](/guide/fundamentals/linked-features/).
 
-A feature's properties also show a warning when its profile crosses itself (**This profile
+A warning appears at the top of a feature's properties when its profile crosses itself (**This profile
 self-intersects. 3D/CAM results may be invalid.**) or reaches past the stock (**This profile extends
 outside the stock boundary.**).
 
