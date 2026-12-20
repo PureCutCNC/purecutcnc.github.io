@@ -59,6 +59,7 @@ export const PAGES = [
 	page('/guide/design/dimensions-and-constraints/', 'design', 'Dimensions and constraints', 'task', 'W2'),
 	page('/guide/design/importing-2d/', 'design', 'Importing SVG, DXF, and projects', 'task', 'W2'),
 	page('/guide/design/importing-3d-models/', 'design', 'Importing 3D models', 'task', 'W2'),
+	page('/guide/design/importing-vectric-projects/', 'design', 'Importing Vectric projects', 'task', 'W2'),
 	page('/guide/design/backdrop-images/', 'design', 'Backdrop images', 'task', 'W2'),
 
 	page('/guide/cam-setup/tool-library/', 'cam-setup', 'Tool library', 'reference', 'W3'),

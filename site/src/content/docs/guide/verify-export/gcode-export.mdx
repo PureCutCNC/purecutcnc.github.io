@@ -12,6 +12,7 @@ reviewed:
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 import Availability from '../../../../components/Availability.astro';
+import AppIcon from '../../../../components/AppIcon.astro';
 import Screenshot from '../../../../components/Screenshot.astro';
 import shopbotExport from '../../../../assets/manual/verify-export/gcode-export/shopbot-export.png';
 import exportDialog from '../../../../assets/manual/verify-export/gcode-export/cam-export-dialog.png';
@@ -28,7 +29,8 @@ G-code export prepares a controller program from the selected operation checklis
 
 <Steps>
 
-1. Open **Export G-code** from the CAM controls.
+1. Click **Export** in the operations toolbar. To export only the selected operation, click
+   <AppIcon name="gcode-export" /> **Export G-code for this operation** in the header of its Properties.
 
 2. Confirm **Machine**, **Origin**, and **Project units**. Use **Change** to choose a different machine.
 

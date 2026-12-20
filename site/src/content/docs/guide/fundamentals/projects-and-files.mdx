@@ -102,46 +102,9 @@ for other imports and exports.
 
 ## Import a Vectric project
 
-**Import project** creates a new PureCutCNC project from an Aspire (`.crv3d`), Vectric VCarve,
-or Cut2D (`.crv`) file made with version 6.5 or later.
-
-<Steps>
-
-1. Click <AppIcon name="import" /> **Import project** in the top toolbar. On a tablet, the button is
-   at the top of the Project drawer. The new project replaces the open one, so save that first.
-
-2. Click **Choose a .crv3d or .crv file** and pick the file.
-
-3. Choose the **Sheet to import**. One sheet becomes one project; import the file again for another
-   sheet.
-
-4. Check **Target project units**. If the sheet has 3D reliefs, check **Surface tolerance** too.
-   Smaller values keep more detail and make a larger model.
-
-5. Click **Import project**, then read the **Conversion report**.
-
-</Steps>
-
-| In the Vectric file | In the project |
-| --- | --- |
-| Sheet size and thickness | Stock |
-| Vectors | Line features, in a folder for each layer. Text arrives as outlines. |
-| 3D reliefs | Models. Separate reliefs become separate models. |
-| Holding tabs | Tabs, except on rotary sheets |
-| Two-sided sheet | Top and Bottom setups |
-| Toolpaths | Not imported. Add operations in PureCutCNC. |
-
-The report marks each item **Mapped**, **Omitted**, **Unsupported**, or **Review**. Check every
-**Review** item against the original, for example a relief that was simplified to stay within the size
-limit.
-
-Line features can be engraved and V-carved as they are. To cut a closed one as a pocket or a part,
-change its **Operation** to **Subtract** or **Add**.
-
-<Aside type="danger" title="Safety: check the job before you cut it">
-	The import does not bring over tools, toolpaths, or your machine's settings. Check the stock
-	thickness, origin, tabs, and, for two-sided work, the flip axis before you add operations.
-</Aside>
+<AppIcon name="import" /> **Import project** turns an Aspire (`.crv3d`), Vectric VCarve, or Cut2D
+(`.crv`) file into a new PureCutCNC project, with its stock, vectors, reliefs, and tabs. See
+[Importing Vectric projects](/guide/design/importing-vectric-projects/).
 
 ## Project name and format
 
@@ -204,4 +167,6 @@ created project. See [Rotary machining](/guide/rotary/overview/) for the bar and
   **Start your part** card.
 - [Importing SVG, DXF, and projects](/guide/design/importing-2d/#camj): bring features in from
   another project.
+- [Importing Vectric projects](/guide/design/importing-vectric-projects/): start a project from
+  an Aspire, Vectric VCarve, or Cut2D file.
 - [Quick Start](/quickstart/): a first project from a blank template to G-code.

@@ -10,6 +10,7 @@ reviewed:
   by: frankp
 ---
 
+import AppIcon from '../../../../components/AppIcon.astro';
 import Screenshot from '../../../../components/Screenshot.astro';
 import modelPlacementPanel from '../../../../assets/manual/design/importing-3d-models/model-placement-panel.png';
 import multiBody from '../../../../assets/manual/design/importing-3d-models/multi-body-import.png';
@@ -34,7 +35,7 @@ on [Importing SVG, DXF, and projects](/guide/design/importing-2d/).
 <Screenshot src={multiBody} alt="A three-body OBJ after importing: the feature tree holds a group of three model features, and the 3D view shows a block, a cylinder and a wedge sitting inside the stock" caption="A file with several bodies arrives as one group holding a model feature per body." />
 <Steps>
 
-1. Click **Import geometry**, then choose the `.stl`, `.obj`, `.step`, `.stp`, or `.3dClip` file.
+1. Click <AppIcon name="import-geometry" /> **Import geometry** in the top toolbar, then choose the `.stl`, `.obj`, `.step`, `.stp`, or `.3dClip` file.
 
 2. Set **Source units** (a STEP file states its own; the dialog shows **Units declared in the file**).
 
@@ -95,7 +96,7 @@ connection in the web app.
 
 ## Vectric 3D clipart
 
-A `.3dClip` file holds a relief, a raised surface with no underside. Import it with **Import geometry**
+A `.3dClip` file holds a relief, a raised surface with no underside. Import it with <AppIcon name="import-geometry" /> **Import geometry**
 like any other model. The dialog shows the preview picture stored in the file, the number of
 components, and the size. Several components are combined into one surface.
 
@@ -103,7 +104,7 @@ components, and the size. Several components are combined into one surface.
 enter a larger value.
 
 To open a whole Aspire, Vectric VCarve, or Cut2D project, see
-[Import a Vectric project](/guide/fundamentals/projects-and-files/#import-a-vectric-project).
+[Importing Vectric projects](/guide/design/importing-vectric-projects/).
 
 ## Place the model
 
@@ -225,6 +226,8 @@ where they accept add-or-model features, such as edge route outside and surface 
 
 ## Related pages
 
+- [Importing Vectric projects](/guide/design/importing-vectric-projects/): a whole Aspire, Vectric VCarve,
+  or Cut2D project, reliefs included.
 - [Features, roles, and depth](/guide/fundamentals/features-and-roles/): the model role.
 - [Exporting models and printing](/guide/verify-export/model-export-and-print/): exporting a model
   back out.

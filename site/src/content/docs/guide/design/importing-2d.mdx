@@ -10,6 +10,7 @@ reviewed:
   by: frankp
 ---
 
+import AppIcon from '../../../../components/AppIcon.astro';
 import Screenshot from '../../../../components/Screenshot.astro';
 import importDialog from '../../../../assets/manual/design/importing-2d/import-dialog.png';
 import svgSummary from '../../../../assets/manual/design/importing-2d/svg-summary.png';
@@ -17,11 +18,11 @@ import dxfLayers from '../../../../assets/manual/design/importing-2d/dxf-layers.
 import projectFolders from '../../../../assets/manual/design/importing-2d/project-folders.png';
 import { Aside, Steps } from '@astrojs/starlight/components';
 
-**Import geometry** brings shapes from other programs into the project as ordinary features, which you
+<AppIcon name="import-geometry" /> **Import geometry** brings shapes from other programs into the project as ordinary features, which you
 can move, edit, and machine like drawn ones. This page covers 2D files and `.camj` projects; STL,
 OBJ, STEP, and Vectric clipart models are on
 [Importing 3D models](/guide/design/importing-3d-models/). To open a whole Vectric project, see
-[Import a Vectric project](/guide/fundamentals/projects-and-files/#import-a-vectric-project).
+[Importing Vectric projects](/guide/design/importing-vectric-projects/).
 
 ## Before you start
 
@@ -35,7 +36,7 @@ OBJ, STEP, and Vectric clipart models are on
 <Screenshot maxWidth={560} src={importDialog} alt="The Import geometry dialog with bracket.svg chosen: Geometry mode Auto, an import summary of nine shapes made up of two open lines, one closed line, one add solid and five subtract solids, and Source units detected as Inch against Project units Inch" caption="The dialog reads the file and reports what it will create before you import." />
 <Steps>
 
-1. Click **Import geometry** in the top toolbar.
+1. Click <AppIcon name="import-geometry" /> **Import geometry** in the top toolbar.
 
 2. Under **Source file**, click **Choose SVG, DXF, STL, OBJ, STEP, .3dClip, or .camj** and pick the file.
    The dialog reads it and shows its **Settings**: the **Format**, the detected **Source units**, and
@@ -157,3 +158,5 @@ Imported features can be edited in a sketch-editing session like drawn ones.
 - [Backdrop images](/guide/design/backdrop-images/): trace over a picture instead of importing it.
 - [Text](/guide/design/text/#machining-text): machining lettering.
 - [Projects and files](/guide/fundamentals/projects-and-files/): opening a whole project.
+- [Importing Vectric projects](/guide/design/importing-vectric-projects/): a whole Aspire, Vectric VCarve,
+  or Cut2D project.

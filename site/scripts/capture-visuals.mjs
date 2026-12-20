@@ -558,6 +558,15 @@ async function setNumberField(page, selector, value) {
 	if (got !== value) throw new Error(`${selector} is ${got}, expected ${value}`)
 }
 
+const VECTRIC_SAMPLE = 'app:work/vectric/Trout_Bookends/Trout_Bodies.crv3d'
+
+/** Import the Vectric project the fixture loaded into the dialog, and wait for the report. */
+async function importVectricProject(page) {
+	await page.locator('.dialog--import-project .dialog-footer .btn-primary').click()
+	await page.waitForSelector('.vectric-report', { timeout: 240000 })
+	await page.waitForTimeout(1500)
+}
+
 /** Open Import geometry and choose a file. The dialog builds its file input when it opens. */
 async function importFile(page, source) {
 	await page.getByRole('button', { name: 'Import geometry' }).click()
@@ -4093,6 +4102,37 @@ const RECIPES = [
 		},
 		clip: null, // tree and 3D view together are the subject
 	},
+	// Vectric project import, from an Aspire file with reliefs, vectors and tabs. The file is
+	// a Vectric sample kept in the app checkout's work folder, so it is not committed here.
+	{
+		id: 'vectric-import-settings',
+		asset: 'design/importing-vectric-projects/import-settings.png',
+		fixture: VECTRIC_SAMPLE,
+		viewport: { width: 1440, height: 900 },
+		clip: clipDialog('.dialog--import-project', 40),
+	},
+	{
+		id: 'vectric-conversion-report',
+		asset: 'design/importing-vectric-projects/conversion-report.png',
+		fixture: VECTRIC_SAMPLE,
+		viewport: { width: 1440, height: 900 },
+		steps: importVectricProject,
+		clip: clipDialog('.dialog--import-project', 40),
+	},
+	{
+		id: 'vectric-imported-project',
+		asset: 'design/importing-vectric-projects/imported-project.png',
+		fixture: VECTRIC_SAMPLE,
+		viewport: { width: 1440, height: 900 },
+		storage: WIDE_TREE,
+		async steps(page) {
+			await importVectricProject(page)
+			await page.locator('.dialog--import-project .dialog-footer').getByRole('button', { name: 'Close', exact: true }).click()
+			await page.waitForTimeout(1200)
+			await show3D(page)
+			await page.waitForTimeout(4000)
+		},
+	},
 	{
 		id: 'import-step-settings',
 		asset: 'design/importing-3d-models/step-settings.png',
@@ -5092,6 +5132,20 @@ async function capture(browser, recipe) {
 				{ timeout: 180000 },
 			)
 			await page.waitForTimeout(4000)
+		} else if (/^app:.+\.(crv|crv3d)$/i.test(recipe.fixture ?? '')) {
+			// A Vectric project, which is imported rather than opened. The recipe starts with
+			// the Import project dialog showing the file's settings, before anything is imported.
+			await page.getByRole('button', { name: /^close$/i }).first().click().catch(() => {})
+			await page.waitForTimeout(600)
+			await page.getByRole('button', { name: 'Import project', exact: true }).click()
+			await page.waitForSelector('.dialog--import-project')
+			await page.locator('.dialog--import-project input[type=file]').setInputFiles(projectFixturePath(recipe.fixture))
+			await page.waitForFunction(
+				() => /Sheet to import/.test(document.querySelector('.dialog--import-project')?.innerText ?? ''),
+				null,
+				{ timeout: 120000 },
+			)
+			await page.waitForTimeout(1500)
 		} else if (/^(site\/fixtures\/|app:)/.test(recipe.fixture ?? '')) {
 			// A project file rather than one bundled with the app. Open project builds
 			// a transient file input, so it is driven through the file chooser event.
