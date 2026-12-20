@@ -1257,7 +1257,7 @@
 		{
 			"id": "import-model-orientation",
 			"page": "/guide/design/importing-3d-models/",
-			"afterHeading": "Orientation",
+			"afterHeading": "Rotate model",
 			"kind": "screenshot",
 			"purpose": "Show model rotation and lift controls with their immediate 3D effect.",
 			"brief": "An imported model in 3D view with the orientation section open to X, Y, Z, quarter-turn, lift, and reset controls.",
@@ -2787,6 +2787,18 @@
 			"brief": "Sketch view of a pocket with a sharp-cornered outline, with a source Pocket and one rest pass under it in the operations list, the rest pass selected and Generated Regions open in its properties.",
 			"asset": "strategies/rest-machining/linked-passes.png",
 			"alt": "Operations list with a rest pass under its source pocket, the rest toolpath in the pocket corners, and Generated Regions open in the properties",
+			"status": "proposed",
+			"blockedBy": []
+		},
+		{
+			"id": "s4-model-placement-panel",
+			"page": "/guide/design/importing-3d-models/",
+			"afterHeading": "Place the model",
+			"kind": "screenshot",
+			"purpose": "Show the placement tools beside the model they move.",
+			"brief": "Single imported model in milling stock with the Model placement panel open over the 3D view, showing the Position and Orient groups.",
+			"asset": "design/importing-3d-models/model-placement-panel.png",
+			"alt": "Model placement panel with the Position and Orient tools open over the 3D view of an imported model in its stock",
 			"status": "proposed",
 			"blockedBy": []
 		}
