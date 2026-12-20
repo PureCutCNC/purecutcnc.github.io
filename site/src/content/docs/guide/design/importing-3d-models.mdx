@@ -7,8 +7,8 @@ status: draft
 ---
 
 import Availability from '../../../../components/Availability.astro';
-import VisualPending from '../../../../components/VisualPending.astro';
 import Screenshot from '../../../../components/Screenshot.astro';
+import modelPlacementPanel from '../../../../assets/manual/design/importing-3d-models/model-placement-panel.png';
 import multiBody from '../../../../assets/manual/design/importing-3d-models/multi-body-import.png';
 import stepSettings from '../../../../assets/manual/design/importing-3d-models/step-settings.png';
 import modelOrientation from '../../../../assets/manual/design/importing-3d-models/model-orientation.png';
@@ -112,7 +112,7 @@ Select one or more imported models and click **Edit model placement…** in thei
 **Model placement** panel opens, and you can drag it out of the way. The same tools are in the model's
 context menu, under **Edit model placement…**.
 
-<VisualPending id="s4-model-placement-panel" />
+<Screenshot src={modelPlacementPanel} alt="Model placement panel over the 3D view, with Center X/Y, Center Z, Position model and Lift under Position, and Rotate model, Align to stock axis, Align model Z and Lay flat under Orient; the imported model stands above the stock" caption="The imported model starts above the stock here. Lift or Lay flat brings it down." />
 
 Each tool shows a preview. **Apply** keeps the change as one undo step. **Back**, **Close**, or
 <kbd>Esc</kbd> leaves the model as it was.
@@ -136,7 +136,7 @@ placed, and a hidden one must be shown before you turn it.
 
 ### Rotate model
 
-<Screenshot src={modelOrientation} alt="The 3D orientation properties of an imported model: Rotate X, Y and Z with minus and plus ninety degree buttons, a Lift of 0.9707, the note Model height 1.2103 in, and Reset to import orientation, beside a 3D view of the lifted model and the stock" caption="An imported model lifted above the stock. This screenshot comes from an earlier version of the app; the same settings are in Model placement." />
+<Screenshot src={modelOrientation} alt="Rotate model panel with X, Y and Z axis buttons, quarter-turn buttons, an Angle field with Turn, Undo turn and Reset preview, and three colored rings around the imported model in the 3D view" caption="Drag a ring, or choose an axis and type an angle." />
 
 Drag a ring in the 3D view to turn the model about the stock's X, Y, or Z axis. For an exact turn,
 choose the axis, type the **Angle**, and click **Turn**, or use the quarter-turn buttons. Turns add up,

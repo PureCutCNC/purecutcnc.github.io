@@ -6,7 +6,9 @@ availability: preview
 status: draft
 ---
 
-import VisualPending from '../../../../components/VisualPending.astro';
+import Screenshot from '../../../../components/Screenshot.astro';
+import shapedStockProperties from '../../../../assets/manual/fundamentals/layered-and-shaped-stock/shaped-stock-properties.png';
+import stockLayersEdit from '../../../../assets/manual/fundamentals/layered-and-shaped-stock/edit-layers.png';
 import { Aside, Steps } from '@astrojs/starlight/components';
 
 Most jobs use one flat blank. A milling project offers two alternatives: split the stock into
@@ -33,7 +35,7 @@ to one blank before you can make its stock shaped.
 Each layer is its own blank, cut on its own on the machine table. You keep one model and one set
 of project coordinates, and PureCutCNC works out which part of the model falls in each blank.
 
-<VisualPending id="s1-stock-layers-edit" />
+<Screenshot src={stockLayersEdit} alt="Stock properties with the Layers list open: Layer 1 and Layer 2 with their Z ranges, Split Z 1 at 0.375 and Z0 for all layers, beside the 3D view of the stock with the boundary between the layers and its drag handle" caption="Drag the handle in the 3D view or type Split Z to move the boundary." />
 
 <Steps>
 
@@ -106,7 +108,7 @@ restores the project's own origin **Z**.
 
 A shaped blank is described by two outlines: its shape from above, and its shape from the side.
 
-<VisualPending id="s1-shaped-stock-properties" />
+<Screenshot src={shapedStockProperties} alt="Expanded Stock properties for shaped stock: Shape, Color, Source sketches with Edit sketch buttons and Side alignment on the left, and the Side view of a board with a sloping underside on the right" caption="The Side view warns when part of the blank does not rest on the table." />
 
 <Steps>
 

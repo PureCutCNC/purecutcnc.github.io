@@ -8,10 +8,10 @@ status: draft
 
 import AppIcon from '../../../../components/AppIcon.astro';
 import Availability from '../../../../components/Availability.astro';
-import VisualPending from '../../../../components/VisualPending.astro';
 import toolManagement from '../../../../assets/manual/cam-setup/tool-library/tool-management.png';
 import { Aside, Steps } from '@astrojs/starlight/components';
 import Screenshot from '../../../../components/Screenshot.astro';
+import cutterSection from '../../../../assets/manual/cam-setup/tool-library/cutter-section.png';
 import plasmaTorch from '../../../../assets/manual/cam-setup/tool-library/plasma-torch.png';
 import toolLibraryImport from '../../../../assets/manual/cam-setup/tool-library/import-dialog.png';
 
@@ -34,7 +34,7 @@ you can still assign a tool in either unit system by hand.
 ## Managing
 
 
-<Screenshot src={toolManagement} maxWidth={400} alt="The Tools tab listing a 1/8 inch endmill, a 1/4 inch endmill and a 60 degree V-bit, each row carrying its own duplicate and remove buttons, above the Add tool and Import from library actions" caption="Every tool row carries its own duplicate and remove buttons." />
+<Screenshot src={toolManagement} maxWidth={400} alt="The Tools tab listing a 1/8 inch endmill, a 1/4 inch endmill and a 60 degree V-bit, each row carrying its own duplicate and remove buttons, below the icon buttons that add a tool, import from a library and export to a library" caption="Every tool row carries its own duplicate and remove buttons." />
 Use the tools list to add, duplicate, and remove the project’s cutters. Select a tool to edit its properties in the panel beside the list.
 
 Three buttons sit above the list:
@@ -204,7 +204,7 @@ Remove the tool from all operations first, then delete it.
 Two cutter types have a shaped edge. Both work in milling projects only. Their properties include a
 **Cutter section**, a drawing of the edge at the dimensions you entered.
 
-<VisualPending id="s2-cutter-section" />
+<Screenshot src={cutterSection} maxWidth={480} alt="Properties of the 3/4 in bowl / tray bit: Diameter 0.75, Corner radius 0.25, Cutting length 0.625 and the Cutter section drawing" caption="The Cutter section is drawn from the dimensions above it." />
 
 ### Bowl / tray
 
@@ -267,7 +267,7 @@ tool and project units; delay and material number do not. Check your consumable'
 and test your own settings. QtPlasmaC uses its material table for the actual cutting settings;
 Grbl plasma uses the torch fields for the pierce and drop sequence.
 
-<Screenshot src={plasmaTorch} maxWidth={401} alt="Plasma tool properties for the Powermax45 XP example: Type Plasma, Units Millimeters, Kerf width 1.4, Cut feed 5560, Plunge feed 300, Pierce height 3.8, Cut height 1.5, Pierce delay 0.2 s, and an empty QtPlasmaC material number" caption="A plasma tool holds kerf, feeds, heights and pierce delay. The example suits one torch and plate, not every table." />
+<Screenshot src={plasmaTorch} maxWidth={401} alt="Plasma tool properties for the 45 A Plasma example: Type Plasma, Units Millimeters, Kerf width 1.4, Cut feed 5560, Plunge feed 300, Pierce height 3.8, Cut height 1.5, Pierce delay 0.2 s, and an empty QtPlasmaC material number" caption="A plasma tool holds kerf, feeds, heights and pierce delay. The example suits one torch and plate, not every table." />
 
 ## Related pages
 

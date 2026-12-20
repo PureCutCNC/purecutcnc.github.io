@@ -6,7 +6,8 @@ availability: preview
 status: draft
 ---
 
-import VisualPending from '../../../../components/VisualPending.astro';
+import Screenshot from '../../../../components/Screenshot.astro';
+import flatBottomResult from '../../../../assets/manual/operations/flat-bottom-v-carve/result.png';
 import { Aside, Steps } from '@astrojs/starlight/components';
 
 **Flat-bottom V-carve** clears a flat floor with a flat endmill, then bevels the walls with a V-bit.
@@ -84,7 +85,7 @@ to the selection to clear a smaller area.
 Simulate all the passes together with **Through selected** on the V-bit row. Check that the floor is
 flat up to the bevel and that no ridge remains where the two tools meet.
 
-<VisualPending id="s3-flat-bottom-result" />
+<Screenshot src={flatBottomResult} alt="Simulated sign with the raised letters OAK in a pocket: a flat floor, and beveled walls on the letters and the rim" caption="Both passes run: the endmill clears the floor, and the V-bit bevels the walls." />
 
 <Aside type="danger" title="Safety: both tools need the same Z0">
 	The V-bit assumes the endmill has already cleared the floor. Run the passes in order, and touch off

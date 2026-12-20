@@ -7,8 +7,8 @@ status: draft
 ---
 
 import Availability from '../../../../components/Availability.astro';
-import VisualPending from '../../../../components/VisualPending.astro';
 import Screenshot from '../../../../components/Screenshot.astro';
+import roundoverEdge from '../../../../assets/manual/operations/engrave/roundover-edge.png';
 import engraveDirect from '../../../../assets/manual/operations/engrave/direct.png';
 import engraveTrochoidal from '../../../../assets/manual/operations/engrave/trochoidal.png';
 import engraveResult from '../../../../assets/manual/operations/engrave/result.png';
@@ -71,7 +71,7 @@ set. Both messages allow export.
 
 <Availability kind="preview" />
 
-<VisualPending id="s2-roundover-edge" />
+<Screenshot src={roundoverEdge} alt="Simulated board with its top edge rounded over all the way around by the roundover bit, inside the channel left by the outside route" caption="The full roundover: a 1/2 in bit at a depth of 0.25 in." />
 
 <Steps>
 

@@ -6,8 +6,9 @@ availability: preview
 status: draft
 ---
 
+import Screenshot from '../../../../components/Screenshot.astro';
+import verifyFindings from '../../../../assets/manual/verify-export/verify/findings.png';
 import AppIcon from '../../../../components/AppIcon.astro';
-import VisualPending from '../../../../components/VisualPending.astro';
 import { Aside, Steps } from '@astrojs/starlight/components';
 
 **Verify** checks your work in two ways: whether the cuts leave the shape you designed, and whether
@@ -40,7 +41,7 @@ straight to it.
 
 </Steps>
 
-<VisualPending id="s5-verify-findings" />
+<Screenshot src={verifyFindings} alt="Verify exported path panel after a Model ↔ exported run up to Pocket Rough, listing one Unintended leftover, with the same area colored orange on the stock and outlined" caption="Only the pocket has been cut, so the material around the part shows as Unintended leftover." />
 
 ## Comparisons
 
