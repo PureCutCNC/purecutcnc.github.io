@@ -50,7 +50,7 @@ To bring in a single Vectric 3D clipart (`.3dClip`) model instead, use <AppIcon 
 
 </Steps>
 
-<Screenshot src={importSettings} maxWidth={660} alt="The Import project dialog with Trout_Bodies.crv3d chosen: a preview of two carved trout, Aspire v6.504 with 1 sheet and 2 layers, a note that 4.4 MB of toolpaths are skipped, Sheet 1 at 9.00 × 11.00 × 0.750 in, Inch as the target units, and a surface tolerance of 0.0005 in" caption="The dialog reads the file before anything is imported." />
+<Screenshot src={importSettings} maxWidth={660} alt="The Import project dialog with star-panel.crv3d chosen: a preview of a spiky star relief, Aspire v12.010 with 1 sheet and 4 layers, a note that 0.9 KB of toolpaths are skipped, Sheet 1 at 10.00 × 10.00 × 1.000 in, Inch as the target units, and a surface tolerance of 0.0005 in" caption="The dialog reads the file before anything is imported." />
 
 ## Read the conversion report
 
@@ -63,7 +63,7 @@ The report lists what happened to each part of the file and marks it:
 | **Unsupported** | PureCutCNC cannot use it. Toolpaths are always reported here. |
 | **Review** | Imported, but check it against the original before cutting. |
 
-<Screenshot src={conversionReport} maxWidth={660} alt="The Conversion report for Sheet 1: stock, eight 2D vector contours and four 3D relief surfaces Mapped, the Vectric toolpaths Unsupported, and 28 converted holding tabs marked Review" caption="Every Review item needs a check before you cut." />
+<Screenshot src={conversionReport} maxWidth={660} alt="The Conversion report for Sheet 1: the stock, 29 2D vector contours and three 3D relief surfaces Mapped, and the Vectric toolpaths Unsupported" caption="Toolpaths are always reported as Unsupported. Check any Review item before you cut." />
 
 **Review** items include holding tabs, a two-sided sheet's flip, and a relief whose surface
 tolerance was raised to stay within the size limit. Click **Close** to start working on the
@@ -80,7 +80,7 @@ project.
 | Two-sided sheet | Top and Bottom setups |
 | Toolpaths | Not imported. Add operations in PureCutCNC. |
 
-<Screenshot src={importedProject} alt="The imported Trout_Bodies project in the 3D view: two pairs of trout reliefs on a 9 by 11 by 0.75 inch stock, each pair ringed by a green cut-out contour with small tab blocks, and the feature tree listing Layer 1 as a folder of contours" caption="Reliefs arrive as models and vectors as line features in a folder per layer." />
+<Screenshot src={importedProject} alt="The imported star-panel project in the 3D view: star-shaped reliefs on a 10 by 10 by 1 inch stock, crossed by green vector contours, and the feature tree listing Layer 1 as a folder of paths and contours" caption="Reliefs arrive as models and vectors as line features in a folder per layer." />
 
 Line features can be engraved and V-carved as they are. To cut a closed one as a pocket or a part,
 change its **Operation** to **Subtract** or **Add**. The reliefs are models, ready for the

@@ -558,7 +558,9 @@ async function setNumberField(page, selector, value) {
 	if (got !== value) throw new Error(`${selector} is ${got}, expected ${value}`)
 }
 
-const VECTRIC_SAMPLE = 'app:work/vectric/Trout_Bookends/Trout_Bodies.crv3d'
+// The app's own Vectric test file, loaded under the name the 0.7.0 release video gave it.
+const VECTRIC_SAMPLE = 'app:src/import/vectric/__fixtures__/torture_test.crv3d'
+const VECTRIC_SAMPLE_NAME = 'star-panel.crv3d'
 
 /** Import the Vectric project the fixture loaded into the dialog, and wait for the report. */
 async function importVectricProject(page) {
@@ -4102,12 +4104,12 @@ const RECIPES = [
 		},
 		clip: null, // tree and 3D view together are the subject
 	},
-	// Vectric project import, from an Aspire file with reliefs, vectors and tabs. The file is
-	// a Vectric sample kept in the app checkout's work folder, so it is not committed here.
+	// Vectric project import, from the app repository's own Aspire test file.
 	{
 		id: 'vectric-import-settings',
 		asset: 'design/importing-vectric-projects/import-settings.png',
 		fixture: VECTRIC_SAMPLE,
+		uploadName: VECTRIC_SAMPLE_NAME,
 		viewport: { width: 1440, height: 900 },
 		clip: clipDialog('.dialog--import-project', 40),
 	},
@@ -4115,6 +4117,7 @@ const RECIPES = [
 		id: 'vectric-conversion-report',
 		asset: 'design/importing-vectric-projects/conversion-report.png',
 		fixture: VECTRIC_SAMPLE,
+		uploadName: VECTRIC_SAMPLE_NAME,
 		viewport: { width: 1440, height: 900 },
 		steps: importVectricProject,
 		clip: clipDialog('.dialog--import-project', 40),
@@ -4123,6 +4126,7 @@ const RECIPES = [
 		id: 'vectric-imported-project',
 		asset: 'design/importing-vectric-projects/imported-project.png',
 		fixture: VECTRIC_SAMPLE,
+		uploadName: VECTRIC_SAMPLE_NAME,
 		viewport: { width: 1440, height: 900 },
 		storage: WIDE_TREE,
 		async steps(page) {
@@ -5139,7 +5143,11 @@ async function capture(browser, recipe) {
 			await page.waitForTimeout(600)
 			await page.getByRole('button', { name: 'Import project', exact: true }).click()
 			await page.waitForSelector('.dialog--import-project')
-			await page.locator('.dialog--import-project input[type=file]').setInputFiles(projectFixturePath(recipe.fixture))
+			await page.locator('.dialog--import-project input[type=file]').setInputFiles(
+				recipe.uploadName
+					? { name: recipe.uploadName, mimeType: 'application/octet-stream', buffer: readFileSync(projectFixturePath(recipe.fixture)) }
+					: projectFixturePath(recipe.fixture),
+			)
 			await page.waitForFunction(
 				() => /Sheet to import/.test(document.querySelector('.dialog--import-project')?.innerText ?? ''),
 				null,

@@ -2222,10 +2222,10 @@
 		"blockedBy": []
 	},
 	"design/importing-vectric-projects/import-settings.png": {
-		"shows": "The Import project dialog with Trout_Bodies.crv3d chosen: a preview of two carved trout, Aspire v6.504 with 1 sheet and 2 layers, a note that 4.4 MB of toolpaths are skipped, Sheet 1 at 9.00 × 11.00 × 0.750 in, Inch as the target units, and a surface tolerance of 0.0005 in",
+		"shows": "The Import project dialog with star-panel.crv3d chosen: a preview of a spiky star relief, Aspire v12.010 with 1 sheet and 4 layers, a note that 0.9 KB of toolpaths are skipped, Sheet 1 at 10.00 × 10.00 × 1.000 in, Inch as the target units, and a surface tolerance of 0.0005 in",
 		"source": "capture",
 		"appCommit": "ce85b7b0218cef95297e533893f5ae2ef78465a6",
-		"fixture": "app:work/vectric/Trout_Bookends/Trout_Bodies.crv3d",
+		"fixture": "app:src/import/vectric/__fixtures__/torture_test.crv3d",
 		"viewport": "1440x900@2x",
 		"theme": "dark",
 		"locale": "en",
@@ -2233,10 +2233,10 @@
 		"blockedBy": []
 	},
 	"design/importing-vectric-projects/conversion-report.png": {
-		"shows": "The Conversion report for Sheet 1: stock, eight 2D vector contours and four 3D relief surfaces Mapped, the Vectric toolpaths Unsupported, and 28 converted holding tabs marked Review",
+		"shows": "The Conversion report for Sheet 1: the stock, 29 2D vector contours and three 3D relief surfaces Mapped, and the Vectric toolpaths Unsupported",
 		"source": "capture",
 		"appCommit": "ce85b7b0218cef95297e533893f5ae2ef78465a6",
-		"fixture": "app:work/vectric/Trout_Bookends/Trout_Bodies.crv3d",
+		"fixture": "app:src/import/vectric/__fixtures__/torture_test.crv3d",
 		"viewport": "1440x900@2x",
 		"theme": "dark",
 		"locale": "en",
@@ -2244,10 +2244,10 @@
 		"blockedBy": []
 	},
 	"design/importing-vectric-projects/imported-project.png": {
-		"shows": "The imported Trout_Bodies project in the 3D view: two pairs of trout reliefs on a 9 by 11 by 0.75 inch stock, each pair ringed by a green cut-out contour with small tab blocks, and the feature tree listing Layer 1 as a folder of contours",
+		"shows": "The imported star-panel project in the 3D view: star-shaped reliefs on a 10 by 10 by 1 inch stock, crossed by green vector contours, and the feature tree listing Layer 1 as a folder of paths and contours",
 		"source": "capture",
 		"appCommit": "ce85b7b0218cef95297e533893f5ae2ef78465a6",
-		"fixture": "app:work/vectric/Trout_Bookends/Trout_Bodies.crv3d",
+		"fixture": "app:src/import/vectric/__fixtures__/torture_test.crv3d",
 		"viewport": "1440x900@2x",
 		"theme": "dark",
 		"locale": "en",
