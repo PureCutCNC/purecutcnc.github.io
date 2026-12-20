@@ -62,6 +62,17 @@ number and at least one was set by hand, export stops with an error such as **T3
 "1/4" Endmill" and "60° V-bit". Assign different numbers before exporting them together.** Change one
 number in the Tools tab, or export the operations separately.
 
+### Linked passes
+
+[Rest passes](/guide/strategies/rest-machining/) and
+[Flat-bottom V-carve](/guide/operations/flat-bottom-v-carve/) passes can go in one program or in
+separate files, for example when you change tools by hand. Each file's header lists the **Linked
+machining sequence** and marks every pass **in this file**, **run before this file**, or **run after
+this file**.
+
+You cannot leave out a pass between two others you export together. **Include … before running ….**
+names the one to add.
+
 ## Messages
 
 **Errors** stop the program from being exported until you resolve them. For example, choose a machine, select an operation, assign a tool, or reopen the dialog when its preview is out of date. A machine that cannot emit a requested tool change is also an export-blocking condition when tool changes are enabled.

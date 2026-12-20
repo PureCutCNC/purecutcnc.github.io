@@ -59,6 +59,23 @@ Tools already in the project show their T-number in the tool picker. If the chos
 preset's values into the proposed operation. Choose it before you create the operations, or change
 it later in the operation's properties.
 
+## Rest passes and pocket finishes
+
+<Availability kind="preview" />
+
+After a **Pocket** rough operation, CAM Plan can propose one or more linked rest passes, named
+**Pocket rest 1**, **Pocket rest 2**, and so on. Each uses a smaller tool for material the earlier
+ones leave. Clear a pass's checkbox to leave it out. If you choose a tool that cannot clear anything
+more, a message offers **Use recommended rest tool**.
+
+For a closed pocket, **Pocket finish** offers two choices:
+
+- **Standard pocket finish** finishes the walls and floor with the endmill. This is the default.
+- **Flat-bottom V-carve** clears the floor, then bevels the walls with a V-bit. See
+  [Flat-bottom V-carve](/guide/operations/flat-bottom-v-carve/).
+
+The plan lists every pass in cutting order with its tool. One undo removes everything the plan added.
+
 ## Planning the Bottom setup
 
 Choose **Bottom** in the face control before opening **Plan**. CAM Plan reads depths from

@@ -3,11 +3,7 @@ title: Glossary
 description: The terms PureCutCNC and this guide use, what they mean, and what other CAM programs call them.
 pageType: reference
 availability: stable
-status: reviewed
-reviewed:
-  appCommit: 7ad27b1e384074a35797a4747a85218067a565df
-  date: 2026-09-27
-  by: frankp
+status: draft
 ---
 
 This glossary defines the terms the app and this guide use. If you are coming from another CAM
@@ -55,7 +51,7 @@ the app shows them.
 | Machine | The machine definition that decides the G-code dialect, units commands, and file extension. See [Machines](/guide/cam-setup/machines/). | Post-processor, post |
 | Operation | A machining step applied to one or more target features, with its own tool and settings. Its **Kind** says what it does. See [Choosing an operation](/guide/operations/). | Toolpath, machining operation |
 | Pass | Whether an operation is the **Rough** or **Finish** pass. The Add menu's **Both** creates one of each. | Roughing, finishing |
-| Rest machining | A follow-up operation for a smaller tool that clears only what the first tool could not reach. See [Rest machining](/guide/strategies/rest-machining/). | Rest roughing, remachining |
+| Rest machining | Follow-up passes with smaller tools that clear only what the earlier tools could not reach. See [Rest machining](/guide/strategies/rest-machining/). | Rest roughing, remachining |
 | Stepdown | The depth of material removed per level. | Depth per pass, depth of cut |
 | Stepover | The sideways distance between neighbouring passes. Operations set it as **Stepover ratio**, a fraction of the tool diameter. | Width of cut |
 | Stock to leave | Material an operation leaves for a later pass: **Stock to leave radial** on walls and **Stock to leave axial** on floors. | Allowance, leave stock |

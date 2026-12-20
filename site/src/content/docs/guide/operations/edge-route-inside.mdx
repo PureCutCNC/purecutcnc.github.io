@@ -3,11 +3,7 @@ title: Edge route inside
 description: Route the inside edge of closed subtract profiles with a contour or trochoidal rough pass.
 pageType: operation
 availability: stable
-status: reviewed
-reviewed:
-  appCommit: 7ad27b1e384074a35797a4747a85218067a565df
-  date: 2026-09-27
-  by: frankp
+status: draft
 ---
 
 import Screenshot from '../../../../components/Screenshot.astro';
@@ -42,7 +38,7 @@ Shared settings are documented in [Common operation parameters](/guide/operation
 | **Stock to leave radial** | Reserves wall material for the finish contour. |
 | **Vertical overcut** | Takes the final pass into the spoilboard, up to the project limit. See [Vertical overcut](#vertical-overcut). |
 | **Tabs** | Associates a tab set where the contour needs to retain material. |
-| **Rest machining** | Creates a follow-up operation for material the current tool cannot reach. |
+| **Rest machining** | **Add rest pass** adds a linked pass for a smaller tool. See [Rest machining](/guide/strategies/rest-machining/). |
 | **XY approach & exit** | Is available only when its entry and target conditions are compatible. |
 
 ## Strategies
