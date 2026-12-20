@@ -1,22 +1,22 @@
 {
   "platform": "linux",
   "channel": "stable",
-  "version": "0.6.0",
-  "tag": "v0.6.0",
-  "releaseUrl": "https://github.com/PureCutCNC/purecutcnc/releases/tag/v0.6.0",
-  "updatedAt": "2026-11-18T02:51:08.353Z",
+  "version": "0.7.0",
+  "tag": "v0.7.0",
+  "releaseUrl": "https://github.com/PureCutCNC/purecutcnc/releases/tag/v0.7.0",
+  "updatedAt": "2026-12-20T19:43:51.982Z",
   "assets": [
     {
-      "name": "PureCutCNC_0.6.0_amd64.AppImage",
+      "name": "PureCutCNC_0.7.0_amd64.AppImage",
       "label": "Download AppImage",
       "kind": "appimage",
-      "url": "https://github.com/PureCutCNC/purecutcnc/releases/download/v0.6.0/PureCutCNC_0.6.0_amd64.AppImage"
+      "url": "https://github.com/PureCutCNC/purecutcnc/releases/download/v0.7.0/PureCutCNC_0.7.0_amd64.AppImage"
     },
     {
-      "name": "PureCutCNC_0.6.0_amd64.deb",
+      "name": "PureCutCNC_0.7.0_amd64.deb",
       "label": "Download .deb package",
       "kind": "deb",
-      "url": "https://github.com/PureCutCNC/purecutcnc/releases/download/v0.6.0/PureCutCNC_0.6.0_amd64.deb"
+      "url": "https://github.com/PureCutCNC/purecutcnc/releases/download/v0.7.0/PureCutCNC_0.7.0_amd64.deb"
     }
   ]
 }
