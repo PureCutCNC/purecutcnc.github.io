@@ -268,7 +268,7 @@
 			"rationale": "M4 proposes the ShopBot dialog and part-file preview. Plasma Pierce mode and torch fields are illustrated on Machines and Tool library; existing G-code dialog remains for M6 review."
 		},
 		{
-			"page": "/guide/verify-export/exported-motion/",
+			"page": "/guide/verify-export/verify/",
 			"decision": "visuals",
 			"rationale": "M4 adds ShopBot layer wording. The proposed ShopBot dialog on Exporting G-code shows the output dialect; the existing inspector capture shows the shared comparison controls."
 		},
@@ -2011,30 +2011,6 @@
 			"blockedBy": []
 		},
 		{
-			"id": "exported-motion-inspector",
-			"page": "/guide/verify-export/exported-motion/",
-			"afterHeading": "Opening",
-			"kind": "screenshot",
-			"purpose": "Show the motion layers and verification result in the inspector readers are being taught to use.",
-			"brief": "The exported motion inspector open over a planar operation with original, optimized, and verified layers and counts visible.",
-			"asset": "verify-export/exported-motion/cam-debug-view-overlay.png",
-			"alt": "Exported motion inspector comparing motion layers, counts, and verification",
-			"status": "captured",
-			"blockedBy": []
-		},
-		{
-			"id": "m13-motion-wrapped",
-			"page": "/guide/verify-export/exported-motion/",
-			"afterHeading": "3D wrapped view (rotary)",
-			"kind": "screenshot",
-			"purpose": "Show a rotary program's exported motion wrapped around the bar, which is the view a flat plan cannot give.",
-			"brief": "The exported motion inspector on its 3D wrapped view for a Rotary finish on a Hex in a 34 mm round bar: the optimized and exported passes wrapped around the bar, the layer checkboxes, and the A range readout, orbited to a slightly low, side-on angle.",
-			"asset": "verify-export/exported-motion/cam-debug-view-wrapped.png",
-			"alt": "Exported motion inspector on its 3D wrapped view, showing a Rotary finish on a 25 mm hex wrapped around a 34 mm round bar, with the A range readout and layer checkboxes",
-			"status": "captured",
-			"blockedBy": []
-		},
-		{
 			"id": "setup-booklet-sample",
 			"page": "/guide/verify-export/setup-booklets/",
 			"afterHeading": "Sample booklet",
@@ -2647,18 +2623,6 @@
 			"blockedBy": []
 		},
 		{
-			"id": "m13-rotary-inspect-wrapped",
-			"page": "/guide/rotary/rotary-operations/",
-			"afterHeading": "Rotary export",
-			"kind": "screenshot",
-			"purpose": "Show where Inspect exported motion leads for a rotary program.",
-			"brief": "Same shot as m13-motion-wrapped: the inspector's 3D wrapped view of a Rotary finish on a hex in a round bar.",
-			"asset": "rotary/rotary-operations/inspect-wrapped.png",
-			"alt": "Exported motion inspector on its 3D wrapped view, showing a Rotary finish on a 25 mm hex wrapped around a 34 mm round bar, with the A range readout and layer checkboxes",
-			"status": "captured",
-			"blockedBy": []
-		},
-		{
 			"id": "m8-top-bottom",
 			"page": "/guide/rotary/overview/",
 			"afterHeading": "Top and Bottom on a bar",
@@ -2799,6 +2763,18 @@
 			"brief": "Single imported model in milling stock with the Model placement panel open over the 3D view, showing the Position and Orient groups.",
 			"asset": "design/importing-3d-models/model-placement-panel.png",
 			"alt": "Model placement panel with the Position and Orient tools open over the 3D view of an imported model in its stock",
+			"status": "proposed",
+			"blockedBy": []
+		},
+		{
+			"id": "s5-verify-findings",
+			"page": "/guide/verify-export/verify/",
+			"afterHeading": "Run a verification",
+			"kind": "screenshot",
+			"purpose": "Show findings listed in the panel and marked on the stock.",
+			"brief": "Simulation with the Verify panel open after a Model ↔ exported run that has at least one finding, with that finding selected.",
+			"asset": "verify-export/verify/findings.png",
+			"alt": "Verify exported path panel beside the simulated stock, listing findings with one selected and outlined on the stock",
 			"status": "proposed",
 			"blockedBy": []
 		}

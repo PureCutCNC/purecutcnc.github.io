@@ -3,11 +3,7 @@ title: Rotary operations
 description: Rough and finish models inside a bar, machine Around artwork, and check rotary warnings, simulation, and export.
 pageType: operation
 availability: stable
-status: reviewed
-reviewed:
-  appCommit: 74b8276fcbf75291ac83fd9cd46f8d6ef74207f3
-  date: 2026-11-17
-  by: Claude (0.6.0 release pass)
+status: draft
 ---
 
 import Screenshot from '../../../../components/Screenshot.astro';
@@ -18,7 +14,6 @@ import helixRings from '../../../../assets/manual/rotary/rotary-operations/helix
 import otherModels from '../../../../assets/manual/rotary/rotary-operations/other-models.png';
 import finishSimulation from '../../../../assets/manual/rotary/rotary-operations/finish-simulation.png';
 import bustFinishSimulation from '../../../../assets/manual/rotary/rotary-operations/bust-finish-simulation.png';
-import motionWrapped from '../../../../assets/manual/rotary/rotary-operations/inspect-wrapped.png';
 import exportZeroA from '../../../../assets/manual/rotary/rotary-operations/export-zero-a.png';
 
 **Rotary rough** removes material in radial layers around a model inside a bar.
@@ -51,6 +46,7 @@ For names, tools, feeds, and other shared fields, see
 | **Passes** | In **Strategy**, choose **Along the bar** (default) or **Around the bar**. The reference picture shows the two directions. |
 | **Stepover ratio** | Starts from the chosen tool's default stepover. It is a fraction of cutter diameter. Along mode spaces passes around the bar; around mode spaces rings along it. |
 | **Stepdown** | Rough only. Radial layer depth in project units, initially the tool's default stepdown. Finish follows the model in one pass at each position. |
+| **Continuous helix** | Around mode only, off by default. Cuts runs of full rings as one helix. It takes longer to calculate. |
 | **Stock to leave radial** | Material left on the model, initially 0. It applies to rough and finish. It does not thicken the retained material at either end. The picture shows the radial allowance. |
 | **Chuck-end support** | Length left uncut at the chuck end, initially 0. Chuck keep-outs still apply. |
 | **Tail-end support** | Length left uncut at the tail end, initially 0. Tailstock keep-outs still apply. |
@@ -62,7 +58,7 @@ bar, the end supports, the chuck and tailstock keep-outs, and the bar's outside 
 a square blank, the tool stops one tool radius inside the model's ends.
 
 Where another model's wall rises next to the target, the cut stands off that wall's face by the
-stock to leave plus the tool radius. Rotary finish runs a full ring there before its helix, and
+stock to leave plus the tool radius. Rotary finish runs a full ring there, and
 each rough layer's first ring sits there too, so the foot of the wall is cleared cleanly.
 The cutter's side must clear the retained ends; shoulders can retain a cutter-radius fillet.
 
@@ -84,13 +80,12 @@ along the bar to cover the model.
 Within an around-the-bar operation, A always turns the same way; it never turns back between
 rings.
 
-- Where a stretch of the model can be cut in full rings with nothing in the way, the path is a
-  helix: the cutter moves along the bar while A turns, at most one stepover per turn, with a full
+- By default, the path is separate rings. Between rings, A turns forward to the next ring's start.
+- With **Continuous helix** on, a stretch that can be cut in full rings with nothing in the way
+  becomes a helix: the cutter moves along the bar while A turns, at most one stepover per turn, with a full
   ring at each end of the stretch. On a square blank, a layer becomes a helix once its corners
   are gone.
-- Elsewhere (square corners still standing, partial rings, region limits, gaps in the model) the
-  path is rings that all turn the same way. Between rings, A turns forward to the next ring's
-  start.
+  Square corners, partial rings, region limits, and gaps in the model are still cut as rings.
 - **Rotary rough** stays down between neighbouring rings, at cutting feed, where the move only
   meets material that is already cleared or allowed in that layer. Where that cannot be shown,
   it lifts to a safe height first.
@@ -101,7 +96,7 @@ A keeps counting up through an operation and is not wrapped at 360°, so expect 
 in the exported program. Check the path in **3D** and **Sim**: helix starts and ends, the seams
 between helix and rings, and each layer change.
 
-<Screenshot src={helixRings} maxWidth={775} alt="Around-the-bar Rotary finish toolpath on a Turn: a helix along the model with a full ring at each end" caption="Shown with a coarse stepover so the helix turns are easy to see." />
+<Screenshot src={helixRings} maxWidth={775} alt="Around-the-bar Rotary finish toolpath on a Turn: a helix along the model with a full ring at each end" caption="Continuous helix on, with a coarse stepover so the turns are easy to see." />
 
 ### Other models on the bar
 
@@ -249,13 +244,6 @@ happens before the next rotary operation depends on the machine's **Zero A line*
 Before each job, put the zero line up and zero A.
 
 <Screenshot src={exportZeroA} maxWidth={816} alt="Export G-code dialog for grblHAL + rotary A with one Around program, the note that the A orientation follows the stock, and Start with A zeroed at 0 up, with Inspect exported motion beside Export .nc" caption="Export reminds you to start with A zeroed at 0 up." />
-
-With one rotary operation selected, **Inspect exported motion** opens the
-[Exported motion inspector](/guide/verify-export/exported-motion/#3d-wrapped-view-rotary) on its
-**3D wrapped** view: the exported moves drawn around the bar, with the program's **A range**.
-It is a development and debugging view; use simulation to check the cut.
-
-<Screenshot src={motionWrapped} maxWidth={1240} alt="Exported motion inspector on its 3D wrapped view, showing a Rotary finish on a 25 mm hex wrapped around a 34 mm round bar, with the A range readout and layer checkboxes" caption="The inspector draws a rotary program's exported moves wrapped around the bar." />
 
 ### No cross axis on an own-A machine
 

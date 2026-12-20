@@ -3,13 +3,10 @@ title: 3D view
 description: Inspect the stock, machined model, imported meshes, and toolpaths from useful camera angles.
 pageType: reference
 availability: stable
-status: reviewed
-reviewed:
-  appCommit: 74b8276fcbf75291ac83fd9cd46f8d6ef74207f3
-  date: 2026-11-17
-  by: Claude (0.6.0 release pass)
+status: draft
 ---
 
+import AppIcon from '../../../../components/AppIcon.astro';
 import Availability from '../../../../components/Availability.astro';
 import Screenshot from '../../../../components/Screenshot.astro';
 import view3d from '../../../../assets/manual/verify-export/3d-view/view-3d.png';
@@ -26,6 +23,13 @@ Open the **3D** tab to examine the project as a solid. It is especially useful f
 <Screenshot maxWidth={300} src={cameraMenu} alt="The camera menu open over the 3D view, listing Isometric, Top, Bottom, Front, Back, Right, and Left views under Standard views, and Fit to model and Reset view under Actions" />
 
 Drag to orbit, use the wheel or trackpad to zoom, and pan with the camera controls. Open the camera menu to choose a view preset, including isometric and orthographic directions such as top, front, and right. Use **Reset view** in that menu to return to the default isometric view; double-clicking the viewport does not reset the camera.
+
+## Brightness
+
+<Availability kind="preview" />
+
+Click <AppIcon name="light" /> **Light**, beside the camera menu, to make the view brighter or darker. The
+light follows the camera, and Simulation uses the same setting. Double-click the percentage to reset it.
 
 ## Model
 

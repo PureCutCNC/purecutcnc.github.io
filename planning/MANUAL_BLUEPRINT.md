@@ -162,7 +162,7 @@ order, as soon as their files exist. Owners are the Wave 2 workstreams from
 | 3D view | `/guide/verify-export/3d-view/` | reference | W5 |
 | Simulation | `/guide/verify-export/simulation/` | task | W5 |
 | Exporting G-code | `/guide/verify-export/gcode-export/` | task | W5 |
-| Exported motion inspector | `/guide/verify-export/exported-motion/` | reference | W5 |
+| Verify a toolpath | `/guide/verify-export/verify/` | task | W5 |
 | Setup booklets | `/guide/verify-export/setup-booklets/` | task | W5 |
 | Exporting models and printing | `/guide/verify-export/model-export-and-print/` | task | W5 |
 

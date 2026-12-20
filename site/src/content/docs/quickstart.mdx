@@ -3,14 +3,11 @@ title: Quick Start
 description: Draw a part with a circular pocket, add a rough pocket operation, inspect its toolpath, and export G-code for a machine-side check.
 pageType: tutorial
 availability: stable
-status: reviewed
-reviewed:
-  appCommit: 2dc197eebe9c11272ad0bc24194d4a7c6de19055
-  date: 2026-09-18
-  by: frankp
+status: draft
 ---
 
 import { Aside } from '@astrojs/starlight/components';
+import AppIcon from '../../components/AppIcon.astro';
 import Screenshot from '../../components/Screenshot.astro';
 import emptyWorkspace from '../../assets/manual/quickstart/empty-workspace.png';
 import newProject from '../../assets/manual/quickstart/new-project.png';
@@ -144,9 +141,9 @@ Switch between the **Sketch**, **3D view**, and **Simulation** tabs above the ca
   here.
 - **3D view** draws the toolpath over the stock and the model. Drag to orbit and scroll to zoom
   at the pointer; the camera menu has the standard views.
-- **Simulation** removes material from the stock along the toolpath. In **Selected** mode, with
-  the operation selected, turn on **Play tool** and use the play button to run the tool through
-  the cut.
+- **Simulation** removes material from the stock along the toolpath. With the operation
+  selected, click <AppIcon name="play-tool" /> **Play tool** and use the play button to run the tool
+  through the cut.
 
 The toolpath display controls choose which moves are drawn: **Cuts**, **Lead-ins**, **Rapids**,
 **Plunges**, **Retractions**, and **Directions**. Turn off the cuts, for example, to look at just
