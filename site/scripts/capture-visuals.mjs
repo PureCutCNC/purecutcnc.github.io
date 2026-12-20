@@ -36,7 +36,7 @@ const APP_URL = process.env.PURECUT_APP_URL ?? 'http://localhost:1420/'
  * so this reads the app repository's HEAD. Set PURECUT_APP_REPO if it is not beside the
  * docs checkout.
  */
-function appCommit() {
+function appCheckout() {
 	const git = (dir, args) =>
 		execFileSync('git', ['-C', dir, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
 	const candidates = []
@@ -52,13 +52,22 @@ function appCommit() {
 			// Confirm it is the app and not some other repository that happens to be there.
 			const remote = git(dir, ['remote', 'get-url', 'origin'])
 			if (!/PureCutCNC\/purecutcnc(\.git)?$/i.test(remote.replace(/\/$/, ''))) continue
-			return git(dir, ['rev-parse', 'HEAD'])
+			return { dir, commit: git(dir, ['rev-parse', 'HEAD']) }
 		} catch {}
 	}
 	return null
 }
 
-const APP_COMMIT = appCommit()
+const APP_CHECKOUT = appCheckout()
+const APP_COMMIT = APP_CHECKOUT?.commit ?? null
+
+/** Where a project fixture lives: committed here, or `app:` for one kept in the app
+    checkout's untracked work folder because it is too large to commit twice. */
+function projectFixturePath(fixture) {
+	if (!fixture.startsWith('app:')) return join(repoRoot, fixture)
+	if (!APP_CHECKOUT) throw new Error(`${fixture} needs the app checkout; set PURECUT_APP_REPO`)
+	return join(APP_CHECKOUT.dir, fixture.slice(4))
+}
 
 // The bundled example projects, by the name shown on their card in "Start your part".
 const FIXTURES = {
@@ -2451,7 +2460,24 @@ const RECIPES = [
 			await page.waitForTimeout(2000)
 		},
 		clip: clipCentreViewWithBar,
+	},	{
+		id: 'm8-bust-finish-simulation',
+		asset: 'rotary/rotary-operations/bust-finish-simulation.png',
+		fixture: 'app:work/busto-rect-stock.camj',
+		viewport: { width: 1440, height: 900 },
+		storage: CAM_OPS,
+		async steps(page) {
+			await switchFace(page, 'Around')
+			await simulateResult(page, 'Rotary finish', { detail: 1480, through: ['Rotary rough', 'Rotary finish'] })
+			await page.waitForFunction(() => !document.querySelector('.centre-view--active [role=progressbar], .centre-view--active [class*=spinner]'), null, { timeout: 300000 })
+			await page.waitForTimeout(3000)
+			// Nearer side-on than the default view, where the square end hides the face.
+			await orbitView(page, 110, 0)
+			await zoomOutView(page, 1)
+		},
+		clip: clipCentreViewWithBar,
 	},
+
 	{
 		id: 'm3-bar-3d',
 		asset: 'verify-export/3d-view/bar-3d.png',
@@ -5066,8 +5092,8 @@ async function capture(browser, recipe) {
 				{ timeout: 180000 },
 			)
 			await page.waitForTimeout(4000)
-		} else if (recipe.fixture?.startsWith('site/fixtures/')) {
-			// A project committed here rather than bundled with the app. Open project builds
+		} else if (/^(site\/fixtures\/|app:)/.test(recipe.fixture ?? '')) {
+			// A project file rather than one bundled with the app. Open project builds
 			// a transient file input, so it is driven through the file chooser event.
 			await page.getByRole('button', { name: /^close$/i }).first().click().catch(() => {})
 			await page.waitForTimeout(600)
@@ -5075,7 +5101,7 @@ async function capture(browser, recipe) {
 				page.waitForEvent('filechooser'),
 				page.getByRole('button', { name: 'Open project' }).click(),
 			])
-			await chooser.setFiles(join(repoRoot, recipe.fixture))
+			await chooser.setFiles(projectFixturePath(recipe.fixture))
 			await page.waitForFunction(
 				() => !/Start your part/.test(document.body.innerText),
 				null,
@@ -5123,7 +5149,7 @@ async function capture(browser, recipe) {
 		const { width, height } = recipe.viewport
 		const fixture = !recipe.fixture
 		? 'Empty project'
-		: recipe.fixture.startsWith('site/fixtures/')
+		: /^(site\/fixtures\/|app:)/.test(recipe.fixture)
 			? recipe.fixture
 			: `Example: ${recipe.fixture}`
 		return { ok: true, viewport: `${width}x${height}@2x`, fixture }

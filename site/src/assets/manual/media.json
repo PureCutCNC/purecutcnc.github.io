@@ -2057,11 +2057,11 @@
 		"blockedBy": []
 	},
 	"rotary/rotary-operations/bust-finish-simulation.png": {
-		"shows": "Simulation of the bust model after a Rotary rough and a Rotary finish in a square blank, seen from a low angle: the carved head between the square end held in the chuck at the left and the square end at the right",
+		"shows": "Simulation of the bust model after a Rotary rough and a Rotary finish in a square blank, seen nearly side-on: the carved head and shoulders between the square end held in the chuck at the left and the square end on the tailstock at the right",
 		"source": "capture",
-		"appCommit": "7b227fb32a9f2ec5ea3512b42d4e4f510089c3f4",
+		"appCommit": "ce85b7b0218cef95297e533893f5ae2ef78465a6",
 		"fixture": "app:work/busto-rect-stock.camj",
-		"viewport": "1298x944@1x",
+		"viewport": "1440x900@2x",
 		"theme": "dark",
 		"locale": "en",
 		"status": "current",
