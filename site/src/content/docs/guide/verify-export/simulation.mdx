@@ -38,7 +38,7 @@ Simulation removes material from a virtual stock using generated toolpaths. It h
 
 </Steps>
 
-<Screenshot src={simulationPlay} alt="A simulation part-way through a run: material already removed from the stock, the cutter shown in place, and the transport bar below with pause and stop, the progress slider at 2%, speed and step controls, and the X, Y, Z and feed readouts" />
+<Screenshot src={simulationPlay} alt="A simulation part-way through a run: material already removed from the stock, the cutter shown in place, and the transport bar below with pause and stop, the progress slider at 1%, the speed menu at 2.0×, and the X, Y, Z and feed readouts" />
 
 ## Choose what to simulate
 
@@ -106,7 +106,7 @@ into it. On flat stock, **Through selected**, **Visible**, and **Verify** keep t
 setups on the same blank. **Selected** always starts on fresh stock, and so does each separate
 [stock layer](/guide/fundamentals/layered-and-shaped-stock/).
 
-<Screenshot src={simulationSetup} maxWidth={864} alt="The Simulation tab with the workspace face control set to Bottom · flipped X, the Bottom pocket cut into the top of the face-up stock, and the simulation toolbar's information button open, reading that Bottom is simulated on fresh stock and material removed by other setups is not shown" caption="Simulating the Bottom setup on its own fresh stock: the pocket that setup cuts into the stock, turned face up, with the toolbar's note explaining that the other setup's material removal is not shown." />
+<Screenshot src={simulationSetup} maxWidth={864} alt="The Simulation tab with the workspace face control set to Bottom · flipped X, the Bottom pocket cut into the top of the face-up stock, and the simulation toolbar's information button open, reading that flat milling retains cuts from earlier setups on this blank and separate blanks start fresh" caption="Simulating the Bottom setup, with its face turned up. Anything the Top setup cut is on the underside here." />
 
 ## Simulating a bar
 

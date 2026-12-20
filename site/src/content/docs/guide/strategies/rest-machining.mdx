@@ -7,9 +7,9 @@ status: draft
 ---
 
 import Availability from '../../../../components/Availability.astro';
-import VisualPending from '../../../../components/VisualPending.astro';
 import { Aside, Steps } from '@astrojs/starlight/components';
 import Screenshot from '../../../../components/Screenshot.astro';
+import restChain from '../../../../assets/manual/strategies/rest-machining/linked-passes.png';
 import largeToolRoughing from '../../../../assets/manual/strategies/rest-machining/large-tool-roughing.png';
 import regionLimitedFollowUp from '../../../../assets/manual/strategies/rest-machining/region-limited-follow-up.png';
 
@@ -41,7 +41,7 @@ There are two ways to do it:
 
 <Availability kind="preview" />
 
-<VisualPending id="s3-rest-chain" />
+<Screenshot src={restChain} alt="Sketch view of a pocket with the source toolpath faint and the rest pass drawn bright in its four corners, beside an operations list with Pocket Rough Rest under Pocket Rough and Generated Regions open in its properties" caption="The rest pass cuts only the corners that the 1/2 in endmill could not reach." />
 
 <Steps>
 

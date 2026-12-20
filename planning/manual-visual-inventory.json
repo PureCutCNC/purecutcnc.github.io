@@ -1260,9 +1260,9 @@
 			"afterHeading": "Rotate model",
 			"kind": "screenshot",
 			"purpose": "Show model rotation and lift controls with their immediate 3D effect.",
-			"brief": "An imported model in 3D view with the orientation section open to X, Y, Z, quarter-turn, lift, and reset controls.",
+			"brief": "Single imported model in milling stock with the Rotate model tool open and its rings visible.",
 			"asset": "design/importing-3d-models/model-orientation.png",
-			"alt": "Imported model with orientation, quarter-turn, lift, and reset controls",
+			"alt": "Rotate model panel with X, Y and Z axis buttons, quarter-turn buttons, an Angle field with Turn, Undo turn and Reset preview, and three colored rings around the imported model in the 3D view",
 			"status": "captured",
 			"blockedBy": []
 		},
@@ -1994,7 +1994,7 @@
 			"purpose": "Show playback, speed, stepping, progress, reset, readouts, and docking in the running state.",
 			"brief": "A simulation in progress with the playback bar, speed, step, progress, stop and reset controls, and readouts visible.",
 			"asset": "verify-export/simulation/view-simulation-play.png",
-			"alt": "Simulation in progress with playback, speed, step, progress, stop, reset, and readout controls",
+			"alt": "A simulation part-way through a run: material already removed from the stock, the cutter shown in place, and the transport bar below with pause and stop, the progress slider at 1%, the speed menu at 2.0×, and the X, Y, Z and feed readouts",
 			"status": "captured",
 			"blockedBy": []
 		},
@@ -2210,7 +2210,7 @@
 			"purpose": "Show the current simulation setup and the fresh-stock limitation.",
 			"brief": "Bottom face active in the header, Simulation showing a Bottom cut on flipped stock, and the fresh-stock information button opened. There is no separate Setup picker in app c371097f.",
 			"asset": "verify-export/simulation/setup-simulation.png",
-			"alt": "The Simulation tab with the workspace face control showing Bottom · flipped X, the Bottom setup's pocket cut into the face-up stock, and the simulation toolbar's information button opened with the note that Bottom is simulated on fresh stock and material removed by other setups is not shown",
+			"alt": "The Simulation tab with the workspace face control set to Bottom · flipped X, the Bottom pocket cut into the top of the face-up stock, and the simulation toolbar's information button open, reading that flat milling retains cuts from earlier setups on this blank and separate blanks start fresh",
 			"status": "captured",
 			"blockedBy": []
 		},
@@ -2414,7 +2414,7 @@
 			"purpose": "Find the plasma-specific fields and distinguish automatic lead values.",
 			"brief": "Plasma through-cut properties showing Cuts, a Plasma tool, Kerf side, Reverse direction (opposite swirl consumables), both lead styles and automatic lengths. Use closed outlines with holes in a Plasma Top project.",
 			"asset": "operations/plasma-through-cut/operation-properties.png",
-			"alt": "Plasma through-cut properties: the experimental note, Kerf side Automatic, Reverse direction (opposite swirl consumables), Lead-in Arc 3 mm, Lead-out Line Automatic, Contour start, Cuts chips Rect 1, Circle 2 and Circle 3, the Powermax45 tool and Feed 5560",
+			"alt": "Plasma through-cut properties: the experimental note, Kerf side Automatic, Reverse direction (opposite swirl consumables), Lead-in Arc 3 mm, Lead-out Line Automatic, Contour start, Cuts chips Rect 1, Circle 2 and Circle 3, the 45 A Plasma tool and Feed 5560",
 			"status": "captured",
 			"blockedBy": []
 		},
@@ -2460,9 +2460,9 @@
 			"afterHeading": "Plasma torches",
 			"kind": "screenshot",
 			"purpose": "Identify the torch settings and the material number that must be supplied locally.",
-			"brief": "Tools properties for the metric Powermax45 XP example in a Plasma project: Type Plasma, Units, Kerf width, Cut feed, Pierce height, Cut height, Pierce delay (s), Plunge feed and unset QtPlasmaC material number. Do not imply the example suits every table.",
+			"brief": "Tools properties for the metric 45 A Plasma example in a Plasma project: Type Plasma, Units, Kerf width, Cut feed, Pierce height, Cut height, Pierce delay (s), Plunge feed and unset QtPlasmaC material number. Do not imply the example suits every table.",
 			"asset": "cam-setup/tool-library/plasma-torch.png",
-			"alt": "Plasma tool properties for the Powermax45 XP example: Type Plasma, Units Millimeters, Kerf width 1.4, Cut feed 5560, Plunge feed 300, Pierce height 3.8, Cut height 1.5, Pierce delay 0.2 s, and an empty QtPlasmaC material number",
+			"alt": "Plasma tool properties for the 45 A Plasma example: Type Plasma, Units Millimeters, Kerf width 1.4, Cut feed 5560, Plunge feed 300, Pierce height 3.8, Cut height 1.5, Pierce delay 0.2 s, and an empty QtPlasmaC material number",
 			"status": "captured",
 			"blockedBy": []
 		},
@@ -2618,7 +2618,7 @@
 			"purpose": "Recognise the zero-A reminder at export.",
 			"brief": "Export dialog for a rotary program showing the A orientation note and Start with A zeroed at 0 up.",
 			"asset": "rotary/rotary-operations/export-zero-a.png",
-			"alt": "Export G-code dialog for grblHAL + rotary A with one Around program, the note that the A orientation follows the stock, and Start with A zeroed at 0 up, with Inspect exported motion beside Export .nc",
+			"alt": "Export G-code dialog for grblHAL + rotary A with one Around program, the note that the A orientation follows the stock, and Start with A zeroed at 0 up",
 			"status": "captured",
 			"blockedBy": []
 		},
@@ -2690,8 +2690,8 @@
 			"purpose": "Connect the layer list to the boundaries in the model.",
 			"brief": "A tall imported model in milling stock with two named layers in Edit layers: the Layers list with names, Z ranges, Split Z and Z0 for all layers in the properties panel, beside the 3D view with the boundary plane and its drag handle.",
 			"asset": "fundamentals/layered-and-shaped-stock/edit-layers.png",
-			"alt": "Two named stock layers being edited, with their Z ranges, Split Z and Z0 for all layers in the properties panel, next to the 3D view with the boundary plane crossing the model",
-			"status": "proposed",
+			"alt": "Stock properties with the Layers list open: Layer 1 and Layer 2 with their Z ranges, Split Z 1 at 0.375 and Z0 for all layers, beside the 3D view of the stock with the boundary between the layers and its drag handle",
+			"status": "captured",
 			"blockedBy": []
 		},
 		{
@@ -2702,8 +2702,8 @@
 			"purpose": "Show how the two sketches and the side preview relate.",
 			"brief": "Expanded Stock properties for shaped stock with an angled underside: Source sketches, Side alignment and, in the second column, the Side view with the work zero as a dashed line.",
 			"asset": "fundamentals/layered-and-shaped-stock/shaped-stock-properties.png",
-			"alt": "Expanded Stock properties for a shaped blank, with Source sketches and Side alignment on the left and the Side view of the angled blank on the right",
-			"status": "proposed",
+			"alt": "Expanded Stock properties for shaped stock: Shape, Color, Source sketches with Edit sketch buttons and Side alignment on the left, and the Side view of a board with a sloping underside on the right",
+			"status": "captured",
 			"blockedBy": []
 		},
 		{
@@ -2714,8 +2714,8 @@
 			"purpose": "Show how the dimension fields shape the cutter.",
 			"brief": "Tool properties for the bundled 3/4 in bowl / tray bit, from Type down to the Cutter section drawing, with Corner radius and Cutting length in view.",
 			"asset": "cam-setup/tool-library/cutter-section.png",
-			"alt": "Tool properties for a 3/4 inch bowl / tray bit, with Corner radius, Cutting length and the Cutter section drawing of its flat bottom and rounded corners",
-			"status": "proposed",
+			"alt": "Properties of the 3/4 in bowl / tray bit: Diameter 0.75, Corner radius 0.25, Cutting length 0.625 and the Cutter section drawing",
+			"status": "captured",
 			"blockedBy": []
 		},
 		{
@@ -2726,8 +2726,8 @@
 			"purpose": "Show the edge a roundover bit leaves.",
 			"brief": "Simulation view, close to a straight board edge after an outside route and an Engrave pass with the 1/2 in point-cutting roundover bit at 0.25 in depth.",
 			"asset": "operations/engrave/roundover-edge.png",
-			"alt": "Simulated board edge with a full quarter-inch radius left by the point-cutting roundover bit",
-			"status": "proposed",
+			"alt": "Simulated board with its top edge rounded over all the way around by the roundover bit, inside the channel left by the outside route",
+			"status": "captured",
 			"blockedBy": []
 		},
 		{
@@ -2738,8 +2738,8 @@
 			"purpose": "Show the flat floor and beveled walls the operation makes.",
 			"brief": "Simulation view of a small sign with raised outline letters in a pocket: flat floor, beveled letter walls and rim, both passes run.",
 			"asset": "operations/flat-bottom-v-carve/result.png",
-			"alt": "Simulated sign with raised letters on a flat floor, the letters and the pocket rim having beveled walls",
-			"status": "proposed",
+			"alt": "Simulated sign with the raised letters OAK in a pocket: a flat floor, and beveled walls on the letters and the rim",
+			"status": "captured",
 			"blockedBy": []
 		},
 		{
@@ -2750,8 +2750,8 @@
 			"purpose": "Show linked passes and the area they cut.",
 			"brief": "Sketch view of a pocket with a sharp-cornered outline, with a source Pocket and one rest pass under it in the operations list, the rest pass selected and Generated Regions open in its properties.",
 			"asset": "strategies/rest-machining/linked-passes.png",
-			"alt": "Operations list with a rest pass under its source pocket, the rest toolpath in the pocket corners, and Generated Regions open in the properties",
-			"status": "proposed",
+			"alt": "Sketch view of a pocket with the source toolpath faint and the rest pass drawn bright in its four corners, beside an operations list with Pocket Rough Rest under Pocket Rough and Generated Regions open in its properties",
+			"status": "captured",
 			"blockedBy": []
 		},
 		{
@@ -2762,8 +2762,8 @@
 			"purpose": "Show the placement tools beside the model they move.",
 			"brief": "Single imported model in milling stock with the Model placement panel open over the 3D view, showing the Position and Orient groups.",
 			"asset": "design/importing-3d-models/model-placement-panel.png",
-			"alt": "Model placement panel with the Position and Orient tools open over the 3D view of an imported model in its stock",
-			"status": "proposed",
+			"alt": "Model placement panel over the 3D view, with Center X/Y, Center Z, Position model and Lift under Position, and Rotate model, Align to stock axis, Align model Z and Lay flat under Orient; the imported model stands above the stock",
+			"status": "captured",
 			"blockedBy": []
 		},
 		{
@@ -2774,8 +2774,8 @@
 			"purpose": "Show findings listed in the panel and marked on the stock.",
 			"brief": "Simulation with the Verify panel open after a Model ↔ exported run that has at least one finding, with that finding selected.",
 			"asset": "verify-export/verify/findings.png",
-			"alt": "Verify exported path panel beside the simulated stock, listing findings with one selected and outlined on the stock",
-			"status": "proposed",
+			"alt": "Verify exported path panel after a Model ↔ exported run up to Pocket Rough, listing one Unintended leftover, with the same area colored orange on the stock and outlined",
+			"status": "captured",
 			"blockedBy": []
 		}
 	]
