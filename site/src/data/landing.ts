@@ -57,9 +57,24 @@ export const STRATEGIES: Card[] = [
 
 export const FEATURES: Card[] = [
 	{
+		icon: "🔍",
+		title: "Verify Before You Cut",
+		html: "Check the G-code you are about to run against your model. Verify reads the exported program back and marks gouges, leftover material, missing cuts, and extra cuts right on the stock. Click a finding to go to it, and compare any two of the model, the generated toolpath, and the exported program."
+	},
+	{
+		icon: "🪧",
+		title: "Flat-Bottom V-Carve",
+		html: "Cut raised or recessed lettering with a flat floor and sloped walls. An endmill clears the floor, then a V-bit finishes the walls, in one linked operation. You choose which walls to bevel."
+	},
+	{
+		icon: "🥪",
+		title: "Layers & Shaped Stock",
+		html: "Make thick parts from thin boards: split the stock into layers, machine each one on both faces, and glue them up. Or start from a blank that isn't a plain block, such as an angled headstock, by drawing its outline and its side."
+	},
+	{
 		icon: "🪵",
 		title: "Rotary Machining",
-		html: "Turn and carve bar stock on a rotary axis. Draw pockets, text, V-carving, and imported artwork on the unrolled <em>Around</em> sheet and they wrap onto a round bar or a turned section of a square blank. Canned Turn, Polygon / hex, Thread, and Flutes features describe the shape; Rotary rough and finish cut it along or around the bar, keep clear of other models, the chuck, and the tailstock, and keep A turning forward. Six built-in rotary machines follow the bar's axis."
+		html: "Turn and carve bar stock on a rotary axis. Draw pockets, text, V-carving, and imported artwork on the unrolled <em>Around</em> sheet and they wrap onto a round bar or a turned section of a square blank. Canned Turn, Polygon / hex, Thread, and Flutes features describe the shape; Rotary rough and finish cut it along or around the bar, keep clear of other models, the chuck, and the tailstock, and keep A turning forward. Built-in rotary machines cover GRBL, grblHAL, Mach3, UCCNC, and LinuxCNC."
 	},
 	{
 		icon: "🔃",
@@ -74,7 +89,7 @@ export const FEATURES: Card[] = [
 	{
 		icon: "🧭",
 		title: "Project Types",
-		html: "Start a project as Milling / routing, Plasma, or Rotary. The type sets up the stock, machine, setups, and the operations that make sense for it, and you can change it later in the project properties."
+		html: "Start a project as Milling / routing, Plasma, or Rotary. The type sets up the stock, machine, setups, and the operations that make sense for it."
 	},
 	{
 		icon: "✏️",
@@ -88,13 +103,13 @@ export const FEATURES: Card[] = [
 	},
 	{
 		icon: "📥",
-		title: "SVG, DXF & 3D Import",
-		html: "Import 2D source geometry from SVG or DXF with Auto, Paths, and Solid-regions modes and nesting-aware Add/Subtract classification, or bring in 3D models from STL, OBJ, and STEP files. Multi-body meshes split into one feature per body automatically. A model that came in lying on its side can be re-oriented in place — per-axis rotation, quarter-turn buttons, and a lift control — instead of being deleted and re-imported. Find pockets and holes reads an imported model from the top and the underside and draws its vertical-walled pockets and holes as features, round ones as circles ready for Drill. Imported geometry can be transformed and machined like hand-drawn features."
+		title: "SVG, DXF, 3D & Vectric Import",
+		html: "Import 2D source geometry from SVG or DXF with Auto, Paths, and Solid-regions modes and nesting-aware Add/Subtract classification, or bring in 3D models from STL, OBJ, STEP, and Vectric .3dClip files. Import project opens Aspire, Vectric VCarve, and Cut2D projects, including their vectors, 3D reliefs, stock, and tabs. Multi-body meshes split into one feature per body automatically. Place a model from one panel: center, position, lift, rotate, align, or lay it flat. Find pockets and holes reads an imported model from the top and the underside and draws its vertical-walled pockets and holes as features, round ones as circles ready for Drill. Imported geometry can be transformed and machined like hand-drawn features."
 	},
 	{
 		icon: "⚙️",
 		title: "2.5D + 3D CAM",
-		html: "Pocket, edge route inside/outside with optional rounded outside corners and corner relief, drill with V-bit countersinking, V-Carve offset, V-Carve medial, surface clean, and engrave for 2.5D parts — plus 3D Surface rough, finish (parallel, waterline, or constant scallop), and cleanup for imported models. Rough and finish passes, helix and ramp entries, trochoidal roughing and slotting, helical boring, region-limited rest machining, tabs, clamps, and per-tool feeds and speeds throughout."
+		html: "Pocket, edge route inside/outside with optional rounded outside corners and corner relief, drill with V-bit countersinking, V-Carve offset, V-Carve medial, flat-bottom V-carve, surface clean, and engrave for 2.5D parts — plus 3D Surface rough, finish (parallel, waterline, or constant scallop), and cleanup for imported models. Rough and finish passes, helix and ramp entries, trochoidal roughing and slotting, helical boring, linked rest passes, tabs, clamps, and per-tool feeds and speeds throughout."
 	},
 	{
 		icon: "🧊",
@@ -104,7 +119,7 @@ export const FEATURES: Card[] = [
 	{
 		icon: "▶️",
 		title: "GPU Simulation",
-		html: "Replay toolpaths against stock in a fully GPU-rendered heightfield simulation, with smooth surface lighting on large stock and rotary bars. The cut state lives in a texture and is displaced in a vertex shader, with incremental per-frame updates — high-density grids (up to 1500 cells) stay interactive while you scrub. Dock or center the draggable playback bar to keep stacked XYZ coordinates and the live feed percentage where you need them."
+		html: "Replay toolpaths against stock in a fully GPU-rendered heightfield simulation, with smooth surface lighting on large stock and rotary bars. The cut state lives in a texture and is displaced in a vertex shader, with incremental per-frame updates — high-density grids (up to 1500 cells) stay interactive while you scrub. Play one operation with the earlier cuts already in the stock, and dock or center the draggable playback bar to keep stacked XYZ coordinates and the live feed percentage where you need them."
 	},
 	{
 		icon: "💾",
@@ -124,12 +139,12 @@ export const FEATURES: Card[] = [
 	{
 		icon: "🔁",
 		title: "Rest Machining",
-		html: "Follow a roughing pass with a smaller tool and use regions to limit the follow-up operation to material the larger cutter could not reach. Create regions manually or from a pocket operation; the approach works with supported 2.5D and 3D operations."
+		html: "Add smaller-tool passes after a Pocket or Edge Route, and PureCutCNC works out what the earlier passes left at each depth. Change the design or a tool, and the passes that follow are recalculated. For 3D surfaces, limit a follow-up operation with regions."
 	},
 	{
 		icon: "🛠️",
 		title: "Tool Library",
-		html: "Define your endmills, ball mills, V-bits, and drills once. Assign tools to operations and override feeds and speeds per operation as needed. Or start from the bundled library of 34 standard metric and imperial tools — search it, filter by type and unit, and import several at a time from a dedicated dialog."
+		html: "Define your endmills, ball mills, V-bits, drills, bowl / tray bits, and roundover bits once, and save feeds and speeds for each material. Assign tools to operations and override feeds and speeds per operation as needed. Or start from the bundled library of standard metric and imperial tools, and share your own as a library file."
 	},
 	{
 		icon: "🔗",
@@ -206,6 +221,8 @@ export const OPERATIONS: string[] = [
 	"Engrave — Trochoidal Slot",
 	"V-Carve Offset",
 	"V-Carve Medial",
+	"Flat-Bottom V-Carve",
+	"Linked Rest Passes",
 	"3D Surface Rough",
 	"3D Surface Finish — Parallel",
 	"3D Surface Finish — Waterline",
@@ -219,11 +236,11 @@ export const OPERATIONS: string[] = [
 export const WORKFLOW: { title: string; html: string }[] = [
 	{
 		title: "Define Stock",
-		html: "Set your stock dimensions and origin: a flat block or sheet, or a round or square bar for rotary work. Use a rectangle or a sketch feature as a flat stock outline."
+		html: "Set your stock dimensions and origin: a flat block or sheet, or a round or square bar for rotary work. Use a rectangle or a sketch feature as a flat stock outline, split it into layers, or shape it from two sketches."
 	},
 	{
 		title: "Draw or Import",
-		html: "Draw geometry directly on canvas, import SVG, DXF, STL, OBJ, or STEP, pull in folders from another .camj project, or trace from a backdrop image. 2D imports become editable sketch features; 3D imports become Model features for 3D operations."
+		html: "Draw geometry directly on canvas, import SVG, DXF, STL, OBJ, STEP, or a Vectric project, pull in folders from another .camj project, or trace from a backdrop image. 2D imports become editable sketch features; 3D imports become Model features for 3D operations."
 	},
 	{
 		title: "Organize Features",
@@ -235,7 +252,7 @@ export const WORKFLOW: { title: string; html: string }[] = [
 	},
 	{
 		title: "Verify in 3D & Sim",
-		html: "Preview in 3D. Run the simulation and watch material come off. Check tabs, islands, and carving behavior match expectations."
+		html: "Preview in 3D. Run the simulation and watch material come off. Then run Verify to compare the exported program with your model."
 	},
 	{
 		title: "Export G-code",

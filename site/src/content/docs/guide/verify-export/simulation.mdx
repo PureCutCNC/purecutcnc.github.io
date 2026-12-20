@@ -5,11 +5,12 @@ pageType: task
 availability: stable
 status: reviewed
 reviewed:
-  appCommit: 74b8276fcbf75291ac83fd9cd46f8d6ef74207f3
-  date: 2026-11-17
-  by: Claude (0.6.0 release pass)
+  appCommit: ce85b7b0218cef95297e533893f5ae2ef78465a6
+  date: 2026-12-20
+  by: frankp
 ---
 
+import AppIcon from '../../../../components/AppIcon.astro';
 import { Aside, Steps } from '@astrojs/starlight/components';
 import Availability from '../../../../components/Availability.astro';
 import Screenshot from '../../../../components/Screenshot.astro';
@@ -28,27 +29,57 @@ Simulation removes material from a virtual stock using generated toolpaths. It h
 
 <Steps>
 
-1. Open the **Sim** tab.
+1. Open the **Simulation** tab. It shows the stock after the selected operation.
 
-2. Choose whether to simulate the selected operation set or the visible operations, then choose a suitable detail level.
+2. In the toolbar, choose which operations to include, as described below.
 
-3. Use **Play** to replay the path, or **Step** to advance it deliberately. Use the progress control to inspect another point in the run.
+3. Click <AppIcon name="play-tool" /> **Play tool**. The playback bar opens, and **Selected** switches to
+   **Through selected** so that the earlier cuts are already in the stock.
 
-4. Use **Stop** to pause playback. Use **Reset** to return the simulated stock to its initial state.
+4. Click **Play**. Click it again to pause, or drag the progress slider to another point.
+
+5. Click **Stop & reset** to go back to the start.
 
 </Steps>
 
-<Screenshot src={simulationPlay} alt="A simulation part-way through a run: material already removed from the stock, the cutter shown in place, and the transport bar below with pause and stop, the progress slider at 2%, speed and step controls, and the X, Y, Z and feed readouts" />
+<Screenshot src={simulationPlay} alt="A simulation part-way through a run: material already removed from the stock, the cutter shown in place, and the transport bar below with pause and stop, the progress slider at 1%, the speed menu at 2.0×, and the X, Y, Z and feed readouts" />
+
+## Choose what to simulate
+
+| Button | Shows |
+| --- | --- |
+| <AppIcon name="sim-selected" /> **Selected** | Only the selected operation, on fresh stock. This is the default. |
+| <AppIcon name="sim-through" /> **Through selected** | The selected operation and the enabled ones before it on the same blank, even when they are hidden. |
+| <AppIcon name="sim-visible" /> **Visible** | Every visible, enabled operation in the setup. |
+
+Use **Through selected** for a linked rest or finish pass: on fresh stock, it would seem to cut far more
+than it does. **Play tool** moves only the selected operation's cutter and is not available in
+**Visible**.
+
+<AppIcon name="verify" /> **Verify** compares the result with the model and the exported program. See
+[Verify a toolpath](/guide/verify-export/verify/).
 
 ## Controls
 
-The playback bar provides **Play**, **Step**, speed, progress, **Stop**, and **Reset** controls. The current move, position, and progress readouts help you locate a questionable part of the motion. You can dock or undock the view as needed while inspecting it.
+The playback bar has **Play**, **Stop & reset**, the progress slider, and readouts for position and feed.
+Click <AppIcon name="gauge" /> **Speed and step** to change how playback runs:
+
+- **Speed** multiplies the operation's feed.
+- **Step** is the farthest the tool moves in one frame. Smaller is smoother; larger is faster.
 
 ## Detail
 
-**Detail** sets the simulation grid and the resolution you see zoomed out. Higher detail can make smaller changes to the simulated surface easier to see, but takes more memory and rendering time. Start with a practical setting, then increase detail only where you need a closer check.
+**Detail** sets the simulation grid. Higher detail makes small differences easier to see, but takes more
+memory and time. Start in the middle and raise it only for a closer check.
 
-Curved and slanted walls follow the tool's real edge, so they shade smoothly instead of stepping from cell to cell. On a flat block, zooming in shows the cut's real shape inside each cell: ball scallops, the exact edge of a through cut, and thin skins. You do not need to raise detail only to see fine surface texture. Around views on a rotary bar are drawn as before.
+Curved and slanted walls follow the tool's real edge. On a flat block, zooming in shows the cut's real
+shape inside each cell, such as ball scallops and thin skins, without more detail. Bowl / tray and
+roundover bits cut with their real curved edge.
+
+## Brightness
+
+Click <AppIcon name="light" /> **Light** to make the view brighter or darker. The 3D view uses the same
+setting. Double-click the percentage to reset it.
 
 ## Checklist
 
@@ -67,15 +98,15 @@ A clean simulation does not make an unsafe setup safe. Follow [Working safely](/
 ## Simulating a setup
 
 Choose **Top** or **Bottom** in the workspace face control. Simulation follows that face and
-runs one setup at a time, with Bottom turned face up as it sits on the machine. Selected or
+plays one setup at a time, with Bottom turned face up as it sits on the machine. Selected or
 visible operation scope applies within that setup.
 
-With more than one setup, the information button at the end of the playback toolbar explains
-that this setup is simulated on fresh stock. Material removed by other setups is not shown.
-Hover over the button or tap it to read the note. See [Setups and faces](/guide/fundamentals/setups-and-faces/) before judging the remaining
-material across a flip.
+With more than one setup, the information button in the toolbar says what the stock already has cut
+into it. On flat stock, **Through selected**, **Visible**, and **Verify** keep the cuts made by earlier
+setups on the same blank. **Selected** always starts on fresh stock, and so does each separate
+[stock layer](/guide/fundamentals/layered-and-shaped-stock/).
 
-<Screenshot src={simulationSetup} maxWidth={864} alt="The Simulation tab with the workspace face control set to Bottom · flipped X, the Bottom pocket cut into the top of the face-up stock, and the simulation toolbar's information button open, reading that Bottom is simulated on fresh stock and material removed by other setups is not shown" caption="Simulating the Bottom setup on its own fresh stock: the pocket that setup cuts into the stock, turned face up, with the toolbar's note explaining that the other setup's material removal is not shown." />
+<Screenshot src={simulationSetup} maxWidth={864} alt="The Simulation tab with the workspace face control set to Bottom · flipped X, the Bottom pocket cut into the top of the face-up stock, and the simulation toolbar's information button open, reading that flat milling retains cuts from earlier setups on this blank and separate blanks start fresh" caption="Simulating the Bottom setup, with its face turned up. Anything the Top setup cut is on the underside here." />
 
 ## Simulating a bar
 
@@ -101,4 +132,5 @@ at the machine.
 ## Related pages
 
 - [Toolpath preview](/guide/verify-export/toolpath-preview/): inspect individual motion types and feeds.
+- [Verify a toolpath](/guide/verify-export/verify/): find gouges and leftover material.
 - [Exporting G-code](/guide/verify-export/gcode-export/): prepare the controller program after verification.

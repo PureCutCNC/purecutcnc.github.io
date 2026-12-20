@@ -42,6 +42,7 @@ export const PAGES = [
 	page('/guide/fundamentals/feature-tree/', 'fundamentals', 'Feature tree and properties', 'reference', 'W1'),
 	page('/guide/fundamentals/linked-features/', 'fundamentals', 'Linked features', 'concept', 'W1'),
 	page('/guide/fundamentals/stock-origin-units/', 'fundamentals', 'Stock, origin, and units', 'task', 'W1'),
+	page('/guide/fundamentals/layered-and-shaped-stock/', 'fundamentals', 'Layered and shaped stock', 'task', 'W1'),
 	page('/guide/fundamentals/setups-and-faces/', 'fundamentals', 'Setups and faces', 'concept', 'W1'),
 	page('/guide/fundamentals/regions/', 'fundamentals', 'Regions', 'concept', 'W1'),
 	page('/guide/fundamentals/construction-geometry/', 'fundamentals', 'Construction geometry', 'concept', 'W1'),
@@ -58,6 +59,7 @@ export const PAGES = [
 	page('/guide/design/dimensions-and-constraints/', 'design', 'Dimensions and constraints', 'task', 'W2'),
 	page('/guide/design/importing-2d/', 'design', 'Importing SVG, DXF, and projects', 'task', 'W2'),
 	page('/guide/design/importing-3d-models/', 'design', 'Importing 3D models', 'task', 'W2'),
+	page('/guide/design/importing-vectric-projects/', 'design', 'Importing Vectric projects', 'task', 'W2'),
 	page('/guide/design/backdrop-images/', 'design', 'Backdrop images', 'task', 'W2'),
 
 	page('/guide/cam-setup/tool-library/', 'cam-setup', 'Tool library', 'reference', 'W3'),
@@ -79,6 +81,7 @@ export const PAGES = [
 	page('/guide/operations/edge-route-outside/', 'operations', 'Edge route outside', 'operation', 'W3'),
 	page('/guide/operations/v-carve-offset/', 'operations', 'V-carve offset', 'operation', 'W3'),
 	page('/guide/operations/v-carve-medial/', 'operations', 'V-carve medial', 'operation', 'W3'),
+	page('/guide/operations/flat-bottom-v-carve/', 'operations', 'Flat-bottom V-carve', 'operation', 'W3'),
 	page('/guide/operations/engrave/', 'operations', 'Engrave', 'operation', 'W3'),
 	page('/guide/operations/drill/', 'operations', 'Drill', 'operation', 'W3'),
 	page('/guide/operations/3d-surface-rough/', 'operations', '3D surface rough', 'operation', 'W4'),
@@ -99,7 +102,7 @@ export const PAGES = [
 	page('/guide/verify-export/3d-view/', 'verify-export', '3D view', 'reference', 'W5'),
 	page('/guide/verify-export/simulation/', 'verify-export', 'Simulation', 'task', 'W5'),
 	page('/guide/verify-export/gcode-export/', 'verify-export', 'Exporting G-code', 'task', 'W5'),
-	page('/guide/verify-export/exported-motion/', 'verify-export', 'Exported motion inspector', 'reference', 'W5'),
+	page('/guide/verify-export/verify/', 'verify-export', 'Verify a toolpath', 'task', 'W5'),
 	page('/guide/verify-export/setup-booklets/', 'verify-export', 'Setup booklets', 'task', 'W5'),
 	page('/guide/verify-export/model-export-and-print/', 'verify-export', 'Exporting models and printing', 'task', 'W5'),
 

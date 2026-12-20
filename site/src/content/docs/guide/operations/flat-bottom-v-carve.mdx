@@ -1,0 +1,105 @@
+---
+title: Flat-bottom V-carve
+description: Cut recessed or raised lettering with a flat floor and beveled walls, using a flat endmill and a V-bit as one linked operation.
+pageType: operation
+availability: stable
+status: reviewed
+reviewed:
+  appCommit: ce85b7b0218cef95297e533893f5ae2ef78465a6
+  date: 2026-12-20
+  by: frankp
+---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import flatBottomResult from '../../../../assets/manual/operations/flat-bottom-v-carve/result.png';
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+**Flat-bottom V-carve** clears a flat floor with a flat endmill, then bevels the walls with a V-bit.
+Use it for signs, recessed lettering that is too wide for a plain V-carve, and letters that stand up
+from a flat background.
+
+## Requirements
+
+| Requirement | Value |
+| --- | --- |
+| Target features | Closed shapes or outline text: all Subtract or Line for recessed work, or all Add for raised work; optional closed regions |
+| Depth | All targets share the same top and bottom |
+| Tools | A flat endmill for the floor and a V-bit with its angle set for the walls |
+| Passes | Two linked passes, plus optional rest passes |
+
+It is available on Top and Bottom, and on Around for round stock and sections of square stock that a
+turn has made round. It is not available in Plasma projects.
+
+## Add the operation
+
+<Steps>
+
+1. Select what you want to cut:
+   - a pocket, to clear it and bevel its outer wall and the walls of any islands in it;
+   - recessed letters, to clear inside their outlines;
+   - raised letters, to clear around them and bevel only the letters.
+
+2. Click **Add** in the operations panel and choose **Flat-bottom V-carve**, or right-click the
+   feature and use **Create operation**.
+
+3. Check the two rows it adds. The first is the flat endmill pass that clears the floor. Under it,
+   **V-bit wall finishing** bevels the walls. Select each row to check its tool, feeds, and depths.
+
+4. Select the first row and open **Walls to bevel**. Solid lines are walls the V-bit cuts, and the
+   shaded area is the flat clearance. Click a wall, or clear its checkbox, to leave it out.
+
+5. If the floor has narrow places the endmill cannot reach, click **Add rest pass** and give the
+   new pass a smaller flat endmill. See [Rest machining](/guide/strategies/rest-machining/).
+
+</Steps>
+
+## Parameters
+
+Shared settings are documented in [Common operation parameters](/guide/operations/common-parameters/).
+
+| Parameter | Description |
+| --- | --- |
+| **Floor depth** | Shows the depth of the floor. It comes from the model, so change the feature's Z values to change it. |
+| **Clearance pocket** | Appears when raised letters sit inside more than one pocket. Choose the pocket to clear. |
+| **Walls to bevel** | Chooses which walls the V-bit cuts. |
+| **Generated Regions** | Shows the area each pass clears, by depth. |
+
+The V-bit's angle sets the slope of the walls. Each wall is beveled from its own top down to the
+surface it meets, so an island lower than the rim gets a shorter bevel.
+
+For raised letters on an open face, the face's own boundary limits the clearing. Add a closed region
+to the selection to clear a smaller area.
+
+## Limitations
+
+- The flat pass and the V-bit pass stay together. You can remove a rest pass, but the V-bit pass goes
+  only with the whole operation. Turning the first row off turns them all off.
+- The V-bit must be able to cut the full depth of the wall. Its **Max cut depth**, diameter, and the
+  space around the wall all limit it.
+
+| Message | What to do |
+| --- | --- |
+| **Choose closed planar geometry with enough depth for the requested floor.** | Check that the targets are closed and share the same top and bottom. |
+| **The raised text fits inside more than one pocket.** | Choose the **Clearance pocket**. |
+| **The requested floor has areas this clearance tool cannot reach.** | Add a rest pass with a smaller flat endmill. |
+| **The V-bit left some of the requested wall unfinished.** | Use a larger or deeper-cutting V-bit, or leave more space around the wall. |
+
+## Verifying the result
+
+Simulate all the passes together with **Through selected** on the V-bit row. Check that the floor is
+flat up to the bevel and that no ridge remains where the two tools meet.
+
+<Screenshot src={flatBottomResult} alt="Simulated sign with the raised letters OAK in a pocket: a flat floor, and beveled walls on the letters and the rim" caption="Both passes run: the endmill clears the floor, and the V-bit bevels the walls." />
+
+<Aside type="danger" title="Safety: both tools need the same Z0">
+	The V-bit assumes the endmill has already cleared the floor. Run the passes in order, and touch off
+	the V-bit on the same Z0 as the endmill. If you export the passes as separate programs, read the
+	machining sequence at the top of each file before you start it.
+</Aside>
+
+## Related pages
+
+- [Rest machining](/guide/strategies/rest-machining/): add smaller tools to a linked operation.
+- [V-carve medial](/guide/operations/v-carve-medial/): carve narrow shapes with a V-bit alone.
+- [Pocket](/guide/operations/pocket/): clear a floor with square walls.
+- [Text](/guide/design/text/): create outline text to carve.

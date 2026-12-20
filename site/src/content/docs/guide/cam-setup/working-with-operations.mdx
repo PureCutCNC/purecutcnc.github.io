@@ -5,9 +5,9 @@ pageType: task
 availability: stable
 status: reviewed
 reviewed:
-  appCommit: 74b8276fcbf75291ac83fd9cd46f8d6ef74207f3
-  date: 2026-11-17
-  by: Claude (0.6.0 release pass)
+  appCommit: ce85b7b0218cef95297e533893f5ae2ef78465a6
+  date: 2026-12-20
+  by: frankp
 ---
 
 import Availability from '../../../../components/Availability.astro';
@@ -29,7 +29,7 @@ An operation connects selected features, a tool, and cutting settings to a toolp
 ## Adding
 
 
-<Screenshot src={addMenu} maxWidth={400} alt="The Add operation menu with Pocket opened to show its illustration, description and key points, and V-carve offset, V-carve medial and Edge in listed below with their Rough, Finish and Both buttons" caption="Opening an entry shows what the operation does and what it needs before you add it." />
+<Screenshot src={addMenu} maxWidth={400} alt="The Add operation menu with Pocket opened to show its illustration, description and key points, and V-carve offset, V-carve medial and Flat-bottom V-carve listed below with their Add buttons" caption="Opening an entry shows what the operation does and what it needs before you add it." />
 <Steps>
 
 1. Open the operations panel, then use the Add button for the face in view.
@@ -52,6 +52,16 @@ When the Add button or a feature’s **Create operation** menu picks a tool for 
 
 **Kind** is plain text identifying the operation. An empty **Description** shows **+ Add note**;
 click it to write a note.
+
+## Tool and cutting settings
+
+The **Tool** picker shows each cutter's number, such as **T2** or **T3 (automatic)**. Choosing a tool
+replaces the operation's feed, plunge feed, RPM, stepdown, and stepover with that tool's defaults.
+
+If the tool has [material presets](/guide/cam-setup/tool-library/#material-presets), a **Preset**
+field appears below it. Choose one to copy its values into the operation, or **No preset** for the
+tool's defaults. **Custom settings** means the values match neither. Changing a preset in the tool
+library leaves existing operations as they are.
 
 ## Context menu
 
@@ -81,9 +91,16 @@ Within each setup, the **Operations** list is the machining order. Drag a row to
 An operation list is not just an organization tool: it controls the order in which the planned cuts run. After reordering, confirm that internal cuts, finishing passes, and separating outside cuts still occur in an order suitable for the material and workholding.
 </Aside>
 
+### Linked passes
+
+[Rest passes](/guide/strategies/rest-machining/) and the passes of a
+[Flat-bottom V-carve](/guide/operations/flat-bottom-v-carve/) are shown under their source operation,
+in cutting order. The round chevron on the source row shows or hides them. They move, duplicate, and
+turn on or off with the source, but each has its own tool, feeds, and toolpath eye.
+
 ## Generation
 
-<Screenshot src={generationMenu} maxWidth={341} alt="The toolpath generation menu reading Toolpaths up to date above a Stop button, and a Display section setting the 2D renderer to GPU or Canvas" caption="The generation menu reports calculation status. In the Preview Build, its Display section also controls the Sketch toolpath renderer." />
+<Screenshot src={generationMenu} maxWidth={341} alt="The toolpath generation menu reading Toolpaths up to date above a Stop button, and a Display section setting the 2D renderer to GPU or Canvas" caption="The generation menu reports calculation status. Its Display section also controls the Sketch toolpath renderer." />
 
 Toolpaths generate when an enabled operation is visible. The generation gear menu shows
 **Toolpaths up to date**, **Generating (…)**, **Generation paused**, or **Generation failed**.

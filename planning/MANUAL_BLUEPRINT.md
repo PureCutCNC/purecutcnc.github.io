@@ -30,7 +30,7 @@ same commit as the inventory.
 | --- | --- |
 | Name | **PureCutCNC User Guide** ("User Guide" for short), not "user manual". |
 | Sections | Start Here, Fundamentals, Design, CAM Setup, Rotary, Machining Operations, Advanced Strategies, Verify and Export, Reference and Troubleshooting. |
-| Size | 74 pages, all listed below, each owned by exactly one Wave 2 workstream. |
+| Size | 76 pages, all listed below, each owned by exactly one Wave 2 workstream. |
 | Quick Start | Stays at `/quickstart/` as the only guided first project. It links to Fundamentals instead of explaining concepts twice. |
 | CAM material | One page per operation, one page per strategy that more than one operation offers. Operation pages list their strategies and link to them. |
 | Page types | overview, tutorial, concept, task, reference, operation, strategy, troubleshooting (plus utility for the 404 page), each with a template and required sections. |
@@ -79,6 +79,7 @@ order, as soon as their files exist. Owners are the Wave 2 workstreams from
 | Feature tree and properties | `/guide/fundamentals/feature-tree/` | reference | W1 |
 | Linked features | `/guide/fundamentals/linked-features/` | concept | W1 |
 | Stock, origin, and units | `/guide/fundamentals/stock-origin-units/` | task | W1 |
+| Layered and shaped stock | `/guide/fundamentals/layered-and-shaped-stock/` | task | W1 |
 | Setups and faces | `/guide/fundamentals/setups-and-faces/` | concept | W1 |
 | Regions | `/guide/fundamentals/regions/` | concept | W1 |
 | Construction geometry | `/guide/fundamentals/construction-geometry/` | concept | W1 |
@@ -132,6 +133,7 @@ order, as soon as their files exist. Owners are the Wave 2 workstreams from
 | Edge route outside | `/guide/operations/edge-route-outside/` | operation | W3 |
 | V-carve offset | `/guide/operations/v-carve-offset/` | operation | W3 |
 | V-carve medial | `/guide/operations/v-carve-medial/` | operation | W3 |
+| Flat-bottom V-carve | `/guide/operations/flat-bottom-v-carve/` | operation | W3 |
 | Engrave | `/guide/operations/engrave/` | operation | W3 |
 | Drill | `/guide/operations/drill/` | operation | W3 |
 | 3D surface rough | `/guide/operations/3d-surface-rough/` | operation | W4 |
@@ -160,7 +162,7 @@ order, as soon as their files exist. Owners are the Wave 2 workstreams from
 | 3D view | `/guide/verify-export/3d-view/` | reference | W5 |
 | Simulation | `/guide/verify-export/simulation/` | task | W5 |
 | Exporting G-code | `/guide/verify-export/gcode-export/` | task | W5 |
-| Exported motion inspector | `/guide/verify-export/exported-motion/` | reference | W5 |
+| Verify a toolpath | `/guide/verify-export/verify/` | task | W5 |
 | Setup booklets | `/guide/verify-export/setup-booklets/` | task | W5 |
 | Exporting models and printing | `/guide/verify-export/model-export-and-print/` | task | W5 |
 

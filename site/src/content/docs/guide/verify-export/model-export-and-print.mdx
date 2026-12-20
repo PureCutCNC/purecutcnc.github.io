@@ -11,12 +11,13 @@ reviewed:
 ---
 
 import { Steps } from '@astrojs/starlight/components';
+import AppIcon from '../../../../components/AppIcon.astro';
 import Screenshot from '../../../../components/Screenshot.astro';
 import stlExport from '../../../../assets/manual/verify-export/model-export-and-print/sketch-export-stl.png';
 import svgExport from '../../../../assets/manual/verify-export/model-export-and-print/sketch-export-svg.png';
 import printDialog from '../../../../assets/manual/verify-export/model-export-and-print/sketch-print-dialog.png';
 
-Use **Export model** to save a 3D STL or 2D SVG, and **Print design** to make a paper reference from the sketch.
+Use <AppIcon name="export-model" /> **Export model** to save a 3D STL or 2D SVG, and <AppIcon name="print" /> **Print design** to make a paper reference from the sketch.
 
 ## Before you start
 
@@ -27,7 +28,7 @@ Use **Export model** to save a 3D STL or 2D SVG, and **Print design** to make a 
 
 <Steps>
 
-1. Open **Export model**.
+1. Click <AppIcon name="export-model" /> **Export model** in the top toolbar.
 
 2. Choose a **Format**, enter a **File name**, and set the format-specific options.
 
@@ -51,7 +52,7 @@ SVG is a 2D vector export. Choose the **Export area**, then select the required 
 
 ## Print
 
-Open **Print design** to choose **Paper**, orientation, margins, **Print area**, **Scale**, and X/Y offsets. Its **Content** options include **Grid**, **Backdrop image**, **Feature labels**, **Tabs**, **Clamps**, **Toolpath overlays**, **Title block**, and **Color** or **Monochrome**. Use **Print…** only after checking the reported printed size and any clipping warning.
+Click <AppIcon name="print" /> **Print design** in the top toolbar to choose **Paper**, orientation, margins, **Print area**, **Scale**, and X/Y offsets. Its **Content** options include **Grid**, **Backdrop image**, **Feature labels**, **Tabs**, **Clamps**, **Toolpath overlays**, **Title block**, and **Color** or **Monochrome**. Use **Print…** only after checking the reported printed size and any clipping warning.
 
 <Screenshot src={printDialog} alt="The Print design dialog: paper size and orientation, margins, print area, the scale choices with X and Y offsets, the content toggles, and a preview of the sheet with its title block" />
 

@@ -5,13 +5,14 @@ pageType: strategy
 availability: stable
 status: reviewed
 reviewed:
-  appCommit: 7ad27b1e384074a35797a4747a85218067a565df
-  date: 2026-09-27
+  appCommit: ce85b7b0218cef95297e533893f5ae2ef78465a6
+  date: 2026-12-20
   by: frankp
 ---
 
-import { Aside } from '@astrojs/starlight/components';
+import { Aside, Steps } from '@astrojs/starlight/components';
 import Screenshot from '../../../../components/Screenshot.astro';
+import restChain from '../../../../assets/manual/strategies/rest-machining/linked-passes.png';
 import largeToolRoughing from '../../../../assets/manual/strategies/rest-machining/large-tool-roughing.png';
 import regionLimitedFollowUp from '../../../../assets/manual/strategies/rest-machining/region-limited-follow-up.png';
 
@@ -22,40 +23,100 @@ import regionLimitedFollowUp from '../../../../assets/manual/strategies/rest-mac
 	<Screenshot src={regionLimitedFollowUp} alt="Smaller-tool follow-up passes highlighted only in the Regions the large tool could not reach" caption="Smaller-tool follow-up, limited by Regions" />
 </div>
 
-Rest machining is a workflow: rough the pocket with a larger tool first, then make a second rough
-operation with a smaller tool. Apply **Regions** to that second operation so it cuts only the areas
-the larger tool could not reach, instead of cutting the whole pocket again.
+A large tool clears a pocket quickly but leaves material in corners and narrow places. Rest machining
+follows it with a smaller tool that cuts only what is left.
 
-You can draw those Regions yourself when you know exactly which areas need the smaller tool. For a
-compatible Pocket or edge-route source operation, **Create rest operation** can derive the leftover
-areas automatically. It creates rest-region features and a related follow-up operation; choose the
-smaller tool and review it before generating the path.
+There are two ways to do it:
+
+- **Linked rest passes** work out the leftover material for you, and follow when you change the
+  earlier passes. Use them for pockets and edge routes.
+- **Regions** that you draw limit any compatible operation to the areas you choose. Use them for 3D
+  operations, or when you want to decide the area yourself.
 
 ## Where it applies
 
-| Workflow | Where to find it |
+| Workflow | Operations |
 | --- | --- |
-| Automatic rest regions from [Pocket](/guide/operations/pocket/) | **What it cuts** > **Rest machining** |
-| Automatic rest regions from [inside](/guide/operations/edge-route-inside/) or [outside](/guide/operations/edge-route-outside/) edge route | **What it cuts** > **Rest machining** |
-| Manually created Regions | Limit a compatible 2.5D or 3D follow-up operation in **What it cuts** |
+| Linked rest passes | [Pocket](/guide/operations/pocket/), [edge route inside](/guide/operations/edge-route-inside/) and [outside](/guide/operations/edge-route-outside/), and [Flat-bottom V-carve](/guide/operations/flat-bottom-v-carve/) |
+| Regions you draw | Any operation that accepts regions, including the 3D surface operations |
+
+## Add linked rest passes
+
+<Screenshot src={restChain} alt="Sketch view of a pocket with the source toolpath faint and the rest pass drawn bright in its four corners, beside an operations list with Pocket Rough Rest under Pocket Rough and Generated Regions open in its properties" caption="The rest pass cuts only the corners that the 1/2 in endmill could not reach." />
+
+<Steps>
+
+1. Select a [Pocket](/guide/operations/pocket/) or an [inside](/guide/operations/edge-route-inside/)
+   or [outside](/guide/operations/edge-route-outside/) edge route.
+
+2. In **What it cuts**, next to **Rest machining**, click **Add rest pass**. The pass appears under
+   its source in the operations list.
+
+3. Select the new pass and assign a **Tool** smaller than the one before it. Set its own feeds,
+   stepdown, and stepover.
+
+4. To use a third, still smaller tool, click **Add rest pass** again, on the source or on any of its
+   passes.
+
+</Steps>
+
+Each pass works from what all the passes before it leave. When you change an earlier tool or
+setting, the later passes recalculate.
+
+### How linked passes behave
+
+- The passes run in the order shown, directly after their source. Dragging the source moves them all.
+- The targets, the setup, and whether the passes are on or off come from the source.
+- The round chevron on the source row shows or hides its passes. **Remove rest pass** deletes one,
+  and the later passes recalculate. Deleting the source deletes its passes too.
+- A pass never cuts closer to the walls and floor than the source's stock to leave.
+
+### Run part of a sequence
+
+In Simulation, **Selected** shows one pass on fresh stock. Use **Through selected** to see it after
+the earlier passes.
+
+In [G-code export](/guide/verify-export/gcode-export/#linked-passes) you can write each pass to its
+own file. The file's header lists the whole sequence and says what to run before and after it.
+
+<Aside type="danger" title="Safety: run the passes in order">
+	A rest pass assumes the larger tool has already cut. Run on its own, it can drive a small cutter
+	through full-depth material and break it. Run the earlier passes first, on the same stock and
+	with the same work zero.
+</Aside>
 
 ## Settings
 
-The generated rest operation inherits compatible settings and targets, includes the new rest
-regions, and starts without a selected tool. Select the smaller tool and review all inherited depth
-and feed settings before generating it. The same region-limited approach works for compatible 2.5D
-and 3D operations: the region defines *where* the follow-up cuts; the selected operation and tool
-define *how* it cuts there.
+Each rest pass has its own **Tool**, feeds, depth, and stepover settings. The pattern and entry
+settings start as copies of the source's, so check them for the smaller tool.
+
+**Generated Regions** in a pass's properties shows the areas it will cut. Choose a **Z** to see each
+depth. **No generated regions for this pass.** means the earlier passes leave nothing it can reach.
+
+## Use Regions instead
+
+Rough the part with the larger tool. Then add a second operation with the smaller tool and include
+the [Regions](/guide/fundamentals/regions/) where it should cut. The region decides where the
+follow-up cuts; the operation and its tool decide how.
+
+Rest operations in projects made before version 0.7.0 keep their own Regions and toolpaths. They are
+not linked, so they do not follow changes to the first operation.
 
 ## Limitations
 
-<Aside type="caution" title="Trochoidal edge routes cannot create a rest operation">
-	A trochoidal edge route has no area leftover that the rest-region generator can derive. A
-	trochoidal pocket is supported because its channel width provides that information.
+<Aside type="caution" title="Trochoidal edge routes cannot have a rest pass">
+	**Rest machining is unavailable for trochoidal edge routing.** A trochoidal pocket can have one.
 </Aside>
+
+| Message | What to do |
+| --- | --- |
+| **Assign a smaller cutter to … than the preceding pass.** | Each pass needs a smaller diameter than the one before it. |
+| **The linked pass cannot run because … has no valid cut.** | Fix the named earlier pass first. |
+| **Include … before running ….** | A pass in the middle of the sequence is missing from the simulation or the export. Add it. |
 
 ## Related pages
 
+- [Flat-bottom V-carve](/guide/operations/flat-bottom-v-carve/): clear a floor with linked passes and bevel its walls.
 - [Regions](/guide/fundamentals/regions/): create the manual limit for a smaller-tool 2.5D or 3D follow-up.
 - [Tool library](/guide/cam-setup/tool-library/): add the smaller follow-up tool.
 - [Working with operations](/guide/cam-setup/working-with-operations/): review the generated operation in the list.

@@ -5,9 +5,9 @@ pageType: task
 availability: stable
 status: reviewed
 reviewed:
-  appCommit: 74b8276fcbf75291ac83fd9cd46f8d6ef74207f3
-  date: 2026-11-17
-  by: Claude (0.6.0 release pass)
+  appCommit: ce85b7b0218cef95297e533893f5ae2ef78465a6
+  date: 2026-12-20
+  by: frankp
 ---
 
 import AppIcon from '../../../../components/AppIcon.astro';
@@ -71,15 +71,16 @@ The **Font** list shows only the fonts of the selected style.
 
 ## Editing text
 
-Select a text feature and choose **Edit text…** in its properties or context menu. The text
-dialog reopens with the saved words, font style, font, and height. Change them and click **Apply**.
+Double-click text on the canvas, or select it and choose **Edit text…** in its properties or context
+menu. The **Edit text** dialog opens with the saved words, font style, and font. Change them and click
+**Apply**.
 The role and Z range remain in the feature properties. Linked copies share the text definition;
 use **Make unique** before changing just one copy.
 
-To change the size of text, use the resize tool (see
+The dialog has no **Height** field. To change the size of placed text, use the resize tool (see
 [Selecting and transforming](/guide/design/selecting-and-transforming/#transforms)). Text cannot be
-opened in a sketch-editing session: **Edit sketch** is unavailable for text features. To reshape
-individual letters, expand the text first.
+opened in a sketch-editing session and cannot have constraints. To reshape individual letters, expand
+the text first.
 
 ## Text layout
 

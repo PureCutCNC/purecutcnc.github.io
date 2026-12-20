@@ -1,19 +1,21 @@
 ---
 title: Tool library
-description: Import, define, duplicate, and delete the cutting tools that PureCutCNC machining operations use.
+description: Import, define, number, and share the cutting tools that operations use, and save feeds and speeds for each material as presets.
 pageType: reference
 availability: stable
 status: reviewed
 reviewed:
-  appCommit: 74b8276fcbf75291ac83fd9cd46f8d6ef74207f3
-  date: 2026-11-17
-  by: Claude (0.6.0 release pass)
+  appCommit: ce85b7b0218cef95297e533893f5ae2ef78465a6
+  date: 2026-12-20
+  by: frankp
 ---
 
+import AppIcon from '../../../../components/AppIcon.astro';
 import Availability from '../../../../components/Availability.astro';
 import toolManagement from '../../../../assets/manual/cam-setup/tool-library/tool-management.png';
-import { Aside } from '@astrojs/starlight/components';
+import { Aside, Steps } from '@astrojs/starlight/components';
 import Screenshot from '../../../../components/Screenshot.astro';
+import cutterSection from '../../../../assets/manual/cam-setup/tool-library/cutter-section.png';
 import plasmaTorch from '../../../../assets/manual/cam-setup/tool-library/plasma-torch.png';
 import toolLibraryImport from '../../../../assets/manual/cam-setup/tool-library/import-dialog.png';
 
@@ -29,41 +31,49 @@ get started is to import a tool from the bundled library.
 
 Automatic tool selection for a new operation and CAM Plan considers only tools in the
 project's unit system, including tools imported from the bundled library. It never converts
-a tool in the other units to make an automatic choice. Existing operations keep their assigned tools;
+a tool in the other units to make an automatic choice. It also never picks a
+bowl / tray or point-cutting roundover cutter; assign those yourself. Existing operations keep their assigned tools;
 you can still assign a tool in either unit system by hand.
 
 ## Managing
 
 
-<Screenshot src={toolManagement} maxWidth={400} alt="The Tools tab listing a 1/8 inch endmill, a 1/4 inch endmill and a 60 degree V-bit, each row carrying its own duplicate and remove buttons, above the Add tool and Import from library actions" caption="Every tool row carries its own duplicate and remove buttons." />
+<Screenshot src={toolManagement} maxWidth={400} alt="The Tools tab listing a 1/8 inch endmill, a 1/4 inch endmill and a 60 degree V-bit, each row carrying its own duplicate and remove buttons, below the icon buttons that add a tool, import from a library and export to a library" caption="Every tool row carries its own duplicate and remove buttons." />
 Use the tools list to add, duplicate, and remove the project’s cutters. Select a tool to edit its properties in the panel beside the list.
 
-### Adding tools
+Three buttons sit above the list:
+
+| Button | Action |
+| --- | --- |
+| <AppIcon name="tool-add" /> **Add tool** | Creates a tool with default values. |
+| <AppIcon name="tool-library-import" /> **Import from library…** | Opens the bundled library, or a library file of your own. |
+| <AppIcon name="tool-library-export" /> **Export project tools…** | Saves every tool in the project to one library file. |
 
 ### Import from library
 
 Click **Import from library…** in the Tools tab. The **Import tools from library** dialog
-opens over the app, so you browse the library in a full-width space instead of the narrow
-side panel.
+opens over the app on the **Bundled tool library**.
 
-The milling library offers 34 tools:
+In milling and rotary projects the bundled library offers:
 
 - **Imperial**: flat endmills from 1/16″ to 3/4″, ball endmills from 1/16″ to 1/2″, V-bits of
-  30°, 60°, 90°, and 120°, and an 82° countersink.
-- **Metric**: flat endmills from 1 mm to 12 mm, ball endmills from 1 mm to 8 mm, and V-bits of
-  30°, 60°, 90°, and 120°.
+  30°, 60°, 90°, and 120°, an 82° countersink, 7/16″ and 3/4″ bowl / tray bits, and a 1/2″
+  point-cutting roundover bit.
+- **Metric**: flat endmills from 1 mm to 12 mm, ball endmills from 1 mm to 8 mm, V-bits of
+  30°, 60°, 90°, and 120°, and the two bowl / tray bits in millimetres.
 
 Finding what you want:
 
 - **Search** by name or diameter. The field is focused as soon as the dialog opens.
-- **Type filter**: **All types**, **Flat endmill**, **Ball endmill**, **V-bit**, or **Drill**.
+- **Type filter**: **All types** or one tool type.
 - **Units filter**: **All units**, **mm**, or **in**.
 - Each row shows flute count and the tool's usable depth, and is badged **In project** or **New**
   so you can see at a glance what you already have.
 
 Selection is multi-pick and survives filter changes: search for one thing, tick it, clear the
 filters, search for another, and both stay selected. The action button counts what you picked —
-**Import 4 tools** — and imports them in one go. Tools already in the project can't be imported twice.
+**Import 4 tools** — and imports them in one go, as a single undo step. Tools already in the project
+can't be imported twice. Two tools that differ only in usable depth count as different tools.
 
 <Screenshot
 	src={toolLibraryImport}
@@ -76,6 +86,31 @@ filters, search for another, and both stay selected. The action button counts wh
 	read as **In project** rather than appearing as duplicates. The feeds, speeds, stepdown, and
 	usable depth on the new sizes are interpolated from those same entries.
 </Aside>
+
+### Share tools as a library file
+
+A tool library file carries tools from one project to another, or to someone else. It keeps each
+tool's units, cutting settings, T-number, and material presets.
+
+<Steps>
+
+1. In the project that has the tools, click **Export project tools…** and save the `.json` file.
+
+2. In the other project, click **Import from library…**, then **Load library file…**, and choose
+   the file. Its tools replace the bundled list in the dialog.
+
+3. Tick the tools you want and click the import button.
+
+</Steps>
+
+Only tools that suit the project type are listed. **This library contains no tools for this project
+type.** means the file holds, for example, only plasma torches and the project is a milling one.
+
+A file with a mistake is refused as a whole, and the message names the row and the setting to fix,
+such as **Check “diameter” on tool row 3. This setting is invalid or unsupported.** Nothing is
+imported until the file is correct. If you write a file by hand, export a project first and use the
+result as a pattern. Every tool needs its own `key`, and a plasma torch must include `pierceHeight`,
+`cutHeight`, and `pierceDelay`.
 
 ### Add a tool manually
 
@@ -94,9 +129,12 @@ Select a tool in the list to edit its properties in the right panel.
 | Property | Description |
 | --- | --- |
 | **Name** | A descriptive name for the tool, shown in operation dropdowns. |
-| **Type** | **Flat endmill**, **Ball endmill**, **V-bit**, or **Drill**. V-carve operations only accept V-bits. |
+| **T-number** | The tool number written to the program. Blank means automatic. See [Machine tool numbers](#machine-tool-numbers). |
+| **Type** | **Flat endmill**, **Ball endmill**, **Bowl / tray**, **Point-cutting roundover**, **V-bit**, or **Drill**. V-carve operations only accept V-bits. |
 | **Units** | The unit system for this tool's dimensions (**Millimeters** or **Inches**). Tools can be used in projects with a different unit; values are converted automatically. |
 | **Diameter** | The cutting diameter of the tool. |
+| **Corner radius** | The radius between the flat bottom and the side (bowl / tray only). |
+| **Cutting length** | The height of the cutting edge above the tip (bowl / tray and point-cutting roundover only). |
 | **V angle** | The included angle of a V-bit in degrees (V-bits only). |
 | **Flutes** | Number of cutting flutes. Used for chip load calculations. |
 | **Material** | **Carbide** or **HSS**. Informational only. |
@@ -112,11 +150,78 @@ Select a tool in the list to edit its properties in the right panel.
 	You can override any value per-operation without changing the tool definition.
 </Aside>
 
+### Machine tool numbers
+
+Set a **T-number** when your machine's tool changer or tool table expects a certain number for a
+cutter. Leave it blank and PureCutCNC uses the tool's position in the list, shown as, for example,
+**T3 (automatic)**. An automatic number changes when you delete a tool above it; a T-number you set
+does not.
+
+Tool pickers show the number after each tool's name. Plasma torches have no T-number.
+
+If two cutters end up with the same number, a message names both. You can keep them in the project,
+but a program that uses both cannot be exported until you change one. This also happens when a number
+you set matches another tool's automatic number, or when you duplicate a tool that has a T-number.
+
+<Aside type="danger" title="Safety: the number must match the machine">
+	The machine loads whatever is in the position the program calls. Before you run a program with tool
+	changes, check every T-number against the tool table and the cutter that is really in that position.
+</Aside>
+
+### Material presets
+
+A tool has one set of default values. Add a preset for each material you cut with it, so you don't
+have to retype feeds and speeds.
+
+<Steps>
+
+1. Select the tool and find **Material presets** below its properties. Click **Add preset**.
+
+2. Enter a **Preset name**, such as the material. The fields start from the tool's defaults.
+
+3. Set **Feed**, **Plunge feed**, **RPM**, **Stepdown**, and **Stepover ratio**. Click **Save
+   preset**.
+
+</Steps>
+
+To use it, select an operation and choose the preset under **Preset**, below the tool. The same
+choice is in CAM Plan. The values are copied into the operation at once. **No preset** puts the
+tool's defaults back, and **Custom settings** means you have changed a value by hand.
+
+A preset is a copy, not a link. Editing it later does not change operations that already used it;
+choose it again to update them. The **Preset** field appears only for tools that have presets.
+
 ### Deleting tools
 
 Click the ✕ button next to a tool to delete it. Tools that are currently assigned to one or more
 operations cannot be deleted — the delete button is disabled and shows a tooltip explaining why.
 Remove the tool from all operations first, then delete it.
+
+## Profile cutters
+
+Two cutter types have a shaped edge. Both work in milling projects only. Their properties include a
+**Cutter section**, a drawing of the edge at the dimensions you entered.
+
+<Screenshot src={cutterSection} maxWidth={480} alt="Properties of the 3/4 in bowl / tray bit: Diameter 0.75, Corner radius 0.25, Cutting length 0.625 and the Cutter section drawing" caption="The Cutter section is drawn from the dimensions above it." />
+
+### Bowl / tray
+
+A bowl / tray bit has a flat bottom and rounded corners, for trays and dishes with a soft edge
+between floor and wall. Use it in [Pocket](/guide/operations/pocket/#bowl--tray-cutters) and in
+[Engrave](/guide/operations/engrave/#shaped-cutters).
+
+Enter the **Diameter**, **Corner radius**, and **Cutting length** from the maker's drawing. The
+corner radius must be less than half the diameter, and the cutting length at least as large as the
+corner radius.
+
+### Point-cutting roundover
+
+This bit comes to a point and rounds over an edge while its tip follows a line. Use it in
+[Engrave](/guide/operations/engrave/#round-over-an-edge) with the **Direct** strategy.
+
+Enter the **Diameter** and **Cutting length**. The roundover radius is half the diameter, so a 1/2″
+bit makes a 1/4″ radius. The cutting length must be at least that radius. The tip is the tool's
+zero point, so touch off on the tip.
 
 ## Plasma torches
 
@@ -137,8 +242,8 @@ another type remain listed and editable; a torch cannot be assigned to a milling
 | **Plunge feed** | Speed of that drop, in tool units per minute. Required for G-code-owned piercing. |
 | **QtPlasmaC material number (optional)** | Your controller's material-table entry. Optional in the tool editor, required for QtPlasmaC export; use an integer from 1 to 999999. |
 
-The bundled **Powermax45 XP 45 A — 2 mm mild steel (example)** has a matching
-**Powermax45 XP 45 A — 2 mm mild steel (example) — inch units** entry. These are editable
+The bundled **45 A Plasma — 2 mm mild steel (example)** has a matching
+**45 A Plasma — 2 mm mild steel (example) — inch units** entry. These are editable
 starting values for shielded 45 A air cutting of 2 mm mild steel:
 
 | Setting | Metric entry | Inch entry, rounded |
@@ -156,7 +261,7 @@ tool and project units; delay and material number do not. Check your consumable'
 and test your own settings. QtPlasmaC uses its material table for the actual cutting settings;
 Grbl plasma uses the torch fields for the pierce and drop sequence.
 
-<Screenshot src={plasmaTorch} maxWidth={401} alt="Plasma tool properties for the Powermax45 XP example: Type Plasma, Units Millimeters, Kerf width 1.4, Cut feed 5560, Plunge feed 300, Pierce height 3.8, Cut height 1.5, Pierce delay 0.2 s, and an empty QtPlasmaC material number" caption="A plasma tool holds kerf, feeds, heights and pierce delay. The example suits one torch and plate, not every table." />
+<Screenshot src={plasmaTorch} maxWidth={401} alt="Plasma tool properties for the 45 A Plasma example: Type Plasma, Units Millimeters, Kerf width 1.4, Cut feed 5560, Plunge feed 300, Pierce height 3.8, Cut height 1.5, Pierce delay 0.2 s, and an empty QtPlasmaC material number" caption="A plasma tool holds kerf, feeds, heights and pierce delay. The example suits one torch and plate, not every table." />
 
 ## Related pages
 

@@ -5,9 +5,9 @@ pageType: task
 availability: stable
 status: reviewed
 reviewed:
-  appCommit: 74b8276fcbf75291ac83fd9cd46f8d6ef74207f3
-  date: 2026-11-17
-  by: Claude (0.6.0 release pass)
+  appCommit: ce85b7b0218cef95297e533893f5ae2ef78465a6
+  date: 2026-12-20
+  by: frankp
 ---
 
 
@@ -29,7 +29,7 @@ app can highlight conflicts and keep generated cuts clear of the clamped area.
 <Screenshot src={clampAvoidance} alt="An outside route detouring around a clamp placed over its contour, leaving a gap in the toolpath on that edge, with the operation's Toolpath warnings reporting that the toolpath was kept clear of the clamp, that material under it is left uncut, and that a tab does not meet the toolpath" caption="The route is kept clear of the clamp rather than cutting through it, and the operation says so — the material under the clamp stays uncut." />
 <Steps>
 
-1. Select the **Project** node in the feature tree.
+1. Select the **Project** node in the feature tree and find the **Clearances** group.
 
 2. Set **Safe Z** for travel above the workholding, and **Op clear Z** for operation-level moves.
 
@@ -45,6 +45,27 @@ app can highlight conflicts and keep generated cuts clear of the clamped area.
 	Clamp avoidance is not limited to rapid moves. Generation keeps cutting motion clear of clamps,
 	which can leave material behind; drilling beneath a clamp can be skipped. Treat each clamp
 	warning as a required setup decision and inspect the resulting toolpath before machining.
+</Aside>
+
+## Models taller than the stock
+
+An imported model can reach above the stock, for example when you cut a tall part in stages.
+**Model above stock**, in the **Clearances** of a milling project, tells PureCutCNC what is
+physically there:
+
+| Choice | Use it when | Rapid moves |
+| --- | --- | --- |
+| **Already machined** (default) | The finished upper part is still attached. | Clear the top of the model. |
+| **Not cut yet** | You are cutting a separate blank with nothing above it. | Clear the stock only. |
+
+Clearance for other features and clamps still applies in both cases. If clearing the model would
+go above **Safe Z**, a warning shows both heights. Projects split into
+[layers](/guide/fundamentals/layered-and-shaped-stock/) always use each blank's own height.
+
+<Aside type="danger" title="Safety: Not cut yet removes the clearance above the stock">
+	With **Not cut yet**, rapid moves can pass through the space the upper part of the model occupies.
+	If that material is really there, the tool hits it at rapid speed. Choose it only for a separate
+	blank, and check the rapid heights before running the program.
 </Aside>
 
 ## Nesting around clamps

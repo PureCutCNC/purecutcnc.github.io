@@ -5,12 +5,13 @@ pageType: tutorial
 availability: stable
 status: reviewed
 reviewed:
-  appCommit: 2dc197eebe9c11272ad0bc24194d4a7c6de19055
-  date: 2026-09-18
+  appCommit: ce85b7b0218cef95297e533893f5ae2ef78465a6
+  date: 2026-12-20
   by: frankp
 ---
 
 import { Aside } from '@astrojs/starlight/components';
+import AppIcon from '../../components/AppIcon.astro';
 import Screenshot from '../../components/Screenshot.astro';
 import emptyWorkspace from '../../assets/manual/quickstart/empty-workspace.png';
 import newProject from '../../assets/manual/quickstart/new-project.png';
@@ -92,7 +93,8 @@ then 0.5 in above the bottom of the stock, so the pocket is 0.25 in deep.
 
 ## Import a 1/4″ endmill from the tool library
 
-Open the **Tools** tab in the CAM panel and click **Import from library…**. The **Import tools
+Open the **Tools** tab in the CAM panel and click **Import from library…**, the second button above
+the list. The **Import tools
 from library** dialog lists the bundled tools, filtered to your project's units. Type `1/4` in the
 search box,
 tick **1/4" Endmill**, and click **Import tool**. Tools already in the project are marked **In
@@ -143,9 +145,9 @@ Switch between the **Sketch**, **3D view**, and **Simulation** tabs above the ca
   here.
 - **3D view** draws the toolpath over the stock and the model. Drag to orbit and scroll to zoom
   at the pointer; the camera menu has the standard views.
-- **Simulation** removes material from the stock along the toolpath. In **Selected** mode, with
-  the operation selected, turn on **Play tool** and use the play button to run the tool through
-  the cut.
+- **Simulation** removes material from the stock along the toolpath. With the operation
+  selected, click <AppIcon name="play-tool" /> **Play tool** and use the play button to run the tool
+  through the cut.
 
 The toolpath display controls choose which moves are drawn: **Cuts**, **Lead-ins**, **Rapids**,
 **Plunges**, **Retractions**, and **Directions**. Turn off the cuts, for example, to look at just

@@ -5,9 +5,9 @@ pageType: operation
 availability: stable
 status: reviewed
 reviewed:
-  appCommit: 0cf8431369c75dbc0fb28b6c73b5401fdc891b3b
-  date: 2026-09-30
-  by: Codex
+  appCommit: ce85b7b0218cef95297e533893f5ae2ef78465a6
+  date: 2026-12-20
+  by: frankp
 ---
 
 import Screenshot from '../../../../components/Screenshot.astro';
@@ -56,6 +56,11 @@ of simply cutting every horizontal band. Imported models that are not targeted a
 features remain protected from their top down, including levels below their bottom. Roughing
 does not clear underneath a neighbouring part whose bottom sits above the cut. Nearby features, regions, clamps, and tabs can therefore split or
 omit a pass. Review the warnings and the preview rather than assuming each level is continuous.
+
+### Models taller than the stock
+
+Roughing starts at the top of the stock, even when the model reaches higher. Rapid moves above the stock follow the project's
+[**Model above stock**](/guide/cam-setup/clamps-and-clearances/#models-taller-than-the-stock) setting.
 
 ## Verifying the result
 

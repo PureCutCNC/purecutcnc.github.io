@@ -5,9 +5,9 @@ pageType: task
 availability: stable
 status: reviewed
 reviewed:
-  appCommit: 74b8276fcbf75291ac83fd9cd46f8d6ef74207f3
-  date: 2026-11-17
-  by: Claude (0.6.0 release pass)
+  appCommit: ce85b7b0218cef95297e533893f5ae2ef78465a6
+  date: 2026-12-20
+  by: frankp
 ---
 
 import Screenshot from '../../../../components/Screenshot.astro';
@@ -25,18 +25,17 @@ On Top, feature **Z top** and **Z bottom** use these coordinates.
 
 ## Stock
 
-
 <Screenshot
 	src={stockProperties}
-	alt="Stock selected in the project tree, with Name, Shape (Block), Width, Height, Thickness, Color, and Visible in the properties panel, next to the canvas showing the stock outline labelled 4 in and 3 in"
+	alt="Stock selected in the project tree, with Shape (Rectangular), Color and Visible under Stock, and Width, Height and Thickness under Dimensions in the properties panel, next to the canvas showing the stock outline labelled 4 in and 3 in"
 	caption="Rectangular stock. A shape used with Use as stock shows a Source feature here instead of Width and Height."
 />
 <Steps>
 
 1. Select **Stock** in the feature tree.
 
-2. For rectangular stock, set **Width**, **Height**, and **Thickness**. **Color** and **Visible**
-   only change how it is drawn.
+2. Under **Dimensions**, set **Width**, **Height**, and **Thickness**. **Color** and **Visible**,
+   in the **Stock** group, only change how it is drawn.
 
 3. To resize the stock from the canvas instead, click one of its dimension labels (for example
    **4 in**). In the **Resize stock** panel, type the new value. The panel says which side stays in
@@ -60,20 +59,31 @@ Stock does not have to be a rectangle. To use a shape as the stock outline:
 
 </Steps>
 
+In a milling project, **Shape** tells you which kind of stock you have: **Rectangular**,
+**Custom outline** for a shape used with **Use as stock**, or **Shaped** for stock made from two
+sketches.
+
 The stock has no material setting. Clamps are separate objects; see
 [Clamps and clearances](/guide/cam-setup/clamps-and-clearances/).
+
+### Layers and shaped blanks
+
+Milling stock can also be split into separate blanks with **Split into layers**, or given a
+thickness that changes along its length with **Stock from two sketches**. See
+[Layered and shaped stock](/guide/fundamentals/layered-and-shaped-stock/).
 
 ## Origin
 
 
 <Screenshot
 	src={originPlacement}
-	alt="Origin selected in the project tree, with Z, a Place origin button, and Top left, Center top, and Bottom left presets in the properties panel, and the labelled origin marker at the lower-left corner of the stock on the canvas"
+	alt="Origin selected in the project tree, with Name, Z and Visible, and under Placement a Place origin button and the Top left, Center top, and Bottom left presets in the properties panel, and the labelled origin marker at the lower-left corner of the stock on the canvas"
 	caption="The marker on the canvas is the work zero that exported G-code is written against."
 />
 The origin is the work zero: export writes every coordinate relative to it (**Export uses the
 current project origin as machine X0 Y0 Z0.**). A new project puts it at the bottom-left corner of
-the stock, as seen in the Sketch view, on the top surface.
+the stock, as seen in the Sketch view, on the top surface. This also holds when you type a different
+stock size in the **New project** dialog.
 
 <Steps>
 
@@ -94,6 +104,10 @@ the stock, as seen in the Sketch view, on the top surface.
    the stock. Set **Z** to match where you will touch off the tool on the machine.
 
 </Steps>
+
+In a project with stock layers, **Z0 for all layers** replaces **Z**. It puts Z0 on the **Facing
+surface** or the **Table** for every blank, and the presets change only X and Y. The line below it
+shows the selected layer's own Z0.
 
 <Aside type="danger" title="Safety: the origin must match your work zero">
 	If the origin in the project and the work zero set on the machine differ, every move in the
@@ -129,8 +143,8 @@ Tools keep their own units: a 1/4″ endmill stays a 1/4″ endmill in a metric 
 
 ## Stock shape and project type
 
-The **Shape** field follows the project type: milling and plasma use **Block**, while rotary
-offers **Round bar** or **Square blank**, with **Diameter** or **Side**, **Length**, and **Axis**.
+The **Shape** field follows the project type: milling uses **Rectangular**, plasma uses **Block**, and
+rotary offers **Round bar** or **Square blank**, with **Diameter** or **Side**, **Length**, and **Axis**.
 Choose the type when you create the project; it is read-only afterwards. See
 [Rotary machining](/guide/rotary/overview/#bar-stock) for stock, chuck, and tailstock setup. The block and outline-stock instructions above describe flat work.
 For two-sided work, one origin placement is shared by the setups; touch off again after turning
@@ -138,6 +152,8 @@ the stock. Bottom feature Z fields are read with Bottom face up. See [Setups and
 
 ## Related pages
 
+- [Layered and shaped stock](/guide/fundamentals/layered-and-shaped-stock/): split the stock into
+  separate blanks, or describe an uneven one.
 - [Features, roles, and depth](/guide/fundamentals/features-and-roles/#z-range): the Z range
   of features in these coordinates.
 - [Exporting G-code](/guide/verify-export/gcode-export/): how the origin and units appear in the

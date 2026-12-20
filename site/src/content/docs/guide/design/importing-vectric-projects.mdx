@@ -1,0 +1,103 @@
+---
+title: Importing Vectric projects
+description: Turn an Aspire, Vectric VCarve, or Cut2D project into a PureCutCNC project, then check what came across before you add operations.
+pageType: task
+availability: stable
+status: reviewed
+reviewed:
+  appCommit: ce85b7b0218cef95297e533893f5ae2ef78465a6
+  date: 2026-12-20
+  by: frankp
+---
+
+import AppIcon from '../../../../components/AppIcon.astro';
+import Screenshot from '../../../../components/Screenshot.astro';
+import importSettings from '../../../../assets/manual/design/importing-vectric-projects/import-settings.png';
+import conversionReport from '../../../../assets/manual/design/importing-vectric-projects/conversion-report.png';
+import importedProject from '../../../../assets/manual/design/importing-vectric-projects/imported-project.png';
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+<AppIcon name="import" /> **Import project** creates a new PureCutCNC project from an Aspire
+(`.crv3d`), Vectric VCarve, or Cut2D (`.crv`) file made with version 6.5 or later. The stock,
+vectors, 3D reliefs, and holding tabs come across; the toolpaths do not, so you add operations for
+your own machine afterwards.
+
+To bring in a single Vectric 3D clipart (`.3dClip`) model instead, use <AppIcon name="import-geometry" /> **Import geometry**; see
+[Vectric 3D clipart](/guide/design/importing-3d-models/#vectric-3d-clipart).
+
+## Before you start
+
+- Save the open project. The import creates a new, unsaved project in its place.
+- Know which sheet of the Vectric file you want. One sheet becomes one project.
+
+## Import a Vectric project
+
+<Steps>
+
+1. Click <AppIcon name="import" /> **Import project** in the top toolbar. On a tablet, the button is
+   at the top of the Project drawer.
+
+2. Click **Choose a .crv3d or .crv file** and pick the file. The dialog shows the file's preview
+   picture, the Vectric program and version, and how many sheets and layers it has.
+
+3. Choose the **Sheet to import**. Each sheet lists its size. To use another sheet, import the file
+   again.
+
+4. Check **Target project units**. If the sheet has 3D reliefs, check **Surface tolerance** too.
+   Smaller values keep more detail and make a larger model.
+
+5. Click **Import project**, then read the **Conversion report**.
+
+</Steps>
+
+<Screenshot src={importSettings} maxWidth={660} alt="The Import project dialog with star-panel.crv3d chosen: a preview of a spiky star relief, Aspire v12.010 with 1 sheet and 4 layers, a note that 0.9 KB of toolpaths are skipped, Sheet 1 at 10.00 × 10.00 × 1.000 in, Inch as the target units, and a surface tolerance of 0.0005 in" caption="The dialog reads the file before anything is imported." />
+
+## Read the conversion report
+
+The report lists what happened to each part of the file and marks it:
+
+| Mark | Meaning |
+| --- | --- |
+| **Mapped** | Imported as described. |
+| **Omitted** | Left out, for example the other sheets of the file. |
+| **Unsupported** | PureCutCNC cannot use it. Toolpaths are always reported here. |
+| **Review** | Imported, but check it against the original before cutting. |
+
+<Screenshot src={conversionReport} maxWidth={660} alt="The Conversion report for Sheet 1: the stock, 29 2D vector contours and three 3D relief surfaces Mapped, and the Vectric toolpaths Unsupported" caption="Toolpaths are always reported as Unsupported. Check any Review item before you cut." />
+
+**Review** items include holding tabs, a two-sided sheet's flip, and a relief whose surface
+tolerance was raised to stay within the size limit. Click **Close** to start working on the
+project.
+
+## What carries over
+
+| In the Vectric file | In the project |
+| --- | --- |
+| Sheet size and thickness | Stock |
+| Vectors | Line features, in a folder for each layer. Text arrives as outlines. |
+| 3D reliefs | Models. Separate reliefs become separate models. |
+| Holding tabs | Tabs, except on rotary sheets. 3D ramp tabs become smooth tabs. |
+| Two-sided sheet | Top and Bottom setups |
+| Toolpaths | Not imported. Add operations in PureCutCNC. |
+
+<Screenshot src={importedProject} alt="The imported star-panel project in the 3D view: star-shaped reliefs on a 10 by 10 by 1 inch stock, crossed by green vector contours, and the feature tree listing Layer 1 as a folder of paths and contours" caption="Reliefs arrive as models and vectors as line features in a folder per layer." />
+
+Line features can be engraved and V-carved as they are. To cut a closed one as a pocket or a part,
+change its **Operation** to **Subtract** or **Add**. The reliefs are models, ready for the
+[3D surface operations](/guide/operations/3d-surface-rough/).
+
+<Aside type="danger" title="Safety: check the job before you cut it">
+	The import does not bring over tools, toolpaths, or your machine's settings. Check the stock
+	thickness, origin, tabs, and, for two-sided work, the flip axis before you add operations.
+</Aside>
+
+## Related pages
+
+- [Projects and files](/guide/fundamentals/projects-and-files/): open, save, and start projects.
+- [Importing 3D models](/guide/design/importing-3d-models/): single models, including Vectric
+  3D clipart.
+- [Importing SVG, DXF, and projects](/guide/design/importing-2d/): 2D files and features from
+  another PureCutCNC project.
+- [Tabs](/guide/cam-setup/tabs/): check the imported holding tabs.
+- [Setups and faces](/guide/fundamentals/setups-and-faces/): the Top and Bottom setups of a
+  two-sided sheet.

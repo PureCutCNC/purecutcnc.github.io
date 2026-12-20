@@ -5,9 +5,9 @@ pageType: reference
 availability: stable
 status: reviewed
 reviewed:
-  appCommit: 74b8276fcbf75291ac83fd9cd46f8d6ef74207f3
-  date: 2026-11-17
-  by: Claude (0.6.0 release pass)
+  appCommit: ce85b7b0218cef95297e533893f5ae2ef78465a6
+  date: 2026-12-20
+  by: frankp
 ---
 
 import Screenshot from '../../../../components/Screenshot.astro';
@@ -61,21 +61,35 @@ What the panel shows depends on the selection.
 
 | Selection | Properties |
 | --- | --- |
-| **Project** | **Name**; **Units** (**Millimeters** or **Inches**); **Show feature info in sketch**; the clearance heights **Safe Z** and **Op clear Z**; the clamp clearances **Clamp clear XY** and **Clamp clear Z**; **Max spoilboard cut depth**, the most any Edge Route's vertical overcut may go below the stock bottom; **Machine**, with **Manage machines…**. |
+| **Project** | Three groups. **Project**: **Name**, **Project type** (read-only), **Units** (**Millimeters** or **Inches**), and **Show feature info in sketch**. **Machine**: the machine picker and **Manage machines…**. **Clearances**: **Safe Z**, **Op clear Z**, **Model above stock** (milling), **Clamp clear XY**, **Clamp clear Z**, and **Max spoilboard cut depth**, the most any Edge Route's vertical overcut may go below the stock bottom. |
 | **Grid** | **Grid extent**, **Major lines**, **Minor lines**, **Snap increment**, **Visible**. |
-| **Stock** (rectangular) | **Width**, **Height**, **Thickness**, **Color**, **Visible**. |
-| **Stock** (from a feature) | **Source feature**, **Thickness**, **Color**, **Visible**, **Edit sketch**, **Reset to rectangle**. |
+| **Stock** (rectangular) | **Shape**, **Color**, **Visible**, and **Dimensions**: **Width**, **Height**, **Thickness**. Milling stock also offers **Stock from two sketches** and **Split into layers**. |
+| **Stock** (from a feature) | **Shape** (milling), **Color**, **Visible**, **Reset to rectangle**, **Source feature**, **Edit sketch**, **Thickness**. |
+| **Stock** (from two sketches) | **Source sketches**, **Side alignment**, and **Side view**. See [Layered and shaped stock](/guide/fundamentals/layered-and-shaped-stock/#make-shaped-stock-from-two-sketches). |
 | **Origin** | **Name**, **Z**, **Visible**, **Place origin**, and the **Presets** **Top left**, **Center top**, and **Bottom left**. |
 | **Backdrop** | **Image** (**Load image** or **Replace image**), **Visible**, **Opacity**, **Width**, **Height**, **Angle**, and **Move**, **Resize**, **Rotate**, and **Delete**. |
-| A feature | **Shape**: **Operation** (the role), plus **Mask mode** for a region, the text editor for text, and **3D orientation** for a model. Imported models also offer **Pockets and holes**; see [Find pockets and holes](/guide/design/importing-3d-models/#find-pockets-and-holes). **Instance**: **Name**, **Z top** and **Z bottom**, **Folder**, **Visible**, **Locked**. Then **Edit sketch**, **Delete feature**, and any constraints. |
+| A feature | **Shape**: **Operation** (the role), plus **Mask mode** for a region, the text editor for text, and **Edit model placement…** for a model. Imported models also offer **Pockets and holes**; see [Find pockets and holes](/guide/design/importing-3d-models/#find-pockets-and-holes). **Instance**: **Name**, **Z top** and **Z bottom**, **Folder**, **Visible**, **Locked**. Then **Edit sketch**, **Delete feature**, and any constraints. |
 | Several features | The same fields, showing **Mixed values** where the features differ, plus **Group** or **Ungroup** and **Delete selected**. |
 | Tabs or clamps | Their size, position, and height, for one or several at a time. See [Tabs](/guide/cam-setup/tabs/) and [Clamps and clearances](/guide/cam-setup/clamps-and-clearances/). |
+
+### Filter the tree and Properties
+
+- **Filter features** and **Filter regions**, beside those headings in the tree, show only the rows whose
+  names match what you type. You cannot reorder rows while a filter is on. The show and hide buttons
+  still act on every item, not only the matches.
+- **Filter properties**, beside **Expand properties panel**, finds a setting by its name, including in
+  closed groups.
+
+**Clear filter** empties the box. <kbd>Esc</kbd> clears it, then closes it.
+
+When the panel is longer than its space, round arrow buttons appear: **Scroll to top** and **Scroll
+to bottom**. Expanding or closing the panel keeps a value you are still typing.
 
 The **Shape** section holds what linked copies share; when a feature has linked copies, its title
 reads **Shape (shared with N instances)**, and **Make unique** appears there. The **Instance**
 section holds what belongs to this copy alone. See [Linked features](/guide/fundamentals/linked-features/).
 
-A feature's properties also show a warning when its profile crosses itself (**This profile
+A warning appears at the top of a feature's properties when its profile crosses itself (**This profile
 self-intersects. 3D/CAM results may be invalid.**) or reaches past the stock (**This profile extends
 outside the stock boundary.**).
 

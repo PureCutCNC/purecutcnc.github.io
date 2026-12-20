@@ -5,9 +5,9 @@ pageType: concept
 availability: stable
 status: reviewed
 reviewed:
-  appCommit: 74b8276fcbf75291ac83fd9cd46f8d6ef74207f3
-  date: 2026-11-17
-  by: Claude (0.6.0 release pass)
+  appCommit: ce85b7b0218cef95297e533893f5ae2ef78465a6
+  date: 2026-12-20
+  by: frankp
 ---
 
 import Screenshot from '../../../../components/Screenshot.astro';
@@ -59,7 +59,8 @@ Switch views with the tabs above the centre area, or with <kbd>‚Üê</kbd>, <kbd>‚
   them.
 - **3D view** shows the stock, the solid model built from the features, imported models, and the
   toolpaths in 3D.
-- **Simulation** removes material from the stock along the toolpaths, so you can see what the
+- **Simulation** removes material from the stock along the toolpaths and includes
+  [Verify](/guide/verify-export/verify/), so you can see what the
   job will leave.
 
 Each view answers different questions about the same project, and switching views changes
@@ -97,7 +98,8 @@ From left to right:
 
 - the project name (click it to rename the project) and the **Saved** or **Unsaved** badge;
 - <AppIcon name="new" /> **New project**, <AppIcon name="open" /> **Open project**,
-  <AppIcon name="import" /> **Import geometry**, <AppIcon name="export" /> **Export model**,
+  <AppIcon name="import" /> **Import project**, <AppIcon name="import-geometry" /> **Import geometry**,
+  <AppIcon name="export-model" /> **Export model**,
   <AppIcon name="print" /> **Print design**, and <AppIcon name="save" /> **Save project**;
 - <AppIcon name="undo" /> **Undo** and <AppIcon name="redo" /> **Redo**;
 - <AppIcon name="fit" /> **Zoom to model** and <AppIcon name="fit-window" /> **Zoom selected**;
@@ -212,6 +214,8 @@ In the 3D view and the simulation:
 | Pan | Drag with the middle or right button, or <kbd>Shift</kbd>+drag. |
 | Zoom | Scroll. |
 | Standard views | The <AppIcon name="view-iso" /> **Camera view** menu: <AppIcon name="view-top" /> **Top view**, <AppIcon name="view-bottom" /> **Bottom view**, <AppIcon name="view-front" /> **Front view**, <AppIcon name="view-back" /> **Back view**, <AppIcon name="view-right" /> **Right view**, <AppIcon name="view-left" /> **Left view**, <AppIcon name="view-iso" /> **Isometric view**, **Fit to model**, and **Reset view**. |
+
+<AppIcon name="light" /> **Light** makes both views brighter or darker.
 
 Touch gestures are on [Tablet and touch](/guide/fundamentals/tablet-and-touch/).
 

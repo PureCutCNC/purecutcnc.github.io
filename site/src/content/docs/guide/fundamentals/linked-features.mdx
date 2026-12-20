@@ -5,8 +5,8 @@ pageType: concept
 availability: stable
 status: reviewed
 reviewed:
-  appCommit: 2dc197eebe9c11272ad0bc24194d4a7c6de19055
-  date: 2026-09-19
+  appCommit: ce85b7b0218cef95297e533893f5ae2ef78465a6
+  date: 2026-12-20
   by: frankp
 ---
 
@@ -34,7 +34,7 @@ placed copy of it.
 | The profile: its points, segments, and curves | Position, rotation, and scale |
 | The role (**Operation**) and a region's **Mask mode** | **Name** |
 | Text content, style, and font | **Z top** and **Z bottom** |
-| An imported model's mesh and **3D orientation** | **Folder**, **Visible**, and **Locked** |
+| An imported model's mesh and orientation | **Folder**, **Visible**, and **Locked** |
 |  | A text feature's layout on a circle or path |
 
 The properties panel follows the same split. When a feature has linked copies, the **Shape**
@@ -77,8 +77,10 @@ and the app gives no way to change it. See
 
 To find every copy that shares a shape, right-click one and choose **Select linked instances**.
 
-An imported model's orientation is part of its shared shape: rotating one copy with
-**3D orientation** rotates all of them. Make the copy unique first to orient it on its own.
+An imported model's orientation is part of its shared shape. When you turn one copy with **Edit model
+placement…**, the panel warns you and the button reads **Make independent and apply**: that copy gets
+its own shape, and the others stay as they are. On a rotary **Around** setup, turning one copy turns
+them all; make the copy unique first.
 
 ## Related pages
 

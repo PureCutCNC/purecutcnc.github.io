@@ -1,0 +1,186 @@
+---
+title: Layered and shaped stock
+description: Cut one tall model from several separate blanks, or describe a blank whose thickness changes along its length.
+pageType: task
+availability: stable
+status: reviewed
+reviewed:
+  appCommit: ce85b7b0218cef95297e533893f5ae2ef78465a6
+  date: 2026-12-20
+  by: frankp
+---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import shapedStockProperties from '../../../../assets/manual/fundamentals/layered-and-shaped-stock/shaped-stock-properties.png';
+import stockLayersEdit from '../../../../assets/manual/fundamentals/layered-and-shaped-stock/edit-layers.png';
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+Most jobs use one flat blank. A milling project offers two alternatives: split the stock into
+**layers** when you cut a tall model from several separate boards and stack them afterwards, or
+make the stock **shaped** when one blank is angled, tapered, or stepped.
+
+| Your material | Use |
+| --- | --- |
+| Several separate blanks that together make one part | [Layers](#split-the-stock-into-layers) |
+| One blank whose top or underside is not flat | [Stock from two sketches](#make-shaped-stock-from-two-sketches) |
+| One flat blank with a custom outline | [Use as stock](/guide/fundamentals/stock-origin-units/#stock) |
+
+The two cannot be combined. Shaped stock always uses one blank, and a layered project must return
+to one blank before you can make its stock shaped.
+
+## Before you start
+
+- Create a **Milling / routing** project. Plasma sheets and rotary bars offer neither option.
+- Finish any drawing or sketch edit that is in progress.
+- For layers, set the stock **Thickness** to the height of the whole stack.
+
+## Split the stock into layers
+
+Each layer is its own blank, cut on its own on the machine table. You keep one model and one set
+of project coordinates, and PureCutCNC works out which part of the model falls in each blank.
+
+<Screenshot src={stockLayersEdit} alt="Stock properties with the Layers list open: Layer 1 and Layer 2 with their Z ranges, Split Z 1 at 0.375 and Z0 for all layers, beside the 3D view of the stock with the boundary between the layers and its drag handle" caption="Drag the handle in the 3D view or type Split Z to move the boundary." />
+
+<Steps>
+
+1. Select **Stock** in the feature tree and click **Split into layers**. The stock is divided at
+   half its height.
+
+2. Type a name for each layer. Names must be unique.
+
+3. Set the height of each boundary in its **Split Z** field, or drag the handle beside the boundary
+   in the 3D view. The line under each name shows the layer's Z range and thickness. Make each
+   layer match the real thickness of its blank.
+
+4. Click **Split** on a layer to divide it again.
+
+5. Choose **Z0 for all layers**: **Facing surface** to touch off on the face being cut, or
+   **Table** to touch off on the table under the blank.
+
+6. Click **Apply**.
+
+</Steps>
+
+Nothing in the project changes until you click **Apply**. To change the layers later, click
+**Edit layers**.
+
+If several setups share a face, move their operations into one setup for that face and delete the
+extra setups first. The stock thickness must stay above the highest split; a smaller value is
+refused and the message names the split to lower.
+
+### Work in a layer
+
+The **Layers** list in the **Stock** properties selects the blank you are working on. Every layer
+has its own **Top** and **Bottom** setup, named after it, for example **Base · Top**. The face
+control beside the workspace tabs switches between them.
+
+- In the 3D view, **Isolate** shows the selected layer alone, as it sits on the table.
+- In the CAM panel, setups appear as cards once they hold operations. Select a card's name to work
+  in that setup; the arrow beside it only opens or closes the card. Selecting an operation also
+  activates its setup.
+- To change the order of the programs, open a card's setup properties and use **Move earlier** or
+  **Move later**. The setup dialog also shows the blank's height and where its work zero sits.
+
+Layers accept these operations: **3D surface rough**, **3D surface cleanup**, **3D surface
+finish**, **Edge route inside**, and **Edge route outside**. Other operations do not cut in a
+layered project.
+
+Each layer has its own tabs, shared by both of its faces; see
+[Tabs on layers and shaped stock](/guide/cam-setup/tabs/#tabs-on-layers-and-shaped-stock).
+
+<Aside type="danger" title="Safety: check the work zero and locating for every layer">
+	Each program cuts a different blank, and its Z0 depends on **Z0 for all layers**. A wrong touch-off
+	or a blank of the wrong thickness drives the tool too deep. Before each program, check which layer
+	and face it cuts, measure the blank, and touch off where the setup says. See
+	[Working safely](/guide/start-here/safety/).
+</Aside>
+
+### Merge layers or return to one blank
+
+In **Edit layers**, **Merge with next** joins a layer with the one above it, and **Return to one
+blank** joins them all. Before you apply, the **Merge preview** lists what each layer brings: its
+Z0, tabs, operations on each face, flip axis, registration, and notes.
+
+A merge is blocked while tabs from the two layers overlap, or while their setups disagree on flip
+axis, registration, or notes. The message names what to fix. Cancel, correct it, and try again.
+
+To apply, tick the confirmation. The merged operations are switched off, because their depths were
+set for a thinner blank. Check each one before you enable it again. Returning to one blank also
+restores the project's own origin **Z**.
+
+## Make shaped stock from two sketches
+
+A shaped blank is described by two outlines: its shape from above, and its shape from the side.
+
+<Screenshot src={shapedStockProperties} alt="Expanded Stock properties for shaped stock: Shape, Color, Source sketches with Edit sketch buttons and Side alignment on the left, and the Side view of a board with a sloping underside on the right" caption="The Side view warns when part of the blank does not rest on the table." />
+
+<Steps>
+
+1. Draw two closed outlines as ordinary features: one for the top view and one for the side view.
+   In the side sketch, the horizontal direction is the length of the blank and the vertical
+   direction is its thickness. Do not use either sketch as an operation target.
+
+2. Select **Stock** and click **Stock from two sketches**.
+
+3. Choose the outlines in **Top (XY)** and **Side**.
+
+4. Set **Plane** to the direction the side sketch runs: **XZ** along X, or **YZ** along Y. Turn on
+   **Reverse ends** if the blank is drawn the other way round.
+
+5. If the side sketch is longer than the top sketch, choose how to **Align** it: **Left**,
+   **Center**, **Right**, or **Custom** with an **Axis offset**.
+
+6. Check the **Side view**. The dashed line is the work zero. Click **Apply**.
+
+</Steps>
+
+The two sketches leave the feature tree and belong to the stock. **Shape** reads **Shaped**, and
+the stock thickness is the height of the side sketch. To change a sketch later, use its own
+**Edit sketch** button. Changes to the plane or alignment stay **Pending** until you click **Apply
+shape**; **Discard** drops them. **Reset to rectangle** goes back to flat rectangular stock.
+
+If the shape is refused, check that:
+
+- both outlines are closed and do not cross themselves;
+- the side sketch is at least as long as the top sketch in the chosen direction;
+- the blank has one continuous thickness at every position, with no gap or overhang between its
+  upper and lower edge.
+
+<Aside type="danger" title="Safety: support a blank that does not sit flat">
+	**Some material sits above the table. Check supports for this face.** means part of the blank
+	hangs in the air on the active face. It can flex, tip, or come loose under the cutter. Support
+	those areas before cutting. See [Working safely](/guide/start-here/safety/).
+</Aside>
+
+### How operations treat shaped stock
+
+| Operation | On shaped stock |
+| --- | --- |
+| **Surface clean** | Follows the actual material in steps, on either face. |
+| **Drill** | Starts from the highest material under the drill. It warns about a sloped entry, and skips a hole that has no material above its programmed bottom. |
+| **Pocket**, **Edge route inside** and **outside**, **V-carve offset** and **medial**, **Engrave**, countersinking | Assume a flat surface at the top of the cut. |
+
+The last group shows **Surface preparation required** when material may still stand above that
+surface. The message appears in the CAM panel, in the export dialog, and as a comment in the
+program. It does not stop the export, and it stays even when an earlier **Surface clean** has
+levelled the area.
+
+<Aside type="danger" title="Safety: level the surface before these operations">
+	**Surface preparation required** means the tool can plunge into full-height material the toolpath
+	assumes is gone. Before you run the operation, check in the simulation and on the machine that
+	everything above the stated Z has been removed across the whole cutting area.
+</Aside>
+
+## Files and older versions
+
+Layered projects are saved in format 3.6 and shaped stock in format 3.7. Versions of PureCutCNC
+before 0.7.0 cannot use these projects correctly, so update before sharing them.
+
+## Related pages
+
+- [Stock, origin, and units](/guide/fundamentals/stock-origin-units/): set up ordinary flat stock
+  and the work zero.
+- [Setups and faces](/guide/fundamentals/setups-and-faces/): how Top and Bottom setups and
+  registration work.
+- [Tabs](/guide/cam-setup/tabs/): hold separated pieces in each blank.
+- [Exporting G-code](/guide/verify-export/gcode-export/): write the program for each setup.

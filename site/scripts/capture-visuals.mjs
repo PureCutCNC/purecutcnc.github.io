@@ -36,7 +36,7 @@ const APP_URL = process.env.PURECUT_APP_URL ?? 'http://localhost:1420/'
  * so this reads the app repository's HEAD. Set PURECUT_APP_REPO if it is not beside the
  * docs checkout.
  */
-function appCommit() {
+function appCheckout() {
 	const git = (dir, args) =>
 		execFileSync('git', ['-C', dir, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
 	const candidates = []
@@ -52,13 +52,22 @@ function appCommit() {
 			// Confirm it is the app and not some other repository that happens to be there.
 			const remote = git(dir, ['remote', 'get-url', 'origin'])
 			if (!/PureCutCNC\/purecutcnc(\.git)?$/i.test(remote.replace(/\/$/, ''))) continue
-			return git(dir, ['rev-parse', 'HEAD'])
+			return { dir, commit: git(dir, ['rev-parse', 'HEAD']) }
 		} catch {}
 	}
 	return null
 }
 
-const APP_COMMIT = appCommit()
+const APP_CHECKOUT = appCheckout()
+const APP_COMMIT = APP_CHECKOUT?.commit ?? null
+
+/** Where a project fixture lives: committed here, or `app:` for one kept in the app
+    checkout's untracked work folder because it is too large to commit twice. */
+function projectFixturePath(fixture) {
+	if (!fixture.startsWith('app:')) return join(repoRoot, fixture)
+	if (!APP_CHECKOUT) throw new Error(`${fixture} needs the app checkout; set PURECUT_APP_REPO`)
+	return join(APP_CHECKOUT.dir, fixture.slice(4))
+}
 
 // The bundled example projects, by the name shown on their card in "Start your part".
 const FIXTURES = {
@@ -257,6 +266,66 @@ async function setUiSelect(page, current, value, scope = '.panel-right') {
 	if (now) throw new Error(`the dropdown still shows "${current}"; the choice did not take`)
 }
 
+/** Drag an open workflow panel against the right edge of the centre view, clear of a
+    model that sits at the stock's left end. */
+async function parkPanelRight(page) {
+	const panel = page.locator('.canvas-workflow-panel').first()
+	const box = await panel.boundingBox()
+	const view = await page.locator('.centre-view--active').boundingBox()
+	await page.mouse.move(box.x + 14, box.y + 22)
+	await page.mouse.down()
+	await page.mouse.move(view.x + view.width - box.width - 110 + 14, view.y + 40, { steps: 12 })
+	await page.mouse.up()
+	await page.waitForTimeout(900)
+}
+
+/** Give the selected operation a tool, whichever one it starts with. */
+async function assignTool(page, name) {
+	await openPropertiesGroup(page, 'Tool')
+	const field = page.locator('.panel-right .properties-field').filter({ has: page.getByText('Tool', { exact: true }) }).first()
+	await field.locator('.ui-select__trigger').click()
+	await page.locator('.ui-select--open .ui-select__option').filter({ hasText: name }).first().click()
+	await page.getByRole('button', { name: /Toolpaths up to date/ }).waitFor({ timeout: 300000 })
+	await page.waitForTimeout(2500)
+}
+
+/** The CAM panel's Properties half, without the tool or operation list above it. */
+const clipCamProperties = (page) =>
+	page.evaluate(() => {
+		const panel = document.querySelector('.panel-right').getBoundingClientRect()
+		const header = [...document.querySelectorAll('.panel-right *')].find(
+			(e) => e.children.length === 0 && e.textContent.trim() === 'Properties',
+		)
+		const y = Math.round(header.getBoundingClientRect().y - 14)
+		return { x: Math.round(panel.x), y, width: Math.round(panel.width), height: Math.round(panel.bottom - y) }
+	})
+
+/** Make a drawn outline a 1/4 in deep pocket. The project needs a solid first: the app
+    does not offer Subtract for the only feature. */
+async function pocketIn(page, name) {
+	await page.locator('.tree-row--feature').filter({ hasText: name }).first().click()
+	await expandLeftProperties(page)
+	if (!(await page.locator('.panel-left .ui-select__label').allInnerTexts()).includes('Subtract')) {
+		await chooseProperty(page, '.panel-left', 'Operation', 'Subtract')
+	}
+	await setNumberField(page, '.panel-left .z-range-slider__field--bot', '0.5')
+}
+
+/** An imported model in the default stock, with its Model placement panel open over 3D. */
+async function placeImportedModel(page) {
+	await importFile(page, 'rapid.obj')
+	await sourceUnits(page).selectOption('mm')
+	await page.waitForTimeout(500)
+	await page.getByRole('button', { name: /^Import$/ }).click()
+	await page.waitForTimeout(8000)
+	await page.getByRole('tab', { name: /3D view/i }).click()
+	await page.waitForTimeout(2500)
+	await page.getByText('rapid', { exact: false }).first().click()
+	await page.waitForTimeout(1200)
+	await page.locator('.panel-left').getByRole('button', { name: /Edit model placement/ }).first().click()
+	await page.waitForTimeout(2000)
+}
+
 /** Create an operation the way a reader would: select geometry, open Add, pick the
     entry and its pass. `feature` is one tree row's text, or an array to target several
     features in one operation, which the tree takes with Ctrl/Cmd-click. Returns the new
@@ -347,6 +416,14 @@ const clipCentreView = (page) =>
 		}
 	})
 
+/** The simulation's scope buttons show icons, so they are found by mode: selected,
+    through, or visible. A missing button is an error, not a silently wrong picture. */
+async function simulationScope(page, mode) {
+	const button = page.locator(`.simulation-mode-toggle [data-simulation-mode="${mode}"]`)
+	if ((await button.getAttribute('aria-pressed')) !== 'true') await button.click()
+	await page.waitForTimeout(1500)
+}
+
 /** What one operation leaves in the stock. The Simulation view already sits at the last
     toolpath level, so nothing has to be played; the scope is set to Selected so the cut
     shown belongs to this operation alone, and Detail is raised because the default
@@ -379,15 +456,10 @@ async function simulateResult(
 		}
 		await page.waitForTimeout(1500)
 	}
-	await page.getByText(opName, { exact: true }).first().click()
-	await page.waitForTimeout(1500)
+	await selectOperation(page, opName)
 	await page.getByRole('tab', { name: /Simulation/i }).click()
 	await page.waitForTimeout(5000)
-	const scope = through ? 'Visible' : 'Selected'
-	await page.evaluate((want) => {
-		const el = [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === want)
-		if (el && el.getAttribute('aria-pressed') !== 'true') el.click()
-	}, scope)
+	await simulationScope(page, through ? 'visible' : 'selected')
 	await page.waitForTimeout(1500)
 	await page.evaluate((value) => {
 		const slider = [...document.querySelectorAll('input[type=range]')].find(
@@ -484,6 +556,17 @@ async function setNumberField(page, selector, value) {
 	await page.waitForTimeout(800)
 	const got = await input.inputValue()
 	if (got !== value) throw new Error(`${selector} is ${got}, expected ${value}`)
+}
+
+// The app's own Vectric test file, loaded under the name the 0.7.0 release video gave it.
+const VECTRIC_SAMPLE = 'app:src/import/vectric/__fixtures__/torture_test.crv3d'
+const VECTRIC_SAMPLE_NAME = 'star-panel.crv3d'
+
+/** Import the Vectric project the fixture loaded into the dialog, and wait for the report. */
+async function importVectricProject(page) {
+	await page.locator('.dialog--import-project .dialog-footer .btn-primary').click()
+	await page.waitForSelector('.vectric-report', { timeout: 240000 })
+	await page.waitForTimeout(1500)
 }
 
 /** Open Import geometry and choose a file. The dialog builds its file input when it opens. */
@@ -750,8 +833,15 @@ const clipCamThroughPropertiesHeader = (page) =>
 async function selectOperation(page, name) {
 	// Scoped to the CAM panel: the feature tree lists the operations too, and clicking
 	// a name there leaves the properties panel on "Select an operation".
-	await page.locator('.panel-right').getByText(name, { exact: true }).first().click()
+	// Clicking the selected operation again deselects it, and adding one selects it.
+	const none = page.locator('.panel-right').getByText('Select an operation to edit its parameters.')
+	const row = page.locator('.panel-right').getByText(name, { exact: true }).first()
+	await row.click()
 	await page.waitForTimeout(1600)
+	if (await none.isVisible().catch(() => false)) {
+		await row.click()
+		await page.waitForTimeout(1600)
+	}
 }
 
 /** Open the sketch viewport's toolpath legend. It remembers its state, so this only
@@ -1107,7 +1197,7 @@ async function plasmaPart(page) {
 	await dialog.getByRole('button', { name: 'Create project', exact: true }).click()
 	await dialog.waitFor({ state: 'hidden' })
 	await page.waitForTimeout(1200)
-	await importLibraryTool(page, 'Powermax45 XP 45 A — 2 mm mild steel (example)')
+	await importLibraryTool(page, '45 A Plasma — 2 mm mild steel (example)')
 	await pickShape(page, 'Add feature rectangle')
 	await clickStock(page, 15, 60, 100, 75)
 	await clickStock(page, 85, 15, 100, 75)
@@ -1953,7 +2043,7 @@ const RECIPES = [
 		storage: { ...CAM_TOOLS, 'panel-split:tools': '0.12' },
 		async steps(page) {
 			await createBlankProject(page, 'Plasma', 'Blank metric')
-			await importLibraryTool(page, 'Powermax45 XP 45 A — 2 mm mild steel (example)')
+			await importLibraryTool(page, '45 A Plasma — 2 mm mild steel (example)')
 		},
 		clip: clipPropertiesTo('QtPlasmaC material number (optional)'),
 	},
@@ -2285,10 +2375,11 @@ const RECIPES = [
 			await setUiSelect(page, 'Along the bar', 'Around the bar')
 			await page.evaluate(() => {
 				const label = [...document.querySelectorAll('.panel-right *')].find((e) => e.children.length === 0 && e.textContent.trim() === 'Stepover ratio')
-				const input = label?.closest('label, .field, div')?.parentElement?.querySelector('input')
+				const input = label?.closest('label, .properties-field, div')?.querySelector('input:not([type=checkbox])')
 				if (!input) throw new Error('no Stepover ratio input')
 				input.setAttribute('data-capture', 'stepover')
 			})
+			await page.locator('.panel-right').getByRole('checkbox', { name: 'Continuous helix' }).check()
 			await page.locator('[data-capture=stepover]').fill('0.6')
 			await page.locator('[data-capture=stepover]').press('Enter')
 			await page.getByRole('button', { name: /Toolpaths up to date/ }).waitFor({ timeout: 300000 })
@@ -2380,7 +2471,24 @@ const RECIPES = [
 			await page.waitForTimeout(2000)
 		},
 		clip: clipCentreViewWithBar,
+	},	{
+		id: 'm8-bust-finish-simulation',
+		asset: 'rotary/rotary-operations/bust-finish-simulation.png',
+		fixture: 'app:work/busto-rect-stock.camj',
+		viewport: { width: 1440, height: 900 },
+		storage: CAM_OPS,
+		async steps(page) {
+			await switchFace(page, 'Around')
+			await simulateResult(page, 'Rotary finish', { detail: 1480, through: ['Rotary rough', 'Rotary finish'] })
+			await page.waitForFunction(() => !document.querySelector('.centre-view--active [role=progressbar], .centre-view--active [class*=spinner]'), null, { timeout: 300000 })
+			await page.waitForTimeout(3000)
+			// Nearer side-on than the default view, where the square end hides the face.
+			await orbitView(page, 110, 0)
+			await zoomOutView(page, 1)
+		},
+		clip: clipCentreViewWithBar,
 	},
+
 	{
 		id: 'm3-bar-3d',
 		asset: 'verify-export/3d-view/bar-3d.png',
@@ -2420,7 +2528,7 @@ const RECIPES = [
 			await openPropertiesGroup(page, 'Strategy')
 			await page.evaluate(() => {
 				const label = [...document.querySelectorAll('.panel-right *')].find((e) => e.children.length === 0 && e.textContent.trim() === 'Stepover ratio')
-				const input = label?.closest('label, .field, div')?.parentElement?.querySelector('input')
+				const input = label?.closest('label, .properties-field, div')?.querySelector('input:not([type=checkbox])')
 				if (!input) throw new Error('no Stepover ratio input')
 				input.setAttribute('data-capture', 'stepover')
 			})
@@ -3996,6 +4104,39 @@ const RECIPES = [
 		},
 		clip: null, // tree and 3D view together are the subject
 	},
+	// Vectric project import, from the app repository's own Aspire test file.
+	{
+		id: 'vectric-import-settings',
+		asset: 'design/importing-vectric-projects/import-settings.png',
+		fixture: VECTRIC_SAMPLE,
+		uploadName: VECTRIC_SAMPLE_NAME,
+		viewport: { width: 1440, height: 900 },
+		clip: clipDialog('.dialog--import-project', 40),
+	},
+	{
+		id: 'vectric-conversion-report',
+		asset: 'design/importing-vectric-projects/conversion-report.png',
+		fixture: VECTRIC_SAMPLE,
+		uploadName: VECTRIC_SAMPLE_NAME,
+		viewport: { width: 1440, height: 900 },
+		steps: importVectricProject,
+		clip: clipDialog('.dialog--import-project', 40),
+	},
+	{
+		id: 'vectric-imported-project',
+		asset: 'design/importing-vectric-projects/imported-project.png',
+		fixture: VECTRIC_SAMPLE,
+		uploadName: VECTRIC_SAMPLE_NAME,
+		viewport: { width: 1440, height: 900 },
+		storage: WIDE_TREE,
+		async steps(page) {
+			await importVectricProject(page)
+			await page.locator('.dialog--import-project .dialog-footer').getByRole('button', { name: 'Close', exact: true }).click()
+			await page.waitForTimeout(1200)
+			await show3D(page)
+			await page.waitForTimeout(4000)
+		},
+	},
 	{
 		id: 'import-step-settings',
 		asset: 'design/importing-3d-models/step-settings.png',
@@ -4027,24 +4168,183 @@ const RECIPES = [
 	{
 		id: 'import-model-orientation',
 		asset: 'design/importing-3d-models/model-orientation.png',
-		viewport: { width: 1440, height: 900 },
-		// The orientation section runs to Lift and Reset; the default split cuts it off.
+		viewport: { width: 1700, height: 900 },
 		storage: SHORT_TREE,
 		async steps(page) {
-			await importFile(page, 'rapid.obj')
-			await sourceUnits(page).selectOption('mm')
-			await page.waitForTimeout(500)
-			await page.getByRole('button', { name: /^Import$/ }).click()
-			await page.waitForTimeout(8000)
-			await page.getByRole('tab', { name: /3D view/i }).click()
-			await page.waitForTimeout(2500)
-			await page.getByText('rapid', { exact: false }).first().click()
-			await page.waitForTimeout(1200)
-			// The orientation controls live in a collapsed section of the model's properties.
-			await page.getByText('3D ORIENTATION', { exact: false }).first().click()
-			await page.waitForTimeout(900)
+			await placeImportedModel(page)
+			await page.locator('[data-placement-option="rotate"]').click()
+			await page.waitForTimeout(3000)
+			await parkPanelRight(page)
 		},
 		clip: clipWorkspaceLeft,
+	},
+	{
+		id: 's4-model-placement-panel',
+		asset: 'design/importing-3d-models/model-placement-panel.png',
+		viewport: { width: 1700, height: 900 },
+		storage: SHORT_TREE,
+		async steps(page) {
+			await placeImportedModel(page)
+			await parkPanelRight(page)
+		},
+		clip: clipWorkspaceLeft,
+	},
+	{
+		id: 's2-cutter-section',
+		asset: 'cam-setup/tool-library/cutter-section.png',
+		viewport: { width: 1440, height: 1100 },
+		storage: { 'panel-split:center-right': '0.34', 'panel-split:tools': '0.16' },
+		async steps(page) {
+			await importLibraryTool(page, '3/4" Bowl / Tray Bit')
+			await page.locator('.panel-right').getByText('3/4" Bowl / Tray Bit', { exact: true }).first().click()
+			await page.waitForTimeout(1200)
+			await page
+				.locator('.panel-right')
+				.getByText('Cutter section', { exact: true })
+				.evaluate((el) => el.parentElement.scrollIntoView({ block: 'center' }))
+			await page.waitForTimeout(600)
+		},
+		clip: clipCamProperties,
+	},
+	{
+		id: 's2-roundover-edge',
+		asset: 'operations/engrave/roundover-edge.png',
+		viewport: { width: 1440, height: 900 },
+		async steps(page) {
+			await createBlankProject(page)
+			await drawStockRectangle(page, 0.6, 2.4, 3.4, 0.6)
+			await importLibraryTool(page, '1/4" Endmill')
+			await page.getByRole('tab', { name: 'Operations', exact: true }).click()
+			const route = await addOperation(page, 'Rect 1', 'Edge out', 'Rough')
+			await importLibraryTool(page, '1/2" Point-cutting Roundover Bit')
+			await page.getByRole('tab', { name: 'Operations', exact: true }).click()
+			const edge = await addOperation(page, 'Rect 1', 'Engrave')
+			await selectOperation(page, edge)
+			await assignTool(page, 'Roundover')
+			await openPropertiesGroup(page, 'Depth')
+			const depth = page.locator('.panel-right .properties-field').filter({ hasText: 'Carve depth' }).locator('input').first()
+			await depth.fill('0.25')
+			await depth.press('Enter')
+			await page.getByRole('button', { name: /Toolpaths up to date/ }).waitFor({ timeout: 300000 })
+			await page.waitForTimeout(2000)
+			await simulateResult(page, edge, { through: [route, edge], zoom: 4, at: [0.5, 0.6] })
+		},
+		clip: clipCentreView,
+	},
+	{
+		id: 's3-flat-bottom-result',
+		asset: 'operations/flat-bottom-v-carve/result.png',
+		viewport: { width: 1440, height: 900 },
+		async steps(page) {
+			await createBlankProject(page)
+			await drawStockRectangle(page, 0.1, 2.9, 3.9, 0.1)
+			await drawStockRectangle(page, 0.4, 2.4, 3.6, 0.6)
+			await pocketIn(page, 'Rect 2')
+			await placeText(page, { words: 'OAK', height: 0.7, fx: 0.28, fy: 0.395, outline: true, operation: 'Add' })
+			await importLibraryTool(page, '1/8" Endmill')
+			await importLibraryTool(page, '60° V-Bit')
+			await page.getByRole('tab', { name: 'Operations', exact: true }).click()
+			await addOperation(page, 'Rect 2', 'Flat-bottom V-carve')
+			const names = await operationNames(page)
+			await simulateResult(page, names[names.length - 1], { through: names, zoom: 1 })
+			await orbitSimulationTowardTop(page)
+		},
+		clip: clipCentreView,
+	},
+	{
+		id: 's3-rest-chain',
+		asset: 'strategies/rest-machining/linked-passes.png',
+		viewport: { width: 1440, height: 900 },
+		storage: CAM_OPS,
+		collapseLegend: true,
+		async steps(page) {
+			await createBlankProject(page)
+			await drawStockRectangle(page, 0.1, 2.9, 3.9, 0.1)
+			await drawStockRectangle(page, 0.5, 2.5, 3.5, 0.5)
+			await pocketIn(page, 'Rect 2')
+			await importLibraryTool(page, '1/2" Endmill')
+			await importLibraryTool(page, '1/8" Endmill')
+			await page.getByRole('tab', { name: 'Operations', exact: true }).click()
+			const pocket = await addOperation(page, 'Rect 2', 'Pocket', 'Rough')
+			await selectOperation(page, pocket)
+			await assignTool(page, '1/2" Endmill')
+			await page.getByRole('button', { name: 'Add rest pass' }).first().click()
+			await page.waitForTimeout(3000)
+			await assignTool(page, '1/8" Endmill')
+			await openPropertiesGroup(page, 'Generated Regions')
+			await page
+				.locator('.panel-right .disclosure-section')
+				.filter({ hasText: 'Generated Regions' })
+				.last()
+				.evaluate((el) => el.scrollIntoView({ block: 'end' }))
+			await page.waitForTimeout(600)
+		},
+		clip: clipCanvasAndCam,
+	},
+	{
+		id: 's1-shaped-stock-properties',
+		asset: 'fundamentals/layered-and-shaped-stock/shaped-stock-properties.png',
+		viewport: { width: 1440, height: 900 },
+		async steps(page) {
+			await createBlankProject(page)
+			await drawStockRectangle(page, 0.5, 2.6, 3.5, 1.6)
+			await pickShape(page, 'Add feature polygon')
+			for (const [x, y] of [[0.5, 1.2], [3.5, 1.2], [3.5, 0.5], [0.5, 0.9], [0.5, 1.2]]) await clickStockOnce(page, x, y)
+			await page.waitForTimeout(900)
+			await page.keyboard.press('Escape')
+			await page.locator('.panel-left').getByText('Stock', { exact: true }).first().click()
+			await page.waitForTimeout(800)
+			await page.getByTestId('shaped-start').click()
+			for (const [key, at] of [['top', 0], ['side', 1]]) {
+				const field = page.getByTestId(`shaped-${key}`)
+				await field.locator('.ui-select__trigger').click()
+				await field.getByRole('option').filter({ hasText: at ? /Poly/ : 'Rect 1' }).first().click()
+				await page.waitForTimeout(500)
+			}
+			await page.getByTestId('shaped-apply').click()
+			await page.waitForTimeout(1500)
+			await page.getByRole('button', { name: 'Expand properties panel' }).first().click()
+			await page.waitForTimeout(1200)
+		},
+		clip: clipDialog('.dialog-backdrop .dialog, dialog[open]', 24),
+	},
+	{
+		id: 's1-stock-layers-edit',
+		asset: 'fundamentals/layered-and-shaped-stock/edit-layers.png',
+		viewport: { width: 1440, height: 1100 },
+		storage: SHORT_TREE,
+		async steps(page) {
+			await createBlankProject(page)
+			await page.getByRole('tab', { name: /3D view/i }).click()
+			await page.locator('.panel-left').getByText('Stock', { exact: true }).first().click()
+			await page.waitForTimeout(800)
+			await page.getByRole('button', { name: 'Split into layers' }).click()
+			await page.waitForTimeout(2500)
+			await page.locator('.panel-left .stock-layers').evaluate((el) => el.scrollIntoView({ block: 'end' }))
+			await page.waitForTimeout(600)
+		},
+		clip: clipWorkspaceLeft,
+	},
+	{
+		id: 's5-verify-findings',
+		asset: 'verify-export/verify/findings.png',
+		viewport: { width: 1600, height: 900 },
+		async steps(page) {
+			await quickStartPart(page, { operation: true })
+			await chooseMachine(page, 'GRBL 1.1')
+			const [pocket] = await operationNames(page)
+			await selectOperation(page, pocket)
+			await page.getByRole('tab', { name: /Simulation/i }).click()
+			await page.waitForTimeout(4000)
+			await page.locator('[data-simulation-mode="verify"]').click()
+			const panel = page.locator('.canvas-workflow-panel--verify')
+			await panel.locator('select').first().selectOption('modelExported')
+			await panel.getByRole('button', { name: 'Run verification' }).click()
+			await page.waitForSelector('.verify-panel__results', { timeout: 180000 })
+			await page.locator('[data-verify-finding]').first().click()
+			await page.waitForTimeout(2500)
+		},
+		clip: clipCentreView,
 	},
 
 	// --- Design: selecting and transforming ------------------------------------
@@ -4413,95 +4713,6 @@ const RECIPES = [
 			await openExportDialog(page)
 		},
 		clip: clipDialog('.dialog-backdrop .dialog', 44),
-	},
-	{
-		id: 'exported-motion-inspector',
-		asset: 'verify-export/exported-motion/cam-debug-view-overlay.png',
-		fixture: 'PureCutCNC',
-		viewport: { width: 1440, height: 900 },
-		async steps(page) {
-			await chooseMachine(page, 'GRBL 1.1')
-			await openExportDialog(page)
-			// The inspector is offered for exactly one eligible planar operation.
-			await page.getByRole('button', { name: 'Deselect all' }).click()
-			await page.waitForTimeout(900)
-			await page.getByRole('checkbox', { name: /Pocket Rough/ }).first().check()
-			await page.waitForTimeout(3000)
-			await page.getByRole('button', { name: 'Inspect exported motion' }).click()
-			await page.waitForSelector('.dialog--motion-debug')
-			await page.waitForTimeout(3000)
-		},
-		clip: clipDialog('.dialog--motion-debug', 30),
-	},
-	{
-		id: 'm13-motion-wrapped',
-		asset: 'verify-export/exported-motion/cam-debug-view-wrapped.png',
-		viewport: { width: 1440, height: 900 },
-		async steps(page) {
-			// A hex milled on a round bar: the wrapped view is the only way to see
-			// the flats and the passes that follow them, since a rotary finish
-			// changes Z on every move and has no flat plan to compare.
-			// A 34 mm bar leaves the 25 mm hex standing clear inside it, so the
-			// wrapped path reads as a hex rather than hugging the bar surface.
-			const dialog = await blankProjectDialog(page, 'Rotary', 'Blank metric')
-			await dialog.getByLabel('Diameter', { exact: true }).fill('34')
-			await dialog.getByLabel('Length', { exact: true }).fill('120')
-			await dialog.getByRole('button', { name: 'Create project', exact: true }).click()
-			await dialog.waitFor({ state: 'hidden' })
-			await page.waitForTimeout(1200)
-			await switchFace(page, 'Around')
-			await pickShape(page, 'Polygon / hex')
-			await rotaryField(page, 'Start from chuck end (mm)', 25)
-			await rotaryField(page, 'Length (mm)', 45)
-			await rotaryField(page, 'Across flats (mm)', 25)
-			await createRotary(page, 'Hex')
-			// The shape drawer stays open over the tree until the last pickShape.
-			await closeShapeDrawer(page)
-			// The bar and its workholding are not the subject, and the dialog
-			// covers the workspace anyway.
-			await page.getByRole('button', { name: 'Hide all clamps', exact: true }).click()
-			// A ball endmill is the finish tool a reader would pick.
-			await importLibraryTool(page, '6 mm Ball Endmill')
-			const finish = await addRotaryOp(page, 'Hex', 'Rotary finish')
-			// A rotary-capable machine, so the program actually turns the bar and
-			// the wrapped view has an A range to report.
-			await chooseMachine(page, 'grblHAL + rotary A')
-			await openExportDialog(page)
-			// The inspector is offered for exactly one eligible operation.
-			await page.getByRole('button', { name: 'Deselect all' }).click()
-			await page.waitForTimeout(900)
-			await page.getByRole('checkbox', { name: new RegExp(finish) }).first().check()
-			await page.waitForTimeout(3000)
-			await page.getByRole('button', { name: 'Inspect exported motion' }).click()
-			await page.waitForSelector('.dialog--motion-debug')
-			// The wrapped scene is built once the exported program is parsed.
-			await page.waitForTimeout(5000)
-			// A rotary program opens on 3D wrapped by itself; assert that rather
-			// than leaving a quietly wrong 2D shot on the page.
-			const wrapped = await page.locator('.motion-debug__canvas-wrap').count()
-			if (!wrapped) throw new Error('the inspector did not open on the 3D wrapped view')
-			// Orbit: swing round to the bar's side (theta ~0) and drop the camera
-			// slightly below eye level, so a hex flat faces the viewer and the
-			// wrapped passes read as lines round the bar.
-			const view = await page.locator('.motion-debug__canvas-wrap').boundingBox()
-			const cx = view.x + view.width * 0.5
-			const cy = view.y + view.height * 0.5
-			await page.mouse.move(cx, cy)
-			await page.mouse.down()
-			await page.mouse.move(cx + 30, cy - 42, { steps: 20 })
-			await page.mouse.up()
-			// The view fits the whole bar, which leaves the 45 mm hex a small patch
-			// in the middle. Zoom on it so the facet flats and the passes that
-			// follow them read, keeping the bar's faint outline in frame.
-			await page.mouse.move(view.x + view.width * 0.38, view.y + view.height * 0.5)
-			for (let i = 0; i < 3; i++) {
-				await page.mouse.wheel(0, -240)
-				await page.waitForTimeout(300)
-			}
-			await page.mouse.move(1, 1)
-			await page.waitForTimeout(2500)
-		},
-		clip: clipDialog('.dialog--motion-debug', 30),
 	},
 	{
 		id: 'model-export-stl',
@@ -4883,6 +5094,15 @@ async function capture(browser, recipe) {
 		// A recipe that has to change what the browser itself offers the app — the one
 		// case so far is a machine with no WebGL2 — runs its own script before the page.
 		if (recipe.initScript) await context.addInitScript(recipe.initScript)
+		// The dev server adds a "Debug toolpath" checkbox to operation properties that released
+		// builds do not have.
+		await context.addInitScript(() => {
+			document.addEventListener('DOMContentLoaded', () => {
+				const style = document.createElement('style')
+				style.textContent = '.cam-operation-dev-toggle { display: none !important; }'
+				document.head.append(style)
+			})
+		})
 		const page = await context.newPage()
 		await page.goto(APP_URL, { waitUntil: 'networkidle' })
 
@@ -4916,8 +5136,26 @@ async function capture(browser, recipe) {
 				{ timeout: 180000 },
 			)
 			await page.waitForTimeout(4000)
-		} else if (recipe.fixture?.startsWith('site/fixtures/')) {
-			// A project committed here rather than bundled with the app. Open project builds
+		} else if (/^app:.+\.(crv|crv3d)$/i.test(recipe.fixture ?? '')) {
+			// A Vectric project, which is imported rather than opened. The recipe starts with
+			// the Import project dialog showing the file's settings, before anything is imported.
+			await page.getByRole('button', { name: /^close$/i }).first().click().catch(() => {})
+			await page.waitForTimeout(600)
+			await page.getByRole('button', { name: 'Import project', exact: true }).click()
+			await page.waitForSelector('.dialog--import-project')
+			await page.locator('.dialog--import-project input[type=file]').setInputFiles(
+				recipe.uploadName
+					? { name: recipe.uploadName, mimeType: 'application/octet-stream', buffer: readFileSync(projectFixturePath(recipe.fixture)) }
+					: projectFixturePath(recipe.fixture),
+			)
+			await page.waitForFunction(
+				() => /Sheet to import/.test(document.querySelector('.dialog--import-project')?.innerText ?? ''),
+				null,
+				{ timeout: 120000 },
+			)
+			await page.waitForTimeout(1500)
+		} else if (/^(site\/fixtures\/|app:)/.test(recipe.fixture ?? '')) {
+			// A project file rather than one bundled with the app. Open project builds
 			// a transient file input, so it is driven through the file chooser event.
 			await page.getByRole('button', { name: /^close$/i }).first().click().catch(() => {})
 			await page.waitForTimeout(600)
@@ -4925,7 +5163,7 @@ async function capture(browser, recipe) {
 				page.waitForEvent('filechooser'),
 				page.getByRole('button', { name: 'Open project' }).click(),
 			])
-			await chooser.setFiles(join(repoRoot, recipe.fixture))
+			await chooser.setFiles(projectFixturePath(recipe.fixture))
 			await page.waitForFunction(
 				() => !/Start your part/.test(document.body.innerText),
 				null,
@@ -4973,7 +5211,7 @@ async function capture(browser, recipe) {
 		const { width, height } = recipe.viewport
 		const fixture = !recipe.fixture
 		? 'Empty project'
-		: recipe.fixture.startsWith('site/fixtures/')
+		: /^(site\/fixtures\/|app:)/.test(recipe.fixture)
 			? recipe.fixture
 			: `Example: ${recipe.fixture}`
 		return { ok: true, viewport: `${width}x${height}@2x`, fixture }
