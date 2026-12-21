@@ -1,22 +1,22 @@
 {
   "platform": "windows",
   "channel": "stable",
-  "version": "0.7.0",
-  "tag": "v0.7.0",
-  "releaseUrl": "https://github.com/PureCutCNC/purecutcnc/releases/tag/v0.7.0",
-  "updatedAt": "2026-12-20T19:43:12.051Z",
+  "version": "0.7.1",
+  "tag": "v0.7.1",
+  "releaseUrl": "https://github.com/PureCutCNC/purecutcnc/releases/tag/v0.7.1",
+  "updatedAt": "2026-12-21T13:23:10.908Z",
   "assets": [
     {
-      "name": "PureCutCNC_0.7.0_x64-setup.exe",
+      "name": "PureCutCNC_0.7.1_x64-setup.exe",
       "label": "Download Installer (.exe)",
       "kind": "nsis",
-      "url": "https://github.com/PureCutCNC/purecutcnc/releases/download/v0.7.0/PureCutCNC_0.7.0_x64-setup.exe"
+      "url": "https://github.com/PureCutCNC/purecutcnc/releases/download/v0.7.1/PureCutCNC_0.7.1_x64-setup.exe"
     },
     {
-      "name": "PureCutCNC_0.7.0_x64_en-US.msi",
+      "name": "PureCutCNC_0.7.1_x64_en-US.msi",
       "label": "Download Installer (.msi)",
       "kind": "msi",
-      "url": "https://github.com/PureCutCNC/purecutcnc/releases/download/v0.7.0/PureCutCNC_0.7.0_x64_en-US.msi"
+      "url": "https://github.com/PureCutCNC/purecutcnc/releases/download/v0.7.1/PureCutCNC_0.7.1_x64_en-US.msi"
     }
   ]
 }
