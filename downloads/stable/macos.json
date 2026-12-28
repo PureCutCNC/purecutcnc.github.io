@@ -1,16 +1,16 @@
 {
   "platform": "macos",
   "channel": "stable",
-  "version": "0.7.1",
-  "tag": "v0.7.1",
-  "releaseUrl": "https://github.com/PureCutCNC/purecutcnc/releases/tag/v0.7.1",
-  "updatedAt": "2026-12-21T13:40:03.977Z",
+  "version": "0.7.2",
+  "tag": "v0.7.2",
+  "releaseUrl": "https://github.com/PureCutCNC/purecutcnc/releases/tag/v0.7.2",
+  "updatedAt": "2026-12-28T23:14:26.952Z",
   "assets": [
     {
-      "name": "PureCutCNC_0.7.1_universal.dmg",
+      "name": "PureCutCNC_0.7.2_universal.dmg",
       "label": "Download DMG",
       "kind": "dmg",
-      "url": "https://github.com/PureCutCNC/purecutcnc/releases/download/v0.7.1/PureCutCNC_0.7.1_universal.dmg"
+      "url": "https://github.com/PureCutCNC/purecutcnc/releases/download/v0.7.2/PureCutCNC_0.7.2_universal.dmg"
     }
   ]
 }
