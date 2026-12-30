@@ -14,9 +14,11 @@ interface Props {
 	description: string;
 	/** Social preview image, relative to the site root. Defaults to the main landing screenshot. */
 	image?: string;
+	/** Ask search engines to skip the page. Leave it out of the sitemap in astro.config.mjs too. */
+	noindex?: boolean;
 }
 
-const { title, description, image } = Astro.props;
+const { title, description, image, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // JPEG, because not every app that shows link previews reads WebP.
 const socialImage = image ?? (await getImage({ src: sketchFullPage, format: 'jpg', width: 1200 })).src;
@@ -31,6 +33,7 @@ const pathname = Astro.url.pathname;
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
+		{noindex && <meta name="robots" content="noindex" />}
 		<link rel="canonical" href={canonical} />
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<meta property="og:type" content="website" />

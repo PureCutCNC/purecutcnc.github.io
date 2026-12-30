@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import sitemap from '@astrojs/sitemap';
 import { existsSync } from 'node:fs';
 import siteArtifact from './integrations/site-artifact.mjs';
 import { PAGES, SECTIONS, slugForPage } from './config/manual-structure.mjs';
@@ -30,6 +31,8 @@ export default defineConfig({
 	// slash-less form, so generated links always carry the trailing slash.
 	trailingSlash: 'always',
 	integrations: [
+		// Replaces the sitemap Starlight would add, to leave out the unlisted page.
+		sitemap({ filter: (page) => new URL(page).pathname !== '/downloads-stats/' }),
 		starlight({
 			title: 'PureCutCNC',
 			description:

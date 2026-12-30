@@ -1,0 +1,377 @@
+---
+// Download totals for every release, read from the GitHub API when the page is
+// opened. Not linked from the menus and left out of the sitemap (issue #177).
+import MarketingLayout from '../layouts/MarketingLayout.astro';
+
+const title = 'Download totals — PureCutCNC';
+const description = 'How many times each PureCutCNC release has been downloaded.';
+---
+
+<MarketingLayout title={title} description={description} noindex>
+	<div class="totals">
+		<h1>Download totals</h1>
+		<p id="totals-status" role="status">Reading from GitHub…</p>
+		<noscript><p>This page needs JavaScript to read the numbers from GitHub.</p></noscript>
+
+		<div id="totals-content" hidden>
+			<section class="totals-summary" aria-label="All releases">
+				<div>
+					<div id="totals-all" class="totals-number"></div>
+					<p>installer downloads, all releases</p>
+				</div>
+				<div id="totals-systems" class="totals-systems"></div>
+			</section>
+
+			<h2>Stable releases</h2>
+			<p id="totals-stable-note"></p>
+			<div class="totals-key" aria-hidden="true">
+				<span><i class="is-windows"></i>Windows</span>
+				<span><i class="is-macos"></i>macOS</span>
+				<span><i class="is-linux"></i>Linux</span>
+			</div>
+			<div id="totals-stable"></div>
+			<p id="totals-empty" class="totals-empty"></p>
+
+			<details>
+				<summary id="totals-preview-title"></summary>
+				<p>Release candidates, snapshots and test builds.</p>
+				<div id="totals-preview" class="totals-preview"></div>
+			</details>
+		</div>
+	</div>
+</MarketingLayout>
+
+<script>
+	const RELEASES_API = 'https://api.github.com/repos/PureCutCNC/purecutcnc/releases';
+	const PAGE_SIZE = 100;
+	const DAY = 24 * 60 * 60 * 1000;
+
+	const SYSTEMS = [
+		{ id: 'windows', name: 'Windows', files: /\.(exe|msi)$/i },
+		{ id: 'macos', name: 'macOS', files: /\.dmg$/i },
+		{ id: 'linux', name: 'Linux', files: /\.(appimage|deb|rpm)$/i },
+	] as const;
+	type SystemId = (typeof SYSTEMS)[number]['id'];
+	type Counts = Record<SystemId, number>;
+
+	interface ApiRelease {
+		tag_name: string;
+		html_url: string;
+		published_at: string;
+		draft: boolean;
+		prerelease: boolean;
+		assets: { name: string; download_count: number }[];
+	}
+
+	interface Release {
+		tag: string;
+		url: string;
+		published: Date;
+		preview: boolean;
+		installers: number;
+		counts: Counts;
+		total: number;
+	}
+
+	const byId = (id: string) => document.getElementById(id) as HTMLElement;
+	const format = (value: number) => value.toLocaleString('en');
+
+	function element(tag: string, className = '', text = ''): HTMLElement {
+		const node = document.createElement(tag);
+		if (className) node.className = className;
+		node.textContent = text;
+		return node;
+	}
+
+	/** Every release. GitHub returns 30 per request unless asked, so follow the pages to the end. */
+	async function fetchReleases(): Promise<ApiRelease[]> {
+		const releases: ApiRelease[] = [];
+		for (let page = 1; ; page++) {
+			const response = await fetch(`${RELEASES_API}?per_page=${PAGE_SIZE}&page=${page}`, {
+				headers: { Accept: 'application/vnd.github+json' },
+			});
+			if (!response.ok) throw new Error(`HTTP ${response.status}`);
+			const batch: ApiRelease[] = await response.json();
+			releases.push(...batch);
+			if (batch.length < PAGE_SIZE) return releases;
+		}
+	}
+
+	function toRelease(release: ApiRelease): Release {
+		const counts: Counts = { windows: 0, macos: 0, linux: 0 };
+		let installers = 0;
+		for (const asset of release.assets) {
+			const system = SYSTEMS.find((entry) => entry.files.test(asset.name));
+			if (!system) continue;
+			counts[system.id] += asset.download_count;
+			installers++;
+		}
+		return {
+			tag: release.tag_name,
+			url: release.html_url,
+			published: new Date(release.published_at),
+			preview: release.prerelease,
+			installers,
+			counts,
+			total: counts.windows + counts.macos + counts.linux,
+		};
+	}
+
+	const sum = (releases: Release[], system?: SystemId) =>
+		releases.reduce((total, release) => total + (system ? release.counts[system] : release.total), 0);
+
+	function bar(counts: Partial<Counts>, longest: number): HTMLElement {
+		const node = element('div', 'totals-bar');
+		const present = SYSTEMS.filter((system) => counts[system.id]);
+		node.setAttribute('role', 'img');
+		node.setAttribute(
+			'aria-label',
+			present.map((system) => `${system.name} ${format(counts[system.id] ?? 0)}`).join(', ') || 'No downloads'
+		);
+		for (const system of present) {
+			const part = element('i', `is-${system.id}`);
+			part.style.width = `${((counts[system.id] ?? 0) / longest) * 100}%`;
+			node.append(part);
+		}
+		return node;
+	}
+
+	function shortDate(date: Date): string {
+		const sameYear = date.getFullYear() === new Date().getFullYear();
+		return date.toLocaleDateString('en', { month: 'short', day: 'numeric', year: sameYear ? undefined : 'numeric' });
+	}
+
+	function renderRows(target: HTMLElement, releases: Release[], note: (release: Release) => string) {
+		const longest = Math.max(1, ...releases.map((release) => release.total));
+		for (const release of releases) {
+			const row = element('div', 'totals-row');
+			const link = element('a', '', release.tag);
+			link.setAttribute('href', release.url);
+			row.append(
+				link,
+				element('small', '', note(release)),
+				bar(release.counts, longest),
+				element('strong', '', format(release.total))
+			);
+			target.append(row);
+		}
+	}
+
+	function render(releases: Release[]) {
+		const total = sum(releases);
+		const stable = releases.filter((release) => !release.preview);
+		const preview = releases.filter((release) => release.preview);
+
+		byId('totals-all').textContent = format(total);
+		const longest = Math.max(1, ...SYSTEMS.map((system) => sum(releases, system.id)));
+		for (const system of SYSTEMS) {
+			const count = sum(releases, system.id);
+			const share = total ? Math.round((count / total) * 100) : 0;
+			byId('totals-systems').append(
+				element('span', '', system.name),
+				bar({ [system.id]: count }, longest),
+				element('span', 'totals-count', `${format(count)} (${share}%)`)
+			);
+		}
+
+		byId('totals-stable-note').textContent =
+			`${format(sum(stable))} downloads. The bar shows how each total splits by system.`;
+		renderRows(
+			byId('totals-stable'),
+			stable.filter((release) => release.installers),
+			(release) => {
+				const next = stable[stable.indexOf(release) - 1];
+				if (!next) return `${shortDate(release.published)}, latest now`;
+				const days = Math.max(1, Math.round((next.published.getTime() - release.published.getTime()) / DAY));
+				return `${shortDate(release.published)}, latest for ${days} ${days === 1 ? 'day' : 'days'}`;
+			}
+		);
+
+		const empty = stable.filter((release) => !release.installers).map((release) => release.tag);
+		if (empty.length) byId('totals-empty').textContent = `No installers attached: ${empty.join(', ')}.`;
+
+		byId('totals-preview-title').textContent = `Preview and test builds (${format(sum(preview))})`;
+		renderRows(
+			byId('totals-preview'),
+			preview.filter((release) => release.installers),
+			(release) => shortDate(release.published)
+		);
+	}
+
+	(async () => {
+		const status = byId('totals-status');
+		try {
+			const releases = (await fetchReleases())
+				.filter((release) => !release.draft)
+				.map(toRelease)
+				.sort((a, b) => b.published.getTime() - a.published.getTime());
+			render(releases);
+			byId('totals-content').hidden = false;
+			const now = new Date().toLocaleString('en', { dateStyle: 'medium', timeStyle: 'short' });
+			status.textContent = `Read from GitHub ${now}`;
+		} catch {
+			status.textContent =
+				'Could not read the numbers from GitHub. It limits how often one address can ask, so try again in an hour.';
+		}
+	})();
+</script>
+
+<style is:global>
+	.totals {
+		--totals-windows: #00a3d9;
+		--totals-macos: #f0a24a;
+		--totals-linux: #00c07a;
+		max-width: 1028px;
+		margin: 0 auto;
+		padding: 40px 24px 64px;
+	}
+	:root[data-theme='light'] .totals {
+		--totals-windows: #0082b0;
+		--totals-macos: #c9741c;
+		--totals-linux: #008f5b;
+	}
+	.totals h1 {
+		margin: 0 0 4px;
+		font-size: 30px;
+		line-height: 1.15;
+	}
+	.totals h2,
+	.totals summary {
+		font-size: 20px;
+		font-weight: 700;
+	}
+	.totals h2 {
+		margin: 40px 0 4px;
+	}
+	.totals p {
+		margin: 0;
+		color: var(--pc-muted);
+		font-size: 14px;
+	}
+	.totals-summary {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: 44px;
+		align-items: center;
+		margin-top: 26px;
+		padding: 26px 28px;
+		background: var(--pc-bg-2);
+		border: 1px solid var(--pc-border);
+		border-radius: var(--pc-radius);
+	}
+	.totals-number {
+		font-size: 64px;
+		font-weight: 700;
+		line-height: 1;
+		font-variant-numeric: tabular-nums;
+	}
+	.totals-systems {
+		display: grid;
+		grid-template-columns: 78px minmax(0, 1fr) 110px;
+		gap: 7px 12px;
+		align-items: center;
+		font-size: 15px;
+	}
+	.totals-count,
+	.totals-row strong {
+		text-align: right;
+		font-variant-numeric: tabular-nums;
+	}
+	.totals-bar {
+		display: flex;
+		height: 14px;
+		overflow: hidden;
+		border-radius: 3px;
+	}
+	.totals .is-windows {
+		background: var(--totals-windows);
+	}
+	.totals .is-macos {
+		background: var(--totals-macos);
+	}
+	.totals .is-linux {
+		background: var(--totals-linux);
+	}
+	.totals-key {
+		display: flex;
+		gap: 18px;
+		margin: 12px 0 6px;
+		color: var(--pc-muted);
+		font-size: 13px;
+	}
+	.totals-key i {
+		display: inline-block;
+		width: 10px;
+		height: 10px;
+		margin-right: 6px;
+		border-radius: 2px;
+	}
+	.totals-row {
+		display: grid;
+		grid-template-columns: 100px 200px minmax(0, 1fr) 52px;
+		gap: 14px;
+		align-items: center;
+		padding: 9px 0;
+		border-top: 1px solid var(--pc-border);
+	}
+	.totals-preview .totals-row {
+		grid-template-columns: 250px 110px minmax(0, 1fr) 52px;
+	}
+	.totals-row a {
+		color: var(--pc-text);
+		font-weight: 600;
+		text-decoration: none;
+		overflow-wrap: anywhere;
+	}
+	.totals-row a:hover {
+		color: var(--pc-accent);
+	}
+	.totals-row small {
+		color: var(--pc-muted);
+		font-size: 13px;
+	}
+	.totals .totals-empty {
+		margin-top: 12px;
+	}
+	.totals details {
+		margin-top: 36px;
+	}
+	.totals summary {
+		cursor: pointer;
+	}
+	.totals details p {
+		margin: 4px 0 12px;
+	}
+	@media (max-width: 640px) {
+		.totals {
+			padding: 28px 16px 48px;
+		}
+		.totals-summary {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 20px;
+			padding: 20px 16px;
+		}
+		.totals-number {
+			font-size: 54px;
+		}
+		.totals-systems {
+			grid-template-columns: 70px minmax(0, 1fr) 92px;
+		}
+		.totals-row,
+		.totals-preview .totals-row {
+			grid-template-columns: minmax(0, 1fr) auto;
+			gap: 3px 12px;
+		}
+		.totals-row strong {
+			order: 1;
+		}
+		.totals-row .totals-bar {
+			order: 2;
+			grid-column: 1 / -1;
+		}
+		.totals-row small {
+			order: 3;
+			grid-column: 1 / -1;
+		}
+	}
+</style>
