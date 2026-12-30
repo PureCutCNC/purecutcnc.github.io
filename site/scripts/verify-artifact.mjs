@@ -38,6 +38,7 @@ const REQUIRED_URLS = [
 	'/',
 	'/index.html',
 	'/downloads/',
+	'/downloads-stats/',
 	'/quickstart/',
 	'/guide/',
 	'/guide/index.html',
