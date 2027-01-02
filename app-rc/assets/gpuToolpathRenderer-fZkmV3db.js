@@ -1,4 +1,4 @@
-import{M as e,N as t,W as n,Z as r,_ as i,c as a,ct as o,g as s,gt as c,m as l,st as u,v as d,vt as f,yt as p}from"./three-C_e1Nd5B.js";import{a as m,c as h,d as g,f as _,h as v,i as y,l as b,m as x,n as S,o as C,p as w,r as T,s as E,t as D,u as O}from"./index-C0Psw4rs.js";var k=`
+import{M as e,N as t,W as n,Z as r,_ as i,c as a,ct as o,g as s,gt as c,m as l,st as u,v as d,vt as f,yt as p}from"./three-C_e1Nd5B.js";import{a as m,c as h,d as g,f as _,h as v,i as y,l as b,m as x,n as S,o as C,p as w,r as T,s as E,t as D,u as O}from"./index-4DDyBO9g.js";var k=`
   attribute vec4 endpoints;
   uniform vec4 view;
   uniform vec2 viewport;
